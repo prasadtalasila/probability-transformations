@@ -13,3 +13,7 @@ unsigned int pt::dedup::Table::insert(unsigned int block) {
     deduptable.insert(std::pair<unsigned int,unsigned int>(index, block));
     return index;
 }
+
+void pt::dedup::Table::clear() {
+    deduptable.clear();
+}

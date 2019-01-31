@@ -9,6 +9,7 @@ namespace pt {
       Table();
       unsigned int entries();
       unsigned int insert(unsigned int block);
+      void clear();
     private:
       std::map<unsigned int, unsigned int> deduptable;
     };

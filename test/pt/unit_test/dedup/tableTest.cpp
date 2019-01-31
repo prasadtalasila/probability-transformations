@@ -33,6 +33,14 @@ TEST(Table, InsertExistingElementAgainTest) {
   ASSERT_EQ(index, new_index);
 }
 
+TEST(Table, ClearTableTest) {
+  pt::dedup::Table dedupTable;
+  dedupTable.insert(10);
+  ASSERT_TRUE(dedupTable.entries() == 1);
+  dedupTable.clear();
+  ASSERT_TRUE(dedupTable.entries() == 0);
+}
+
 
 int main(int argc, char **argv) {
     testing::InitGoogleTest(&argc, argv);
