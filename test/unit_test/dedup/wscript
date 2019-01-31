@@ -3,10 +3,9 @@ from scripts.waf import utils
 
 def build(bld):
     bld(features='cxx cxxprogram',
-        source='PRBGTest.cpp',
-        target='PRBGtest',
+        source='tableTest.cpp',
+        target='tableTest',
         includes=['include/'],
-        lib=['gmp'],
         libpath=['lib'],
         linkflags=['-pthread'],
         use = ['aloha_includes', 'probability-transformations_includes', 'gtest']
@@ -14,4 +13,4 @@ def build(bld):
 
 def test(ctx):
     print(os.getcwd())
-    utils.exec_command(ctx, './build/test/unit_test/util/PRBGtest')
+    utils.exec_command(ctx, './build/test/unit_test/probtrans/tableTest')

@@ -43,18 +43,21 @@ def build(bld):
         export_includes = './src'
     )
 
-    bld.recurse('src/util')
-    bld.recurse('src/probtrans')
-    bld.recurse('test/unit_test/probtrans')
-    bld.recurse('test/unit_test/util')
+    bld.recurse('src/dedup')
+    bld.recurse('src/generators/block')
+    bld.recurse('src/generators/std')
+    bld.recurse('test/unit_test/dedup')
+    bld.recurse('test/unit_test/generators/block')
+    bld.recurse('test/unit_test/generators/std')
 
 def test(ctx):
     """
     Runs all the tests.
     """
 
-    ctx.recurse('test/unit_test/probtrans')
-    ctx.recurse('test/unit_test/util')
+    ctx.recurse('test/unit_test/dedup')
+    ctx.recurse('test/unit_test/generators/block')
+    ctx.recurse('test/unit_test/generators/std')
 
 def dist(ctx):
     """
@@ -80,4 +83,4 @@ def distclean(ctx):
     utils.delete(ctx, 'build_current')
     utils.delete(ctx, 'resolve_symlinks')
     utils.delete(ctx, 'resolved_dependencies')
-    utils.delete(ctx, 'scale-iot-demo-0.0.1.tar.bz2')
+    utils.delete(ctx, 'probability-transformations-0.1.tar.bz2')

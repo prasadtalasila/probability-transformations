@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "probtrans/table.cpp"
+#include "dedup/table.cpp"
 
 TEST(Table, EmptyTableTest) {
   probtrans::dedup::Table dedupTable;

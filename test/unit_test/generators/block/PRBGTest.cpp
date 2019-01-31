@@ -1,4 +1,4 @@
-#include "util/PRBG.cpp"
+#include "generators/block/PRBG.cpp"
 
 #include <gtest/gtest.h>
 

@@ -1,0 +1,6 @@
+def build(bld):
+    bld.objects(source='table.cpp',
+                target='table',
+                includes=['include/'],
+                use=['aloha_includes', 'probability-transformations_includes']
+    )
