@@ -1,0 +1,6 @@
+def build(bld):
+    bld.objects(source='PRBG.cpp',
+                target='PRBG',
+                lib=['gmp'],
+                includes=['include/', '../src/']
+    )

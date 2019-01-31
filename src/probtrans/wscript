@@ -1,0 +1,5 @@
+def build(bld):
+    bld.objects(source='table.cpp',
+                target='table',
+                includes=['include/', '../src/']
+    )

@@ -5,7 +5,7 @@ Script for waf build system.
 from scripts.waf import utils
 from waflib.Tools.compiler_cxx import cxx_compiler
 
-APPNAME = 'scale-iot-demo'
+APPNAME = 'probability-transformations'
 VERSION = '0.1'
 
 cxx_compiler['linux'] = ['clang++']
@@ -43,12 +43,8 @@ def build(bld):
         export_includes = './src'
     )
 
-    bld.objects(source='src/util/PRBG.cpp',
-                lib=['gmp'],
-                target='PRBG')
-    bld.objects(source='src/probtrans/table.cpp',
-                lib=['gmp'],
-                target='PRBG')
+    bld.recurse('src/util')
+    bld.recurse('src/probtrans')
     bld.recurse('test/unit_test/probtrans')
     bld.recurse('test/unit_test/util')
 
