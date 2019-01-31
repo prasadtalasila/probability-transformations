@@ -10,7 +10,16 @@ def build(bld):
         linkflags=['-pthread'],
         use = ['aloha_includes', 'probability-transformations_includes', 'gtest']
         )
+    bld(features='cxx cxxprogram',
+        source='geomTest.cpp',
+        target='geomTest',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['table', 'aloha_includes', 'probability-transformations_includes', 'gtest']
+        )
 
 def test(ctx):
     print(os.getcwd())
     utils.exec_command(ctx, './build/test/unit_test/probtrans/tableTest')
+    utils.exec_command(ctx, './build/test/unit_test/probtrans/geomTest')

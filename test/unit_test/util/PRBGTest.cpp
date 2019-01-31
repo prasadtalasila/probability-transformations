@@ -32,7 +32,6 @@ TEST(PRBG, VerifyGeneratedRandomBytes) {
   prbg::PRBG prbg {config};
   rdata = prbg.next_bytes();
 
-  _print_vector_uint8(rdata);
   ASSERT_TRUE(rdata.size() == 8);
   ASSERT_TRUE(rdata == exp_rdata);
 }
@@ -46,7 +45,7 @@ TEST(PRBG, VerifyWithZeroSeed) {
   prbg::PRBG prbg {config};
   rdata = prbg.next_bytes();
 
-  _print_vector_uint8(rdata);
+  //_print_vector_uint8(rdata);
   ASSERT_TRUE(rdata.size() == 8);
   ASSERT_TRUE(rdata == exp_rdata);
 }
@@ -75,7 +74,6 @@ TEST(PRBG, Verify1024RandomBits) {
   prbg::PRBG prbg {config};
   rdata = prbg.next_bytes();
 
-  _print_vector_uint8(rdata);
   ASSERT_TRUE(rdata.size() == 128);
   ASSERT_TRUE(rdata == exp_rdata);
 }

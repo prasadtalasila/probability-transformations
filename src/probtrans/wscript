@@ -4,3 +4,9 @@ def build(bld):
                 includes=['include/'],
                 use=['aloha_includes', 'probability-transformations_includes']
     )
+
+    bld.objects(source='geom.cpp',
+                target='geom',
+                includes=['include/'],
+                use=['aloha_includes', 'probability-transformations_includes']
+    )
