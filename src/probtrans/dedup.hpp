@@ -1,6 +1,6 @@
 #pragma once
 
-# include <set>
+# include <map>
 
 namespace probtrans {
   namespace dedup {
@@ -8,7 +8,8 @@ namespace probtrans {
     public:
       unsigned int entries();
       unsigned int insert(unsigned int block);
-      unsigned int lookup(unsigned int index);
+    private:
+      std::map<unsigned int, unsigned int> deduptable;
     };
   }
 }
