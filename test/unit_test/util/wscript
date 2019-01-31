@@ -9,7 +9,7 @@ def build(bld):
         lib=['gmp'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['scale-iot-demo_includes', 'gtest']
+        use = ['probability-transformations_includes', 'gtest']
         )
 
 def test(ctx):
