@@ -13,4 +13,4 @@ def build(bld):
 
 def test(ctx):
     print(os.getcwd())
-    utils.exec_command(ctx, './build/test/unit_test/probtrans/geomTest')
+    utils.exec_command(ctx, './build/test/pt/unit_test/generators/std/geomTest')

@@ -2,7 +2,7 @@
 
 #include <map>
 
-namespace probtrans {
+namespace pt {
   namespace dedup {
     class Table {
     public:

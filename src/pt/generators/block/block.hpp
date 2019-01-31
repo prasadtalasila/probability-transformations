@@ -1,0 +1,36 @@
+#pragma once
+
+#include <string>
+#include <vector>
+#include "gmp.h"
+
+namespace pt {
+  namespace generators {
+    namespace block {
+
+      struct config {
+        unsigned int block_size;  //in bits
+        unsigned long int seed;
+        std::string algo;
+
+        bool operator==(const config &other);
+      };
+
+      //pseudo random block generator (PRBG) based on GNU's GMP library
+      class PRBG {
+        public:
+          PRBG(config cf);
+          ~PRBG();
+          std::vector<uint8_t> next_bytes();
+          config read_config();
+
+        private:
+          std::vector<uint8_t> _mpz_to_vector();
+          config cf;
+          mpz_t rand_Num;
+          gmp_randstate_t r_state;
+      };
+
+    }
+  }
+}

@@ -1,6 +1,6 @@
 def build(bld):
-    bld.objects(source='PRBG.cpp',
-                target='PRBG',
+    bld.objects(source='prbg.cpp',
+                target='prbg',
                 lib=['gmp'],
                 includes=['include/'],
                 use=['aloha_includes', 'pt_includes']

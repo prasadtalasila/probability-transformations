@@ -3,8 +3,8 @@ from scripts.waf import utils
 
 def build(bld):
     bld(features='cxx cxxprogram',
-        source='PRBGTest.cpp',
-        target='PRBGtest',
+        source='prbgTest.cpp',
+        target='prbgTest',
         includes=['include/'],
         lib=['gmp'],
         libpath=['lib'],
@@ -14,4 +14,4 @@ def build(bld):
 
 def test(ctx):
     print(os.getcwd())
-    utils.exec_command(ctx, './build/test/unit_test/generators/block/PRBGtest')
+    utils.exec_command(ctx, './build/test/pt/unit_test/generators/block/prbgTest')

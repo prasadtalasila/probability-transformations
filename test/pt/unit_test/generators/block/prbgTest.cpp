@@ -1,35 +1,35 @@
-#include "pt/generators/block/PRBG.cpp"
+#include "pt/generators/block/prbg.cpp"
 
 #include <gtest/gtest.h>
 
 void _print_vector_uint8(std::vector<uint8_t> v);
 
 TEST(PRBG, InitializationTest) {
-  prbg::prbg_config config {1024, 0, "mt"};
-  prbg::PRBG prbg {config};
+  pt::generators::block::config cf {1024, 0, "mt"};
+  pt::generators::block::PRBG prbg {cf};
   SUCCEED();
 }
 
 TEST(PRBG, ReadConfig) {
-  prbg::prbg_config config {1024, 0, "mt"};
-  prbg::PRBG prbg {config};
-  ASSERT_TRUE(config == prbg.read_config());
+  pt::generators::block::config cf {1024, 0, "mt"};
+  pt::generators::block::PRBG prbg {cf};
+  ASSERT_TRUE(cf == prbg.read_config());
 }
 
 TEST(PRBG, GenerateRandomBytes) {
-  prbg::prbg_config config {1024, 0, "mt"};
-  prbg::PRBG prbg {config};
+  pt::generators::block::config cf {1024, 0, "mt"};
+  pt::generators::block::PRBG prbg {cf};
   std::vector<uint8_t> rdata = prbg.next_bytes();
   ASSERT_TRUE(rdata.size() == 128);
 }
 
 TEST(PRBG, VerifyGeneratedRandomBytes) {
-  prbg::prbg_config config {64, 10, "mt"};
+  pt::generators::block::config cf {64, 10, "mt"};
   std::vector<uint8_t> exp_rdata
           {149,92,128,71,215,199,99,55};
   std::vector<uint8_t> rdata;
 
-  prbg::PRBG prbg {config};
+  pt::generators::block::PRBG prbg {cf};
   rdata = prbg.next_bytes();
 
   ASSERT_TRUE(rdata.size() == 8);
@@ -37,12 +37,12 @@ TEST(PRBG, VerifyGeneratedRandomBytes) {
 }
 
 TEST(PRBG, VerifyWithZeroSeed) {
-  prbg::prbg_config config {64, 0, "mt"};
+  pt::generators::block::config cf {64, 0, "mt"};
   std::vector<uint8_t> exp_rdata
           {190,118,38,91,73,236,74,41};
   std::vector<uint8_t> rdata;
 
-  prbg::PRBG prbg {config};
+  pt::generators::block::PRBG prbg {cf};
   rdata = prbg.next_bytes();
 
   //_print_vector_uint8(rdata);
@@ -51,7 +51,7 @@ TEST(PRBG, VerifyWithZeroSeed) {
 }
 
 TEST(PRBG, Verify1024RandomBits) {
-  prbg::prbg_config config {1024, 0, "mt"};
+  pt::generators::block::config cf {1024, 0, "mt"};
   std::vector<uint8_t> exp_rdata
           {105, 38, 63, 89,133,  9, 37,147,
            179,205, 26,210, 31,195,152,  6,
@@ -71,7 +71,7 @@ TEST(PRBG, Verify1024RandomBits) {
            139,167,150,155, 77,240, 25,220};
   std::vector<uint8_t> rdata;
 
-  prbg::PRBG prbg {config};
+  pt::generators::block::PRBG prbg {cf};
   rdata = prbg.next_bytes();
 
   ASSERT_TRUE(rdata.size() == 128);
