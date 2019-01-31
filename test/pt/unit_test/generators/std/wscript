@@ -1,0 +1,16 @@
+import os
+from scripts.waf import utils
+
+def build(bld):
+    bld(features='cxx cxxprogram',
+        source='geomTest.cpp',
+        target='geomTest',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['table', 'aloha_includes', 'pt_includes', 'gtest']
+        )
+
+def test(ctx):
+    print(os.getcwd())
+    utils.exec_command(ctx, './build/test/unit_test/probtrans/geomTest')

@@ -3,5 +3,5 @@ def build(bld):
                 target='PRBG',
                 lib=['gmp'],
                 includes=['include/'],
-                use=['aloha_includes', 'probability-transformations_includes']
+                use=['aloha_includes', 'pt_includes']
     )

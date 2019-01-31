@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "generators/std/geom.cpp"
+#include "pt/generators/std/geom.cpp"
 
 TEST(GeometricDist, CreateTest) {
   probtrans::small::GeometricDist geom(0, 0.5);

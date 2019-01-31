@@ -2,5 +2,5 @@ def build(bld):
     bld.objects(source='geom.cpp',
                 target='geom',
                 includes=['include/'],
-                use=['aloha_includes', 'probability-transformations_includes']
+                use=['aloha_includes', 'pt_includes']
     )

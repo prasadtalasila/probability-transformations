@@ -3,14 +3,14 @@ from scripts.waf import utils
 
 def build(bld):
     bld(features='cxx cxxprogram',
-        source='geomTest.cpp',
-        target='geomTest',
+        source='tableTest.cpp',
+        target='tableTest',
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['table', 'aloha_includes', 'probability-transformations_includes', 'gtest']
+        use = ['aloha_includes', 'pt_includes', 'gtest']
         )
 
 def test(ctx):
     print(os.getcwd())
-    utils.exec_command(ctx, './build/test/unit_test/probtrans/geomTest')
+    utils.exec_command(ctx, './build/test/unit_test/probtrans/tableTest')

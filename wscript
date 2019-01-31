@@ -38,26 +38,26 @@ def build(bld):
     #             source='code/S3API.hpp', target='S3API',
     #            name='S3API', export_includes='../../')
 
-    bld(name = 'probability-transformations_includes',
+    bld(name = 'pt_includes',
         includes = './src',
         export_includes = './src'
     )
 
-    bld.recurse('src/dedup')
-    bld.recurse('src/generators/block')
-    bld.recurse('src/generators/std')
-    bld.recurse('test/unit_test/dedup')
-    bld.recurse('test/unit_test/generators/block')
-    bld.recurse('test/unit_test/generators/std')
+    bld.recurse('src/pt/dedup')
+    bld.recurse('src/pt/generators/block')
+    bld.recurse('src/pt/generators/std')
+    bld.recurse('test/pt/unit_test/dedup')
+    bld.recurse('test/pt/unit_test/generators/block')
+    bld.recurse('test/pt/unit_test/generators/std')
 
 def test(ctx):
     """
     Runs all the tests.
     """
 
-    ctx.recurse('test/unit_test/dedup')
-    ctx.recurse('test/unit_test/generators/block')
-    ctx.recurse('test/unit_test/generators/std')
+    ctx.recurse('test/pt/unit_test/dedup')
+    ctx.recurse('test/pt/unit_test/generators/block')
+    ctx.recurse('test/pt/unit_test/generators/std')
 
 def dist(ctx):
     """

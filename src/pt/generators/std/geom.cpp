@@ -4,7 +4,7 @@ Deduplication of input following the geometric distribution.
 
 #include <random>
 
-#include "dedup/dedup.hpp"
+#include "pt/dedup/dedup.hpp"
 
 namespace probtrans {
   namespace small {
