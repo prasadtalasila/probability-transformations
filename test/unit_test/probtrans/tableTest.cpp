@@ -2,32 +2,32 @@
 
 #include <gtest/gtest.h>
 
-TEST(table, EmptyTableTest) {
-  probtrans::dedup::table dedupTable;
+TEST(Table, EmptyTableTest) {
+  probtrans::dedup::Table dedupTable;
   ASSERT_TRUE(dedupTable.entries() == 0);
 }
 
-TEST(table, NonEmptyTableTest) {
-  probtrans::dedup::table dedupTable;
+TEST(Table, NonEmptyTableTest) {
+  probtrans::dedup::Table dedupTable;
   dedupTable.insert(10);
   ASSERT_TRUE(dedupTable.entries() == 1);
 }
 
-TEST(table, BigTableTest) {
-  probtrans::dedup::table dedupTable;
+TEST(Table, BigTableTest) {
+  probtrans::dedup::Table dedupTable;
   for (auto i = 0; i < 1000; i++)
     dedupTable.insert(i);
   ASSERT_TRUE(dedupTable.entries() == 1000);
 }
 
-TEST(table, InsertElementTest) {
-  probtrans::dedup::table dedupTable;
+TEST(Table, InsertElementTest) {
+  probtrans::dedup::Table dedupTable;
   unsigned int index = dedupTable.insert(10);
   ASSERT_TRUE(index == 10);
 }
 
-TEST(table, InsertExistingElementAgainTest) {
-  probtrans::dedup::table dedupTable;
+TEST(Table, InsertExistingElementAgainTest) {
+  probtrans::dedup::Table dedupTable;
   unsigned int index = dedupTable.insert(10);
   auto new_index = dedupTable.insert(10);
   ASSERT_EQ(index, new_index);

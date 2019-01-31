@@ -1,9 +1,16 @@
 [
-  {
-      "name": "gtest",
-      "resolver": "git",
-      "method": "checkout",
-      "checkout": "1.0.1",
-      "sources": ["github.com/AgileCloudLab/gtest.git"]
-  }
+    {
+        "name": "gtest",
+        "resolver": "git",
+        "method": "semver",
+        "major": 1,
+        "sources": ["github.com/AgileCloudLab/gtest.git"]
+    },
+    {
+        "name": "aloha",
+        "resolver": "git",
+        "method": "semver",
+        "major": 1,
+        "sources": ["github.com/AgileCloudLab/aloha.git"]
+    }
 ]

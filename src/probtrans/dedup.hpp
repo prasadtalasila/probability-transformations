@@ -1,11 +1,12 @@
 #pragma once
 
-# include <map>
+#include <map>
 
 namespace probtrans {
   namespace dedup {
-    class table {
+    class Table {
     public:
+      Table();
       unsigned int entries();
       unsigned int insert(unsigned int block);
     private:

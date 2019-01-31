@@ -5,11 +5,10 @@ def build(bld):
     bld(features='cxx cxxprogram',
         source='tableTest.cpp',
         target='tableTest',
-        includes=['include/', '../src/'],
-        lib=['gmp'],
+        includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['probability-transformations_includes', 'gtest']
+        use = ['aloha_includes', 'probability-transformations_includes', 'gtest']
         )
 
 def test(ctx):

@@ -1,10 +1,13 @@
 #include "dedup.hpp"
 
-unsigned int probtrans::dedup::table::entries() {
+probtrans::dedup::Table::Table() {
+
+}
+unsigned int probtrans::dedup::Table::entries() {
   return deduptable.size();
 }
 
-unsigned int probtrans::dedup::table::insert(unsigned int block) {
+unsigned int probtrans::dedup::Table::insert(unsigned int block) {
     //compute index later using a hash function
     auto index = block;
     deduptable.insert(std::pair<unsigned int,unsigned int>(index, block));
