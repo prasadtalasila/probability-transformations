@@ -1,0 +1,17 @@
+import os
+from scripts.waf import utils
+
+def build(bld):
+    bld(features='cxx cxxprogram',
+        source='tableTest.cpp',
+        target='tableTest',
+        includes=['include/', '../src/'],
+        lib=['gmp'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['probability-transformations_includes', 'gtest']
+        )
+
+def test(ctx):
+    print(os.getcwd())
+    utils.exec_command(ctx, './build/test/unit_test/probtrans/tableTest')

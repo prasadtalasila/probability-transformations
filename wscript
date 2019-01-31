@@ -46,6 +46,10 @@ def build(bld):
     bld.objects(source='src/util/PRBG.cpp',
                 lib=['gmp'],
                 target='PRBG')
+    bld.objects(source='src/probtrans/table.cpp',
+                lib=['gmp'],
+                target='PRBG')
+    bld.recurse('test/unit_test/probtrans')
     bld.recurse('test/unit_test/util')
 
 def test(ctx):
@@ -53,6 +57,7 @@ def test(ctx):
     Runs all the tests.
     """
 
+    ctx.recurse('test/unit_test/probtrans')
     ctx.recurse('test/unit_test/util')
 
 def dist(ctx):
