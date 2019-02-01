@@ -2,7 +2,6 @@
 Script for waf build system.
 """
 
-import os
 from scripts.waf import utils
 from waflib.Tools.compiler_cxx import cxx_compiler
 
@@ -51,6 +50,7 @@ def build(bld):
     bld.recurse('test/pt/unit_test/generators/block')
     bld.recurse('test/pt/unit_test/generators/std')
     bld.recurse('experiments/geom_classic_dedup')
+    bld.recurse('experiments/geom_gr_dedup')
 
 def test(ctx):
     """
@@ -66,8 +66,8 @@ def experiments(ctx):
     Runs all the experiments.
     """
 
-    print(os.getcwd())
     utils.exec_command(ctx, './build/experiments/geom_classic_dedup/geomDedup')
+    utils.exec_command(ctx, './build/experiments/geom_gr_dedup/geom_GR_Dedup')
 
 def dist(ctx):
     """

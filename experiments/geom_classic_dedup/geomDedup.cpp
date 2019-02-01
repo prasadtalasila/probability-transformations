@@ -10,13 +10,19 @@ Deduplication of input following the geometric distribution.
 #include "pt/dedup/table.cpp"
 #include "pt/generators/std/geom.cpp"
 
+void multiple_experiments();
 unsigned int geometric_classic_dedup(unsigned int seed, float prob, unsigned int Nblocks);
 int digits(unsigned int number);
 
 int main() {
+  multiple_experiments();
+  return 0;
+}
+
+void multiple_experiments() {
   //create header for the data log
-  aloha::aloha dataLog {std::string("./geoDedup.log")};
-  dataLog.data("seed,probability,N,Sdt");
+  aloha::aloha dataLog {std::string("./geom_classic_dedup.log")};
+  dataLog.data("seed,probability,N,Sdt,CGd");
 
   /*
   m = block size in bytes
@@ -40,9 +46,9 @@ int main() {
   std::random_device rd;
   int increment = 1;
   char str [100];
-  for (auto Nblocks = 1; Nblocks <= 100; Nblocks += increment) {
-    for (auto prob = 0.1; prob < 0.9; prob += 0.1) {
-      for (auto trial = 0; trial < 1; trial++) {
+  for (auto Nblocks = 10000; Nblocks <= 1000000; Nblocks += increment) {
+    for (auto prob = 0.001; prob < 0.015; prob += 0.05) {
+      for (auto trial = 0; trial < 50; trial++) {
         auto seed = rd();
         Sdt = geometric_classic_dedup(seed, prob, Nblocks);
         CGd = pt::dedup::compression_gain(m, Smd, Nblocks, Si, Sdt, f);
@@ -52,18 +58,18 @@ int main() {
     }
     increment = pow(10, digits(Nblocks)-1);
   }
-
-  return 0;
 }
 
 unsigned int geometric_classic_dedup(unsigned int seed, float prob, unsigned int Nblocks) {
-  std::mt19937_64 gen {seed};
-  std::geometric_distribution<> gd {prob};
+  pt::generators::std::GeometricDist gen {seed, prob};
   pt::dedup::Table dedupTable;
+
+  //one cold run of the random number generator
+  gen(100000);
 
   auto i = Nblocks;
   while (i-- > 0)
-    dedupTable.insert(gd(gen));
+    dedupTable.insert(gen());
 
   return dedupTable.entries();
 }
