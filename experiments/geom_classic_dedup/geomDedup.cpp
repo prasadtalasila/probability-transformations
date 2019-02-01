@@ -46,8 +46,8 @@ void multiple_experiments() {
   std::random_device rd;
   int increment = 1;
   char str [100];
-  for (auto Nblocks = 10000; Nblocks <= 1000000; Nblocks += increment) {
-    for (auto prob = 0.001; prob < 0.015; prob += 0.05) {
+  for (auto Nblocks = 1; Nblocks <= 1000000; Nblocks += increment) {
+    for (auto prob = 0.001; prob < 0.005; prob += 0.05) {
       for (auto trial = 0; trial < 50; trial++) {
         auto seed = rd();
         Sdt = geometric_classic_dedup(seed, prob, Nblocks);
