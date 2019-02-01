@@ -3,8 +3,7 @@ Deduplication of input following the geometric distribution.
 */
 
 #include <random>
-
-#include "pt/dedup/dedup.hpp"
+#include <tuple>
 
 namespace pt {
   namespace generators {
@@ -13,13 +12,13 @@ namespace pt {
       public:
         //seed for MT64 generator and prob is the probability for geometric distribution
         GeometricDist(unsigned int seed, float prob);
-        void run(unsigned int steps);
-        pt::dedup::Table result();
         void reset();
+        bool operator==(pt::generators::std::GeometricDist &other);
+        unsigned int operator()();
+        unsigned int operator()(unsigned int steps);
       private:
         unsigned int seed;
         float prob;
-        pt::dedup::Table dedupTable;
         ::std::mt19937_64 gen;
         ::std::geometric_distribution<> gd;
       };
@@ -28,22 +27,26 @@ namespace pt {
 }
 
 pt::generators::std::GeometricDist::GeometricDist(unsigned int seed, float prob) :
-    seed(seed), prob(prob), gen(seed), gd(prob) {
-      dedupTable = pt::dedup::Table();
-    }
-
-void pt::generators::std::GeometricDist::run(unsigned int steps) {
-    auto i = steps;
-    while (i-- > 0)
-      dedupTable.insert(gd(gen));
-}
-
-pt::dedup::Table
-  pt::generators::std::GeometricDist::result() {
-    return dedupTable;
-  }
+    seed(seed), prob(prob), gen(seed), gd(prob) { }
 
 void pt::generators::std::GeometricDist::reset() {
     gen = ::std::mt19937_64(seed);
     gd = ::std::geometric_distribution<>(prob);
+}
+
+bool pt::generators::std::GeometricDist::operator==(
+  pt::generators::std::GeometricDist &other) {
+    return ::std::tie(seed, prob) ==
+           ::std::tie(other.seed, other.prob);
+}
+
+unsigned int pt::generators::std::GeometricDist::operator()() {
+    return gd(gen);
+}
+
+unsigned int pt::generators::std::GeometricDist::operator()(unsigned int steps) {
+    auto i = steps;
+    while (i-- > 1)
+      gd(gen);
+    return gd(gen);
 }

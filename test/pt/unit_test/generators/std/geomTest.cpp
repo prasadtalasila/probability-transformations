@@ -1,27 +1,42 @@
 #include <gtest/gtest.h>
+#include <tuple>
 
 #include "pt/generators/std/geom.cpp"
 
 TEST(GeometricDist, CreateTest) {
   pt::generators::std::GeometricDist geom {0, 0.5};
-  auto dedupTable = geom.result();
-  ASSERT_TRUE(dedupTable.entries() == 0);
+  ASSERT_NE(&geom, nullptr);
+}
+
+TEST(GeometricDist, SingleRunTest) {
+  pt::generators::std::GeometricDist geom {0, 0.5};
+  auto result = geom();
+  ASSERT_EQ(result, (unsigned int) 0);
+}
+
+TEST(GeometricDist, ResetTest) {
+  pt::generators::std::GeometricDist geom {0, 0.5};
+
+  auto initial = geom(10);
+  geom.reset();
+  auto second = geom(10);
+
+  ASSERT_EQ(initial, (unsigned int) 3);
+  ASSERT_EQ(second, (unsigned int) 3);
 }
 
 TEST(GeometricDist, SmallRunTest) {
   pt::generators::std::GeometricDist geom {0, 0.5};
-  geom.run(10);
-  auto dedupTable = geom.result();
-  printf("%d\n", dedupTable.entries());
-  ASSERT_TRUE(dedupTable.entries() == 5);
+  auto result = geom(100);
+  ASSERT_EQ(result, (unsigned int) 2);
 }
 
 TEST(GeometricDist, LargeRunTest) {
   pt::generators::std::GeometricDist geom {0, 0.5};
-  geom.run(1000);
-  auto dedupTable = geom.result();
-  ASSERT_TRUE(dedupTable.entries() == 10);
+  auto result = geom(1000);
+  ASSERT_EQ(result, (unsigned int) 1);
 }
+
 
 
 int main(int argc, char **argv) {
