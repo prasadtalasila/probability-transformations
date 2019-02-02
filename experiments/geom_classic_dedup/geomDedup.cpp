@@ -6,13 +6,13 @@ Deduplication of input following the geometric distribution.
 #include <random>
 #include <aloha/aloha.hpp>
 
+#include "util.hpp"
 #include "pt/dedup/dedup.hpp"
 #include "pt/dedup/table.cpp"
 #include "pt/generators/std/geom.cpp"
 
 void multiple_experiments();
 unsigned int geometric_classic_dedup(unsigned int seed, float prob, unsigned int Nblocks);
-int digits(unsigned int number);
 
 int main() {
   multiple_experiments();
@@ -72,13 +72,4 @@ unsigned int geometric_classic_dedup(unsigned int seed, float prob, unsigned int
     dedupTable.insert(gen());
 
   return dedupTable.entries();
-}
-
-int digits(unsigned int number) {
-  int digits = 0;
-  while(number > 0) {
-    number = number/10;
-    digits++;
-  }
-  return digits;
 }

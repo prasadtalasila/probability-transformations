@@ -42,10 +42,15 @@ def build(bld):
         includes = './src',
         export_includes = './src'
     )
+    bld(name = 'experiments_includes',
+        includes = './experiments',
+        export_includes = './experiments'
+    )
 
     bld.recurse('src/pt/dedup')
     bld.recurse('src/pt/generators/block')
     bld.recurse('src/pt/generators/std')
+    bld.recurse('test/experiments')
     bld.recurse('test/pt/unit_test/dedup')
     bld.recurse('test/pt/unit_test/generators/block')
     bld.recurse('test/pt/unit_test/generators/std')
@@ -57,6 +62,7 @@ def test(ctx):
     Runs all the tests.
     """
 
+    ctx.recurse('test/experiments')
     ctx.recurse('test/pt/unit_test/dedup')
     ctx.recurse('test/pt/unit_test/generators/block')
     ctx.recurse('test/pt/unit_test/generators/std')
