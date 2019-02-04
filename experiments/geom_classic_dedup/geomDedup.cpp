@@ -42,18 +42,24 @@ void multiple_experiments() {
   /*
   Iterate over different input sizes (Nblocks) and different probabilities (prob)
   of geometric distribution and different random seeds.
+  N = 1,2,..,9,10,20,...,90,100,200,300,...,900,1000,2000,....,10^12
+  prob = 10^⁻5,2x10^-5,...,9x10^-5,10^-4,2x10^-4,...,9x10^-4,10^-3,....,
+         10^⁻1,2x10^-1,...,9x10^-1
   */
   std::random_device rd;
   int increment = 1;
   char str [100];
-  for (auto Nblocks = 1; Nblocks <= 1000000; Nblocks += increment) {
-    for (auto prob = 0.001; prob < 0.005; prob += 0.05) {
-      for (auto trial = 0; trial < 50; trial++) {
-        auto seed = rd();
-        Sdt = geometric_classic_dedup(seed, prob, Nblocks);
-        CGd = pt::dedup::compression_gain(m, Smd, Nblocks, Si, Sdt, f);
-        snprintf(str, 100, "%u,%f,%u,%u,%f", seed, prob, Nblocks, Sdt, CGd);
-        dataLog.data(str);
+  for (auto Nblocks = 1; Nblocks <= pow(10,12); Nblocks += increment) {
+    for (auto scale = 5; scale > 0; scale--) {
+      for (auto prob = pow(10, -scale); prob < pow(10, 1-scale);
+            prob += pow(10, -scale)) {
+          for (auto trial = 0; trial < 50; trial++) {
+            auto seed = rd();
+            Sdt = geometric_classic_dedup(seed, prob, Nblocks);
+            CGd = pt::dedup::compression_gain(m, Smd, Nblocks, Si, Sdt, f);
+            snprintf(str, 100, "%u,%f,%u,%u,%f", seed, prob, Nblocks, Sdt, CGd);
+            dataLog.data(str);
+          }
       }
     }
     increment = pow(10, digits(Nblocks)-1);
