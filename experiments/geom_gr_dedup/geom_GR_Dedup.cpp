@@ -13,7 +13,7 @@ Deduplication of input following the geometric distribution.
 
 void multiple_experiments();
 unsigned int geometric_GR_dedup(unsigned int seed, float prob,
-                                unsigned int Nblocks);
+                                unsigned long long Nblocks);
 
 int main() {
   multiple_experiments();
@@ -24,6 +24,7 @@ void multiple_experiments() {
   //create header for the data log
   aloha::aloha dataLog {std::string("./geom_GR_Dedup.log")};
   dataLog.data("seed,probability,N,Sgdt,CGgd");
+  dataLog.timestamp_on();
 
   /*
   m = block size in bytes
@@ -52,16 +53,16 @@ void multiple_experiments() {
   std::random_device rd;
   int increment = 1;
   char str [100];
-  for (auto Nblocks = 1; Nblocks <= pow(10,12); Nblocks += increment) {
+  for (unsigned long long Nblocks = 1; Nblocks <= pow(10,12); Nblocks += increment) {
     for (auto scale = 5; scale > 0; scale--) {
       for (auto prob = pow(10, -scale); prob < pow(10, 1-scale);
-            prob += pow(10, -scale)) {
+           prob += pow(10, -scale)) {
           for (auto trial = 0; trial < 50; trial++) {
             auto seed = rd();
             Sgdt = geometric_GR_dedup(seed, prob, Nblocks);
             CGgd = pt::dedup::compression_gain_gd(m, Smd, Nblocks,
                                                   Spi, Sp, Sd, Sgdt, f);
-            snprintf(str, 100, "%u,%f,%u,%u,%f", seed, prob, Nblocks, Sgdt, CGgd);
+            snprintf(str, 100, "%u,%f,%llu,%u,%f", seed, prob, Nblocks, Sgdt, CGgd);
             dataLog.data(str);
           }
       }
@@ -71,14 +72,23 @@ void multiple_experiments() {
 }
 
 unsigned int geometric_GR_dedup(unsigned int seed, float prob,
-                                unsigned int Nblocks) {
+                                unsigned long long Nblocks) {
+  //create header for the progress log
+  aloha::aloha progressLog {std::string("./geom_GR_dedup_progress.log")};
+  char str [100];
+  snprintf(str, 100, "seed, probability, Nbloks, progress");
+  progressLog.info(str);
+
   pt::generators::std::GeometricDist gen {seed, prob};
   pt::dedup::Table dedupTable;
 
   //one cold run of the random number generator
   gen(100000);
+
   auto i = Nblocks;
   while (i-- > 0) {
+     snprintf(str, 100, "%u,%f,%llu,%llu", seed, prob, Nblocks, i);
+     progressLog.info(str);
      auto block = gen();
      auto pivot = block & 0xFF00; //take top 16-bits
      //auto deviation = block & 0xFF; //take bottom 16-bits
