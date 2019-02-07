@@ -23,9 +23,9 @@ namespace pt {
     Sdt = size of deduplication table (a positive integer)
     f = number of files
     */
-    float compression_gain(int m, int Smd, int N, int Si, int Sdt, int f=1) {
-        float num = m + ((float) Smd / N);
-        float den = Si + ((float) Smd / N) + ((float) Sdt / (f*N))*(Si + m);
+    double compression_gain(int m, int Smd, unsigned long long N, int Si, int Sdt, int f=1) {
+        double num = m + ((double) Smd / N);
+        float den = Si + ((double) Smd / N) + ((double) Sdt / (f*N))*(Si + m);
         return num/den;
     }
 
@@ -40,11 +40,11 @@ namespace pt {
     Sgdt = size of generalized deduplication table (a positive integer)
     f = number of files
     */
-    float compression_gain_gd(int m, int Smd, int N, int Spi, int Sp,
+    double compression_gain_gd(int m, int Smd, unsigned long long N, int Spi, int Sp,
                               int Sd, int Sgdt, int f=1) {
-        float num = m + ((float) Smd / N);
-        float den = Spi + Sd + ((float) Smd / N) +
-                    ((float) Sgdt / (f*N))*(Spi + Sp);
+        double num = m + ((double) Smd / N);
+        double den = Spi + Sd + ((double) Smd / N) +
+                    ((double) Sgdt / (f*N))*(Spi + Sp);
         return num/den;
     }
   }
