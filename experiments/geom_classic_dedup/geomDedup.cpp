@@ -70,12 +70,6 @@ void multiple_experiments() {
 
 unsigned int geometric_classic_dedup(unsigned int seed, float prob,
                                      unsigned long long Nblocks) {
-  //create header for the progress log
-  aloha::aloha progressLog {std::string("./geom_classic_dedup_progress.log")};
-  char str [100];
-  snprintf(str, 100, "seed, probability, Nbloks, progress");
-  progressLog.info(str);
-
   pt::generators::std::GeometricDist gen {seed, prob};
   pt::dedup::Table dedupTable;
 
@@ -84,8 +78,6 @@ unsigned int geometric_classic_dedup(unsigned int seed, float prob,
 
   auto i = Nblocks;
   while (i-- > 0) {
-    snprintf(str, 100, "%u,%f,%llu,%llu", seed, prob, Nblocks, i);
-    progressLog.info(str);
     dedupTable.insert(gen());
   }
 

@@ -41,7 +41,7 @@ void multiple_experiments() {
   int Smd = 40;
   int Spi = 2;
   int Sp = 1022;
-  int Sd = 2;
+  int Sd = 1;
   int Sgdt;
   int f=1;
   float CGgd;
@@ -73,12 +73,6 @@ void multiple_experiments() {
 
 unsigned int geometric_GR_dedup(unsigned int seed, float prob,
                                 unsigned long long Nblocks) {
-  //create header for the progress log
-  aloha::aloha progressLog {std::string("./geom_GR_dedup_progress.log")};
-  char str [100];
-  snprintf(str, 100, "seed, probability, Nbloks, progress");
-  progressLog.info(str);
-
   pt::generators::std::GeometricDist gen {seed, prob};
   pt::dedup::Table dedupTable;
 
@@ -87,11 +81,9 @@ unsigned int geometric_GR_dedup(unsigned int seed, float prob,
 
   auto i = Nblocks;
   while (i-- > 0) {
-     snprintf(str, 100, "%u,%f,%llu,%llu", seed, prob, Nblocks, i);
-     progressLog.info(str);
      auto block = gen();
-     auto pivot = block & 0xFF00; //take top 16-bits
-     //auto deviation = block & 0xFF; //take bottom 16-bits
+     //take top 3 bytes of 4-byte number
+     auto pivot = block & 0xFFFFFF00;
      dedupTable.insert(pivot);
   }
 
