@@ -4,3 +4,8 @@ def build(bld):
                 includes=['include/'],
                 use=['aloha_includes', 'pt_includes']
     )
+    bld.objects(source='uniform.cpp',
+                target='uniform',
+                includes=['include/'],
+                use=['aloha_includes', 'pt_includes']
+    )

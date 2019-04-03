@@ -6,7 +6,7 @@ from scripts.waf import utils
 from waflib.Tools.compiler_cxx import cxx_compiler
 
 APPNAME = 'probability-transformations'
-VERSION = '0.1'
+VERSION = '0.2'
 
 cxx_compiler['linux'] = ['clang++']
 

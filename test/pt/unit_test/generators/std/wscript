@@ -10,7 +10,15 @@ def build(bld):
         linkflags=['-pthread'],
         use = ['table', 'aloha_includes', 'pt_includes', 'gtest']
         )
+    bld(features='cxx cxxprogram',
+        source='uniformTest.cpp',
+        target='uniformTest',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['table', 'aloha_includes', 'pt_includes', 'gtest']
+        )
 
 def test(ctx):
     print(os.getcwd())
-    utils.exec_command(ctx, './build/test/pt/unit_test/generators/std/geomTest')
+    utils.exec_command(ctx, './build/test/pt/unit_test/generators/std/uniformTest')

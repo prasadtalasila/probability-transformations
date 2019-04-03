@@ -1,5 +1,5 @@
 /*
-Deduplication of input following the geometric distribution.
+integer generator from geometric distribution.
 */
 
 #include <random>
