@@ -1,3 +1,4 @@
+#include <limits>
 #include <gtest/gtest.h>
 
 #include "pt/generators/std/uniform.cpp"
@@ -34,6 +35,22 @@ TEST(UniformDist, LargeRunTest) {
   pt::generators::std::UniformDist uniform {0, 0, 100};
   auto result = uniform(1000);
   ASSERT_EQ(result, (unsigned int) 74);
+}
+
+TEST(UniformDist, LargeRangeTest) {
+  auto min = std::numeric_limits<unsigned int>::min();
+  auto max = std::numeric_limits<unsigned int>::max();
+  pt::generators::std::UniformDist uniform {0, min, max};
+  auto result = uniform(100);
+  ASSERT_EQ(result, (unsigned int) 1388520715);
+}
+
+TEST(UniformDist, LargeRangeLargeRunTest) {
+  auto min = std::numeric_limits<unsigned int>::min();
+  auto max = std::numeric_limits<unsigned int>::max();
+  pt::generators::std::UniformDist uniform {0, min, max};
+  auto result = uniform(1000);
+  ASSERT_EQ(result, (unsigned int) 1294273235);
 }
 
 

@@ -1,0 +1,93 @@
+/*
+Deduplication of input following the uniform distribution using Golomb Rice transform function.
+*/
+
+#include <math.h>
+#include <random>
+#include <aloha/aloha.hpp>
+
+#include "util.hpp"
+#include "pt/dedup/dedup.hpp"
+#include "pt/dedup/table.cpp"
+#include "pt/generators/std/uniform.cpp"
+
+void multiple_experiments();
+unsigned int uniform_GR_dedup(unsigned int seed, unsigned int min,
+                              unsigned int max, unsigned long long Nblocks);
+
+int main() {
+  multiple_experiments();
+  return 0;
+}
+
+void multiple_experiments() {
+  //create header for the data log
+  aloha::aloha dataLog {std::string("./uniform_GR_Dedup.log")};
+  dataLog.data("seed,min,max,N,Sgdt,CGgd");
+  dataLog.timestamp_on();
+
+  /*
+  m = block size in bytes
+  Smd = meta data of a file in bytes
+  N = number of blocks per file
+  Spi = size of pivot index (a positive integer)
+  Sp =  size of pivot (a positive integer)
+  Sd =  size of deviation (a positive integer)
+  Sgdt = size of generalized deduplication table (a positive integer)
+  f = number of files
+  CGgd = compression gain of the generalized deduplication
+  min = minimum number for the range of uniform distribution
+  */
+  int m = 1024;
+  int Smd = 40;
+  int Spi = 2;
+  int Sp = 1022;
+  int Sd = 1;
+  int Sgdt;
+  int f=1;
+  float CGgd;
+  auto min = 0;
+
+  /*
+  Iterate over different input sizes (Nblocks) and different probabilities (prob)
+  of geometric distribution and different random seeds.
+  */
+  std::random_device rd;
+  int increment = 1;
+  char str [100];
+  for (unsigned long long Nblocks = 100; Nblocks <= pow(10,12); Nblocks += increment) {
+    for (auto scale = 5; scale > 0; scale--) {
+      for (unsigned int max = pow(10, scale); max < pow(10, scale+1);
+           max += pow(10, scale)) {
+          for (auto trial = 0; trial < 50; trial++) {
+            auto seed = rd();
+            Sgdt = uniform_GR_dedup(seed, min, max, Nblocks);
+            CGgd = pt::dedup::compression_gain_gd(m, Smd, Nblocks,
+                                                  Spi, Sp, Sd, Sgdt, f);
+            snprintf(str, 100, "%u,%u,%u,%llu,%u,%f", seed, min, max, Nblocks, Sgdt, CGgd);
+            dataLog.data(str);
+          }
+      }
+    }
+    increment = pow(10, digits(Nblocks)-1);
+  }
+}
+
+unsigned int uniform_GR_dedup(unsigned int seed, unsigned int min,
+                              unsigned int max, unsigned long long Nblocks) {
+  pt::generators::std::UniformDist gen {seed, min, max};
+  pt::dedup::Table dedupTable;
+
+  //one cold run of the random number generator
+  gen(100000);
+
+  auto i = Nblocks;
+  while (i-- > 0) {
+     auto block = gen();
+     //take top 3 bytes of 4-byte number
+     auto pivot = block & 0xFFFFFF00;
+     dedupTable.insert(pivot);
+  }
+
+  return dedupTable.entries();
+}

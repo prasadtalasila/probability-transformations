@@ -56,6 +56,8 @@ def build(bld):
     bld.recurse('test/pt/unit_test/generators/std')
     bld.recurse('experiments/geom_classic_dedup')
     bld.recurse('experiments/geom_gr_dedup')
+    bld.recurse('experiments/uniform_classic_dedup')
+    bld.recurse('experiments/uniform_gr_dedup')
 
 def test(ctx):
     """
