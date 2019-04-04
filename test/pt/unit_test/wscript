@@ -2,8 +2,10 @@ def build(bld):
     bld.recurse('dedup')
     bld.recurse('generators/block')
     bld.recurse('generators/std')
+    bld.recurse('transforms/std')
 
 def test(ctx):
     ctx.recurse('dedup')
     ctx.recurse('generators/block')
     ctx.recurse('generators/std')
+    ctx.recurse('transforms/std')

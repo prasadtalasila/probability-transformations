@@ -1,3 +1,4 @@
 def build(bld):
     bld.recurse('dedup')
     bld.recurse('generators')
+    bld.recurse('transforms')

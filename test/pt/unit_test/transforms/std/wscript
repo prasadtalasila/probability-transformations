@@ -1,0 +1,17 @@
+import os
+from scripts.waf import utils
+
+def build(bld):
+    bld(features='cxx cxxprogram',
+        source='GolombRiceTest.cpp',
+        target='GolombRiceTest',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['aloha_includes', 'pt_includes', 'gtest']
+        )
+
+def test(ctx):
+    print(os.getcwd())
+    utils.exec_command(ctx,
+        './build/test/pt/unit_test/transforms/std/GolombRiceTest')

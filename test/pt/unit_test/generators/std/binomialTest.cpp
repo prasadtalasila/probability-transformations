@@ -1,4 +1,3 @@
-#include <limits>
 #include <gtest/gtest.h>
 
 #include "pt/generators/std/binomial.cpp"

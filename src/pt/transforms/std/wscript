@@ -1,0 +1,6 @@
+def build(bld):
+    bld.objects(source='GolombRice.cpp',
+                target='GolombRice',
+                includes=['include/'],
+                use=['aloha_includes', 'pt_includes']
+    )

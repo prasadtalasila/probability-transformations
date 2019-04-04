@@ -6,5 +6,9 @@ def build(bld):
     bld.recurse('uniform')
 
 def experiments(ctx):
-    utils.exec_command(ctx, './build/experiments/gr_deduplication/geom_classic_dedup/geomDedup')
-    utils.exec_command(ctx, './build/experiments/gr_deduplication/geom_gr_dedup/geom_GR_Dedup')
+    utils.exec_command(ctx, './build/experiments/deduplication/classic/' +
+                            'binomial/binomialDedup')
+    utils.exec_command(ctx, './build/experiments/deduplication/classic/' +
+                            'geom/geomDedup')
+    utils.exec_command(ctx, './build/experiments/deduplication/classic/' +
+                            'uniform/uniformDedup')

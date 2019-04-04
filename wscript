@@ -62,8 +62,7 @@ def experiments(ctx):
     Runs all the experiments.
     """
 
-    utils.exec_command(ctx, './build/experiments/gr_deduplication/geom_classic_dedup/geomDedup')
-    utils.exec_command(ctx, './build/experiments/gr_deduplication/geom_gr_dedup/geom_GR_Dedup')
+    ctx.recurse('experiments')
 
 def dist(ctx):
     """
