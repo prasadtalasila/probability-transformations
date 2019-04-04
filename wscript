@@ -37,39 +37,25 @@ def build(bld):
     #bld.program(features="cxx cxxprogram",
     #             source='code/S3API.hpp', target='S3API',
     #            name='S3API', export_includes='../../')
-
-    bld(name = 'pt_includes',
-        includes = './src',
-        export_includes = './src'
-    )
     bld(name = 'experiments_includes',
         includes = './experiments',
         export_includes = './experiments'
     )
+    bld(name = 'pt_includes',
+        includes = './src',
+        export_includes = './src'
+    )
 
-    bld.recurse('src/pt/dedup')
-    bld.recurse('src/pt/generators/block')
-    bld.recurse('src/pt/generators/std')
-#    bld.recurse('test/experiments')
-    bld.recurse('test/pt/unit_test/dedup')
-    bld.recurse('test/pt/unit_test/generators/block')
-    bld.recurse('test/pt/unit_test/generators/std')
-    bld.recurse('experiments/gr_deduplication/binomial_classic_dedup')
-    bld.recurse('experiments/gr_deduplication/binomial_gr_dedup')
-    bld.recurse('experiments/gr_deduplication/geom_classic_dedup')
-    bld.recurse('experiments/gr_deduplication/geom_gr_dedup')
-    bld.recurse('experiments/gr_deduplication/uniform_classic_dedup')
-    bld.recurse('experiments/gr_deduplication/uniform_gr_dedup')
+    bld.recurse('src')
+    bld.recurse('test')
+    bld.recurse('experiments')
 
 def test(ctx):
     """
     Runs all the tests.
     """
 
-    ctx.recurse('test/experiments/gr_deduplication')
-    ctx.recurse('test/pt/unit_test/dedup')
-    ctx.recurse('test/pt/unit_test/generators/block')
-    ctx.recurse('test/pt/unit_test/generators/std')
+    ctx.recurse('test')
 
 def experiments(ctx):
     """
@@ -103,4 +89,4 @@ def distclean(ctx):
     utils.delete(ctx, 'build_current')
     utils.delete(ctx, 'resolve_symlinks')
     utils.delete(ctx, 'resolved_dependencies')
-    utils.delete(ctx, 'probability-transformations-0.1.tar.bz2')
+    utils.delete(ctx, 'probability-transformations-0.2.tar.bz2')

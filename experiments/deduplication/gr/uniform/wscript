@@ -1,9 +1,9 @@
 def build(bld):
     bld(features='cxx cxxprogram',
-        source='uniformDedup.cpp',
-        target='uniformDedup',
+        source='uniform_GR_Dedup.cpp',
+        target='uniform_GR_Dedup',
         includes=['include/', '../'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes']
+        use = ['aloha_includes', 'pt_includes', 'experiments_includes']
         )

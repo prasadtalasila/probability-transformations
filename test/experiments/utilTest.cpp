@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "gr_deduplication/util.hpp"
+#include "util.hpp"
 
 class ExperimentsUtilTest : public ::testing::Test {
 };

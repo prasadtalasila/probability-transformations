@@ -1,0 +1,10 @@
+from scripts.waf import utils
+
+def build(bld):
+    bld.recurse('binomial')
+    bld.recurse('geom')
+    bld.recurse('uniform')
+
+def experiments(ctx):
+    utils.exec_command(ctx, './build/experiments/gr_deduplication/geom_classic_dedup/geomDedup')
+    utils.exec_command(ctx, './build/experiments/gr_deduplication/geom_gr_dedup/geom_GR_Dedup')

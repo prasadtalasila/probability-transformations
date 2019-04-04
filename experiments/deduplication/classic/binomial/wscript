@@ -1,9 +1,9 @@
 def build(bld):
     bld(features='cxx cxxprogram',
-        source='geom_GR_Dedup.cpp',
-        target='geom_GR_Dedup',
+        source='binomialDedup.cpp',
+        target='binomialDedup',
         includes=['include/', '../'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes']
+        use = ['aloha_includes', 'pt_includes', 'experiments_includes']
         )
