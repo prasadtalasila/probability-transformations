@@ -9,11 +9,11 @@ Deduplication of input following the geometric distribution.
 #include "util.hpp"
 #include "pt/dedup/dedup.hpp"
 #include "pt/dedup/table.cpp"
-#include "pt/generators/std/uniform.cpp"
+#include "pt/generators/std/binomial.cpp"
 
 void multiple_experiments();
-unsigned int uniform_classic_dedup(unsigned int seed, unsigned int min,
-                                   unsigned int max, unsigned long long Nblocks);
+unsigned int binomial_classic_dedup(unsigned int seed, unsigned int N,
+                                   float prob, unsigned long long Nblocks);
 
 int main() {
   multiple_experiments();
@@ -22,8 +22,8 @@ int main() {
 
 void multiple_experiments() {
   //create header for the data log
-  aloha::aloha dataLog {std::string("./uniform_classic_dedup.log")};
-  dataLog.data("seed,min,max,N,Sgdt,CGgd");
+  aloha::aloha dataLog {std::string("./binomial_classic_dedup.log")};
+  dataLog.data("seed,N,prob,Nblocks,Sdt,CGd");
   dataLog.timestamp_on();
 
   /*
@@ -33,7 +33,7 @@ void multiple_experiments() {
   Sdt = size of deduplication table (a positive integer)
   f = number of files
   CGd = compression gain of the classic deduplication
-  min = minimum number for the range of uniform distribution
+  prob = probability of binomial distribution
   */
   int m = 1024;
   int Smd = 40;
@@ -41,27 +41,25 @@ void multiple_experiments() {
   int Sdt;
   int f=1;
   float CGd;
-  auto min = 0;
+  float prob = 0.5;
 
   /*
-  Iterate over different input sizes (Nblocks) and different probabilities (prob)
-  of geometric distribution and different random seeds.
+  Iterate over different input sizes (Nblocks) of binomial distribution and
+  different random seeds.
   N = 1,2,..,9,10,20,...,90,100,200,300,...,900,1000,2000,....,10^12
-  prob = 10^⁻5,2x10^-5,...,9x10^-5,10^-4,2x10^-4,...,9x10^-4,10^-3,....,
-         10^⁻1,2x10^-1,...,9x10^-1
   */
   std::random_device rd;
   int increment = 1;
   char str [100];
   for (unsigned long long Nblocks = 100; Nblocks <= pow(10,12); Nblocks += increment) {
     for (auto scale = 5; scale > 0; scale--) {
-      for (unsigned int max = pow(10, scale); max < pow(10, scale+1);
-           max += pow(10, scale)) {
+      for (unsigned int N = pow(10, scale); N < pow(10, scale+1);
+           N += pow(10, scale)) {
           for (auto trial = 0; trial < 50; trial++) {
             auto seed = rd();
-            Sdt = uniform_classic_dedup(seed, min, max, Nblocks);
+            Sdt = binomial_classic_dedup(seed, N, prob, Nblocks);
             CGd = pt::dedup::compression_gain(m, Smd, Nblocks, Si, Sdt, f);
-            snprintf(str, 100, "%u,%u,%u,%llu,%u,%f", seed, min, max, Nblocks, Sdt, CGd);
+            snprintf(str, 100, "%u,%u,%f,%llu,%u,%f", seed, N, prob, Nblocks, Sdt, CGd);
             dataLog.data(str);
           }
       }
@@ -70,10 +68,9 @@ void multiple_experiments() {
   }
 }
 
-unsigned int uniform_classic_dedup(unsigned int seed, unsigned int min,
-                                   unsigned int max,
-                                   unsigned long long Nblocks) {
-  pt::generators::std::UniformDist gen {seed, min, max};
+unsigned int binomial_classic_dedup(unsigned int seed, unsigned int N,
+                                   float prob, unsigned long long Nblocks) {
+  pt::generators::std::BinomialDist gen {seed, N, prob};
   pt::dedup::Table dedupTable;
 
   //one cold run of the random number generator

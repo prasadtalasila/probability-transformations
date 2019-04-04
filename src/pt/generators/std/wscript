@@ -9,3 +9,8 @@ def build(bld):
                 includes=['include/'],
                 use=['aloha_includes', 'pt_includes']
     )
+    bld.objects(source='binomial.cpp',
+                target='binomial',
+                includes=['include/'],
+                use=['aloha_includes', 'pt_includes']
+    )

@@ -50,21 +50,23 @@ def build(bld):
     bld.recurse('src/pt/dedup')
     bld.recurse('src/pt/generators/block')
     bld.recurse('src/pt/generators/std')
-    bld.recurse('test/experiments')
+#    bld.recurse('test/experiments')
     bld.recurse('test/pt/unit_test/dedup')
     bld.recurse('test/pt/unit_test/generators/block')
     bld.recurse('test/pt/unit_test/generators/std')
-    bld.recurse('experiments/geom_classic_dedup')
-    bld.recurse('experiments/geom_gr_dedup')
-    bld.recurse('experiments/uniform_classic_dedup')
-    bld.recurse('experiments/uniform_gr_dedup')
+    bld.recurse('experiments/gr_deduplication/binomial_classic_dedup')
+    bld.recurse('experiments/gr_deduplication/binomial_gr_dedup')
+    bld.recurse('experiments/gr_deduplication/geom_classic_dedup')
+    bld.recurse('experiments/gr_deduplication/geom_gr_dedup')
+    bld.recurse('experiments/gr_deduplication/uniform_classic_dedup')
+    bld.recurse('experiments/gr_deduplication/uniform_gr_dedup')
 
 def test(ctx):
     """
     Runs all the tests.
     """
 
-    ctx.recurse('test/experiments')
+    ctx.recurse('test/experiments/gr_deduplication')
     ctx.recurse('test/pt/unit_test/dedup')
     ctx.recurse('test/pt/unit_test/generators/block')
     ctx.recurse('test/pt/unit_test/generators/std')
@@ -74,8 +76,8 @@ def experiments(ctx):
     Runs all the experiments.
     """
 
-    utils.exec_command(ctx, './build/experiments/geom_classic_dedup/geomDedup')
-    utils.exec_command(ctx, './build/experiments/geom_gr_dedup/geom_GR_Dedup')
+    utils.exec_command(ctx, './build/experiments/gr_deduplication/geom_classic_dedup/geomDedup')
+    utils.exec_command(ctx, './build/experiments/gr_deduplication/geom_gr_dedup/geom_GR_Dedup')
 
 def dist(ctx):
     """

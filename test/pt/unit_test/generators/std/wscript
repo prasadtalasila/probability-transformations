@@ -3,8 +3,24 @@ from scripts.waf import utils
 
 def build(bld):
     bld(features='cxx cxxprogram',
+        source='binomialTest.cpp',
+        target='binomialTest',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['table', 'aloha_includes', 'pt_includes', 'gtest']
+        )
+    bld(features='cxx cxxprogram',
         source='geomTest.cpp',
         target='geomTest',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['table', 'aloha_includes', 'pt_includes', 'gtest']
+        )
+    bld(features='cxx cxxprogram',
+        source='poissonTest.cpp',
+        target='poissonTest',
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
@@ -21,4 +37,7 @@ def build(bld):
 
 def test(ctx):
     print(os.getcwd())
+    utils.exec_command(ctx, './build/test/pt/unit_test/generators/std/binomialTest')
+    utils.exec_command(ctx, './build/test/pt/unit_test/generators/std/geomTest')
+    utils.exec_command(ctx, './build/test/pt/unit_test/generators/std/poissonTest')
     utils.exec_command(ctx, './build/test/pt/unit_test/generators/std/uniformTest')
