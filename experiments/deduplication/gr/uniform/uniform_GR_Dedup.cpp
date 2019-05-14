@@ -56,10 +56,10 @@ void multiple_experiments() {
   std::random_device rd;
   int increment = 1;
   char str [100];
-  for (unsigned long long Nblocks = 100; Nblocks <= pow(10,12); Nblocks += increment) {
-    for (auto scale = 5; scale > 0; scale--) {
+  for (unsigned long long Nblocks = 100; Nblocks <= pow(10,8); Nblocks += increment) {
+    for (auto scale = 5; scale > 2; scale = scale - 2) {
       for (unsigned int max = pow(10, scale); max < pow(10, scale+1);
-           max += pow(10, scale)) {
+           max += pow(10, scale+1)) {
           for (auto trial = 0; trial < 50; trial++) {
             auto seed = rd();
             Sgdt = uniform_GR_dedup(seed, min, max, Nblocks);
