@@ -56,7 +56,7 @@ void multiple_experiments() {
   std::random_device rd;
   int increment = 1;
   char str [100];
-  for (unsigned long long Nblocks = 100; Nblocks <= pow(10,8); Nblocks += increment) {
+  for (unsigned long long Nblocks = 1; Nblocks <= pow(10,10); Nblocks += increment) {
     for (auto scale = 5; scale > 2; scale = scale - 2) {
       for (unsigned int max = pow(10, scale); max < pow(10, scale+1);
            max += pow(10, scale+1)) {
