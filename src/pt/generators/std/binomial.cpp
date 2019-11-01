@@ -5,17 +5,20 @@ integer generator from binomial distribution.
 #include <random>
 #include <tuple>
 
+#include "pt/generators/std/distribution.cpp"
+
 namespace pt {
   namespace generators {
     namespace std {
-      class BinomialDist {
+      class BinomialDist : public Distribution {
       public:
         //seed for MT64 generator and min,max are the range of numbers for binomial distribution
         BinomialDist(unsigned int seed, unsigned int N, float prob);
+        virtual ~BinomialDist();
         void reset();
         bool operator==(pt::generators::std::BinomialDist &other);
-        unsigned int operator()();
-        unsigned int operator()(unsigned int steps);
+        virtual unsigned int operator()() override;
+        virtual unsigned int operator()(unsigned int steps) override;
       private:
         unsigned int seed;
         unsigned int N;
@@ -30,6 +33,8 @@ namespace pt {
 pt::generators::std::BinomialDist::BinomialDist(unsigned int seed,
       unsigned int N, float prob) : seed(seed), N(N), prob(prob),
       gen(seed), binomial(N, prob) { }
+
+pt::generators::std::BinomialDist::~BinomialDist() { }
 
 void pt::generators::std::BinomialDist::reset() {
     gen = ::std::mt19937_64(seed);

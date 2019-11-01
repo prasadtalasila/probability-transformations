@@ -5,17 +5,20 @@ integer generator from geometric distribution.
 #include <random>
 #include <tuple>
 
+#include "pt/generators/std/distribution.cpp"
+
 namespace pt {
   namespace generators {
     namespace std {
-      class GeometricDist {
+      class GeometricDist : public Distribution {
       public:
         //seed for MT64 generator and prob is the probability for geometric distribution
         GeometricDist(unsigned int seed, float prob);
+        virtual ~GeometricDist();
         void reset();
         bool operator==(pt::generators::std::GeometricDist &other);
-        unsigned int operator()();
-        unsigned int operator()(unsigned int steps);
+        virtual unsigned int operator()() override;
+        virtual unsigned int operator()(unsigned int steps) override;
       private:
         unsigned int seed;
         float prob;
@@ -28,6 +31,8 @@ namespace pt {
 
 pt::generators::std::GeometricDist::GeometricDist(unsigned int seed, float prob) :
     seed(seed), prob(prob), gen(seed), gd(prob) { }
+
+pt::generators::std::GeometricDist::~GeometricDist() { }
 
 void pt::generators::std::GeometricDist::reset() {
     gen = ::std::mt19937_64(seed);

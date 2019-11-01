@@ -5,17 +5,20 @@ integer generator from poisson distribution.
 #include <random>
 #include <tuple>
 
+#include "pt/generators/std/distribution.cpp"
+
 namespace pt {
   namespace generators {
     namespace std {
-      class PoissonDist {
+      class PoissonDist : public Distribution {
       public:
         //seed for MT64 generator and prob is the probability for poisson distribution
         PoissonDist(unsigned int seed, unsigned int lambda);
+        virtual ~PoissonDist();
         void reset();
         bool operator==(pt::generators::std::PoissonDist &other);
-        unsigned int operator()();
-        unsigned int operator()(unsigned int steps);
+        virtual unsigned int operator()() override;
+        virtual unsigned int operator()(unsigned int steps) override;
       private:
         unsigned int seed;
         unsigned int lambda;
@@ -29,6 +32,8 @@ namespace pt {
 pt::generators::std::PoissonDist::PoissonDist(unsigned int seed,
     unsigned int lambda) : seed(seed), lambda(lambda), gen(seed),
     poisson(lambda) { }
+
+pt::generators::std::PoissonDist::~PoissonDist() { }
 
 void pt::generators::std::PoissonDist::reset() {
     gen = ::std::mt19937_64(seed);

@@ -22,7 +22,7 @@ int main() {
 
 void multiple_experiments() {
   //create header for the data log
-  aloha::aloha dataLog {std::string("./binomial_classic_dedup.log")};
+  aloha::aloha dataLog {std::string("./binomial_classic_dedup2.log")};
   dataLog.data("seed,N,prob,Nblocks,Sdt,CGd");
   dataLog.timestamp_on();
 
@@ -70,15 +70,16 @@ void multiple_experiments() {
 
 unsigned int binomial_classic_dedup(unsigned int seed, unsigned int N,
                                    float prob, unsigned long long Nblocks) {
-  pt::generators::std::BinomialDist gen {seed, N, prob};
+  pt::generators::std::Distribution *gen =
+      new pt::generators::std::BinomialDist(seed, N, prob);
   pt::dedup::Table dedupTable;
 
   //one cold run of the random number generator
-  gen(100000);
+  gen->operator()(100000);
 
   auto i = Nblocks;
   while (i-- > 0) {
-    dedupTable.insert(gen());
+    dedupTable.insert(gen->operator()());
   }
 
   return dedupTable.entries();

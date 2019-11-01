@@ -5,17 +5,20 @@ integer generator from uniform distribution.
 #include <random>
 #include <tuple>
 
+#include "pt/generators/std/distribution.cpp"
+
 namespace pt {
   namespace generators {
     namespace std {
-      class UniformDist {
+      class UniformDist : public Distribution {
       public:
         //seed for MT64 generator and min,max are the range of numbers for uniform distribution
         UniformDist(unsigned int seed, unsigned int min, unsigned int max);
+        virtual ~UniformDist();
         void reset();
         bool operator==(pt::generators::std::UniformDist &other);
-        unsigned int operator()();
-        unsigned int operator()(unsigned int steps);
+        virtual unsigned int operator()() override;
+        unsigned int operator()(unsigned int steps) override;
       private:
         unsigned int seed;
         unsigned int min;
@@ -30,6 +33,8 @@ namespace pt {
 pt::generators::std::UniformDist::UniformDist(unsigned int seed,
     unsigned int min, unsigned int max) :
     seed(seed), min(min), max(max), gen(seed), uniform(min, max) { }
+
+pt::generators::std::UniformDist::~UniformDist() { }
 
 void pt::generators::std::UniformDist::reset() {
     gen = ::std::mt19937_64(seed);

@@ -1,0 +1,87 @@
+/*
+Deduplication of input following the geometric distribution.
+*/
+
+#include <math.h>
+#include <random>
+#include <aloha/aloha.hpp>
+
+#include "util.hpp"
+#include "pt/dedup/dedup.hpp"
+#include "pt/dedup/table.cpp"
+#include "pt/generators/std/binomial.cpp"
+
+void multiple_experiments();
+unsigned int binomial_classic_dedup(unsigned int seed, unsigned int N,
+                                   float prob, unsigned long long Nblocks);
+
+int main() {
+  multiple_experiments();
+  return 0;
+}
+
+void multiple_experiments() {
+  //create header for the data log
+  aloha::aloha dataLog {std::string("./binomial_classic_dedup2.log")};
+  dataLog.data("seed,N,prob,Nblocks,Sdt,CGd");
+  dataLog.timestamp_on();
+
+  /*
+  m = block size in bytes
+  Smd = meta data of a file in bytes
+  Si = size of index (a positive integer)
+  Sdt = size of deduplication table (a positive integer)
+  f = number of files
+  CGd = compression gain of the classic deduplication
+  prob = probability of binomial distribution
+  */
+  int m = 1024;
+  int Smd = 40;
+  int Si = 2;
+  int Sdt;
+  int f=1;
+  float CGd;
+  float prob = 0.5;
+
+  /*
+  Iterate over different input sizes (Nblocks) of binomial distribution and
+  different random seeds.
+  N = 1,2,..,9,10,20,...,90,100,200,300,...,900,1000,2000,....,10^12
+  */
+  std::random_device rd;
+  int increment = 1;
+  char str [100];
+  for (unsigned long long Nblocks = 1; Nblocks <= pow(10,10); Nblocks += increment) {
+    for (auto scale = 5; scale > 2; scale = scale - 2) {
+      for (unsigned int N = pow(10, scale); N < pow(10, scale+1);
+           N += pow(10, scale+1)) {
+          for (auto trial = 0; trial < 50; trial++) {
+            auto seed = rd();
+            Sdt = binomial_classic_dedup(seed, N, prob, Nblocks);
+            CGd = pt::dedup::compression_gain(m, Smd, Nblocks, Si, Sdt, f);
+            snprintf(str, 100, "%u,%u,%f,%llu,%u,%f", seed, N, prob, Nblocks, Sdt, CGd);
+            dataLog.data(str);
+          }
+      }
+    }
+    increment = pow(10, digits(Nblocks)-1);
+  }
+}
+
+unsigned int binomial_classic_dedup(unsigned int seed, unsigned int N,
+                                   float prob, unsigned long long Nblocks) {
+  pt::generators::std::Distribution *gen =
+      new pt::generators::std::BinomialDist(seed, N, prob);
+  pt::dedup::Table dedupTable;
+
+  //one cold run of the random number generator
+  //gen->operator()(100000);
+
+  auto i = Nblocks;
+  while (i-- > 0) {
+    dedupTable.insert(gen->operator()());
+  }
+  delete gen;
+  
+  return dedupTable.entries();
+}
