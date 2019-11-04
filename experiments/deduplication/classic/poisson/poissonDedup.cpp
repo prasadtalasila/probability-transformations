@@ -9,11 +9,11 @@ Deduplication of input following the geometric distribution.
 #include "util.hpp"
 #include "pt/dedup/dedup.hpp"
 #include "pt/dedup/table.cpp"
-#include "pt/generators/std/binomial.cpp"
+#include "pt/generators/std/poisson.cpp"
 
 void multiple_experiments();
-unsigned int binomial_classic_dedup(unsigned int seed, unsigned int N,
-                                   float prob, unsigned long long Nblocks);
+unsigned int poisson_classic_dedup(unsigned int seed, unsigned int lambda,
+                                   unsigned long long Nblocks);
 
 int main() {
   multiple_experiments();
@@ -22,8 +22,8 @@ int main() {
 
 void multiple_experiments() {
   //create header for the data log
-  aloha::aloha dataLog {std::string("./binomial_classic_dedup2.log")};
-  dataLog.data("seed,N,prob,Nblocks,Sdt,CGd");
+  aloha::aloha dataLog {std::string("./poisson_classic_dedup.log")};
+  dataLog.data("seed, lambda, Nblocks, Sdt, CGd");
   dataLog.timestamp_on();
 
   /*
@@ -33,7 +33,7 @@ void multiple_experiments() {
   Sdt = size of deduplication table (a positive integer)
   f = number of files
   CGd = compression gain of the classic deduplication
-  prob = probability of binomial distribution
+  lamba = parameter of poisson distribution
   */
   int m = 1024;
   int Smd = 40;
@@ -41,7 +41,7 @@ void multiple_experiments() {
   int Sdt;
   int f=1;
   float CGd;
-  float prob = 0.5;
+  auto lambda = 1;
 
   /*
   Iterate over different input sizes (Nblocks) of binomial distribution and
@@ -51,37 +51,32 @@ void multiple_experiments() {
   std::random_device rd;
   int increment = 1;
   char str [100];
-  for (unsigned long long Nblocks = 1; Nblocks <= pow(10,10); Nblocks += increment) {
-    for (auto scale = 5; scale > 2; scale = scale - 2) {
-      for (unsigned int N = pow(10, scale); N < pow(10, scale+1);
-           N += pow(10, scale+1)) {
-          for (auto trial = 0; trial < 50; trial++) {
-            auto seed = rd();
-            Sdt = binomial_classic_dedup(seed, N, prob, Nblocks);
-            CGd = pt::dedup::compression_gain(m, Smd, Nblocks, Si, Sdt, f);
-            snprintf(str, 100, "%u,%u,%f,%llu,%u,%f", seed, N, prob, Nblocks, Sdt, CGd);
-            dataLog.data(str);
-          }
-      }
+  for (unsigned long long Nblocks = 1; Nblocks <= pow(10,9); Nblocks += increment) {
+    for (auto trial = 0; trial < 50; trial++) {
+      auto seed = rd();
+      Sdt = poisson_classic_dedup(seed, lambda, Nblocks);
+      CGd = pt::dedup::compression_gain(m, Smd, Nblocks, Si, Sdt, f);
+      snprintf(str, 100, "%u,%u,%llu,%u,%f", seed, lambda, Nblocks, Sdt, CGd);
+      dataLog.data(str);
     }
     increment = pow(10, digits(Nblocks)-1);
   }
 }
 
-unsigned int binomial_classic_dedup(unsigned int seed, unsigned int N,
-                                   float prob, unsigned long long Nblocks) {
+unsigned int poisson_classic_dedup(unsigned int seed, unsigned int lambda,
+                                   unsigned long long Nblocks) {
   pt::generators::std::Distribution *gen =
-      new pt::generators::std::BinomialDist(seed, N, prob);
+      new pt::generators::std::PoissonDist(seed, lambda);
   pt::dedup::Table dedupTable;
 
   //one cold run of the random number generator
-  //gen->operator()(100000);
+  gen->operator()(1000);
 
   auto i = Nblocks;
   while (i-- > 0) {
     dedupTable.insert(gen->operator()());
   }
   delete gen;
-  
+
   return dedupTable.entries();
 }

@@ -22,7 +22,7 @@ int main() {
 
 void multiple_experiments() {
   //create header for the data log
-  aloha::aloha dataLog {std::string("./binomial_classic_dedup2.log")};
+  aloha::aloha dataLog {std::string("./binomial_classic_dedup.log")};
   dataLog.data("seed,N,prob,Nblocks,Sdt,CGd");
   dataLog.timestamp_on();
 
@@ -51,7 +51,7 @@ void multiple_experiments() {
   std::random_device rd;
   int increment = 1;
   char str [100];
-  for (unsigned long long Nblocks = 1; Nblocks <= pow(10,10); Nblocks += increment) {
+  for (unsigned long long Nblocks = 1; Nblocks <= pow(10,9); Nblocks += increment) {
     for (auto scale = 5; scale > 2; scale = scale - 2) {
       for (unsigned int N = pow(10, scale); N < pow(10, scale+1);
            N += pow(10, scale+1)) {
@@ -75,7 +75,7 @@ unsigned int binomial_classic_dedup(unsigned int seed, unsigned int N,
   pt::dedup::Table dedupTable;
 
   //one cold run of the random number generator
-  gen->operator()(100000);
+  gen->operator()(1000);
 
   auto i = Nblocks;
   while (i-- > 0) {

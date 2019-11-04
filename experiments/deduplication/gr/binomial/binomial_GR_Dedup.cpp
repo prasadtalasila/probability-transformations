@@ -56,7 +56,7 @@ void multiple_experiments() {
   std::random_device rd;
   int increment = 1;
   char str [100];
-  for (unsigned long long Nblocks = 1; Nblocks <= pow(10,10); Nblocks += increment) {
+  for (unsigned long long Nblocks = 1; Nblocks <= pow(10,9); Nblocks += increment) {
     for (auto scale = 5; scale > 2; scale = scale - 2) {
       for (unsigned int N = pow(10, scale); N < pow(10, scale+1);
            N += pow(10, scale+1)) {
@@ -81,7 +81,7 @@ unsigned int binomial_GR_dedup(unsigned int seed, unsigned int N,
   pt::transforms::std::GolombRice gr {1}; //one byte deviation
 
   //one cold run of the random number generator
-  gen(100000);
+  gen(1000);
 
   auto i = Nblocks;
   while (i-- > 0) {

@@ -24,7 +24,7 @@ int main() {
 void multiple_experiments() {
   //create header for the data log
   aloha::aloha dataLog {std::string("./geom_GR_Dedup.log")};
-  dataLog.data("seed,probability,N,Sgdt,CGgd");
+  dataLog.data("seed,probability,Nblocks,Sgdt,CGgd");
   dataLog.timestamp_on();
 
   /*
@@ -54,7 +54,7 @@ void multiple_experiments() {
   std::random_device rd;
   int increment = 1;
   char str [100];
-  for (unsigned long long Nblocks = 1; Nblocks <= pow(10,12); Nblocks += increment) {
+  for (unsigned long long Nblocks = 1; Nblocks <= pow(10,9); Nblocks += increment) {
     for (auto scale = 5; scale > 0; scale--) {
       for (auto prob = pow(10, -scale); prob < pow(10, 1-scale);
            prob += pow(10, -scale)) {
@@ -79,7 +79,7 @@ unsigned int geometric_GR_dedup(unsigned int seed, float prob,
   pt::transforms::std::GolombRice gr {1}; //one byte deviation
 
   //one cold run of the random number generator
-  gen(100000);
+  gen(1000);
 
   auto i = Nblocks;
   while (i-- > 0) {

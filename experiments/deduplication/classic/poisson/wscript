@@ -1,0 +1,9 @@
+def build(bld):
+    bld(features='cxx cxxprogram',
+        source='poissonDedup.cpp',
+        target='poissonDedup',
+        includes=['include/', '../'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['aloha_includes', 'pt_includes', 'experiments_includes']
+        )

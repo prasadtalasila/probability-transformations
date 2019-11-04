@@ -3,6 +3,7 @@ from scripts.waf import utils
 def build(bld):
     bld.recurse('binomial')
     bld.recurse('geom')
+    bld.recurse('poisson')
     bld.recurse('uniform')
 
 def experiments(ctx):
@@ -10,5 +11,7 @@ def experiments(ctx):
                             'binomial/binomial_GR_Dedup')
     utils.exec_command(ctx, './build/experiments/deduplication/gr/' +
                             'geom/geom_GR_Dedup')
+    utils.exec_command(ctx, './build/experiments/deduplication/gr/' +
+                            'poisson/poisson_GR_Dedup')
     utils.exec_command(ctx, './build/experiments/deduplication/gr/' +
                             'uniform/uniform_GR_Dedup')

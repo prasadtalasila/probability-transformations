@@ -1,0 +1,92 @@
+/*
+Deduplication of input following the uniform distribution using Golomb Rice transform function.
+*/
+
+#include <math.h>
+#include <random>
+#include <aloha/aloha.hpp>
+
+#include "util.hpp"
+#include "pt/dedup/dedup.hpp"
+#include "pt/dedup/table.cpp"
+#include "pt/generators/std/poisson.cpp"
+#include "pt/transforms/std/GolombRice.cpp"
+
+void multiple_experiments();
+unsigned int poisson_GR_dedup(unsigned int seed, unsigned int lambda,
+                              unsigned long long Nblocks);
+
+int main() {
+  multiple_experiments();
+  return 0;
+}
+
+void multiple_experiments() {
+  //create header for the data log
+  aloha::aloha dataLog {std::string("./poisson_GR_Dedup.log")};
+  dataLog.data("seed,lambda,Nblocks,Sgdt,CGgd");
+  dataLog.timestamp_on();
+
+  /*
+  m = block size in bytes
+  Smd = meta data of a file in bytes
+  N = number of blocks per file
+  Spi = size of pivot index (a positive integer)
+  Sp =  size of pivot (a positive integer)
+  Sd =  size of deviation (a positive integer)
+  Sgdt = size of generalized deduplication table (a positive integer)
+  f = number of files
+  CGgd = compression gain of the generalized deduplication
+  lamba = parameter of poisson distribution
+  */
+  int m = 1024;
+  int Smd = 40;
+  int Spi = 2;
+  int Sp = 1022;
+  int Sd = 1;
+  int Sgdt;
+  int f=1;
+  float CGgd;
+  auto lambda = 1;
+  /*
+  Iterate over different input sizes (Nblocks) of binomial distribution and
+  different random seeds.
+  N = 1,2,..,9,10,20,...,90,100,200,300,...,900,1000,2000,....,10^12
+  */
+  std::random_device rd;
+  int increment = 1;
+  char str [100];
+  for (unsigned long long Nblocks = 1; Nblocks <= pow(10,9); Nblocks += increment) {
+    for (auto trial = 0; trial < 50; trial++) {
+      auto seed = rd();
+      Sgdt = poisson_GR_dedup(seed, lambda, Nblocks);
+      CGgd = pt::dedup::compression_gain_gd(m, Smd, Nblocks,
+                                            Spi, Sp, Sd, Sgdt, f);
+      snprintf(str, 100, "%u,%u,%llu,%u,%f", seed, lambda, Nblocks, Sgdt, CGgd);
+      dataLog.data(str);
+    }
+    increment = pow(10, digits(Nblocks)-1);
+  }
+}
+
+unsigned int poisson_GR_dedup(unsigned int seed, unsigned int lambda,
+                              unsigned long long Nblocks) {
+  pt::generators::std::Distribution *gen =
+                                    new pt::generators::std::PoissonDist(seed, lambda);
+  pt::dedup::Table dedupTable;
+  pt::transforms::std::GolombRice gr {1}; //one byte deviation
+
+  //one cold run of the random number generator
+  gen->operator()(1000);
+
+  auto i = Nblocks;
+  while (i-- > 0) {
+     auto block = gen->operator()();
+     //take top 3 bytes of 4-byte number
+     auto pivot = std::get<0>(gr.decode(block));
+     dedupTable.insert(pivot);
+  }
+  delete gen;
+
+  return dedupTable.entries();
+}
