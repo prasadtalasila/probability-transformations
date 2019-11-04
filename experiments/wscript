@@ -1,7 +1,7 @@
 def build(bld):
-    #bld.recurse('deduplication/classic')
+    bld.recurse('deduplication/classic')
     bld.recurse('deduplication/gr')
 
 def experiments(ctx):
-    #ctx.recurse('deduplication/classic')
+    ctx.recurse('deduplication/classic')
     ctx.recurse('deduplication/gr')
