@@ -1,0 +1,5 @@
+The "poisson" plots have the following configuration
+
+#dedup type: classic, GD with GR
+#input distribution: poission distribution with lamba = 1
+

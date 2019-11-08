@@ -1,0 +1,6 @@
+The "binomial" plots have the following configuration
+
+#dedup type: classic, GD with GR
+#input distribution: uniform with p = 10^-5,
+#                    uniform with p = 10^-3
+

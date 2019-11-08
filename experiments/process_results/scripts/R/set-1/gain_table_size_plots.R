@@ -42,7 +42,14 @@ gain_plot <- gain_plot +
                 labels = c(expression(10^0),expression(10^1),expression(10^2),expression("3x10"^2),
                            expression(10^3)), limits = c(1,1000))  +
   scale_linetype_manual(values=line_types, 
-                        labels_legend) +
+                        c(bquote("CD, binomial with N = "~10^5~"and p = 0.5"), 
+                bquote("CD, geometric with p = "~10^-5), 
+                bquote("CD, poisson with "*lambda*" = 1"), 
+                bquote("CD, uniform with p = "~10^-5),
+                bquote("GD with GR, binomial with N = "~10^5~"and p = 0.5"),
+                bquote("GD with GR, geometric with p = "~10^-5),
+                bquote("GD with GR, poisson with "*lambda*" = 1"), 
+                bquote("GD with GR, uniform with p = "~10^-5))) +
   scale_shape_manual(values = point_shapes, 
                      labels_legend) +
   theme(legend.position = "bottom", legend.direction="vertical", legend.box = "horizontal", 

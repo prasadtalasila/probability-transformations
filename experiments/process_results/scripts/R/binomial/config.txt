@@ -1,0 +1,6 @@
+The "binomial" plots have the following configuration
+
+#dedup type: classic, GD with GR
+#input distribution: binomial with N = 100000 and p = 0.5,
+#                    binomial with N = 1000 and p = 0.5
+

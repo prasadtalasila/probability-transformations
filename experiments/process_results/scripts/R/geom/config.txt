@@ -1,0 +1,6 @@
+The "geometric" plots have the following configuration
+
+#dedup type: classic, GD with GR
+#input distribution: geometric with p = 10^-5,
+#                    geometric with p = 10^-3
+
