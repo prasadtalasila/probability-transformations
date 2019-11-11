@@ -1,3 +1,4 @@
+#include <iostream>
 #include <gtest/gtest.h>
 
 #include "pt/dedup/table.cpp"
@@ -22,15 +23,15 @@ TEST(Table, BigTableTest) {
 
 TEST(Table, InsertElementTest) {
   pt::dedup::Table dedupTable;
-  unsigned int index = dedupTable.insert(10);
-  ASSERT_TRUE(index == 10);
+  bool status = dedupTable.insert(10);
+  ASSERT_TRUE(status);
 }
 
 TEST(Table, InsertExistingElementAgainTest) {
   pt::dedup::Table dedupTable;
-  unsigned int index = dedupTable.insert(10);
-  auto new_index = dedupTable.insert(10);
-  ASSERT_EQ(index, new_index);
+  dedupTable.insert(10);
+  bool status = dedupTable.insert(10);
+  ASSERT_FALSE(status);
 }
 
 TEST(Table, ClearTableTest) {
@@ -39,6 +40,91 @@ TEST(Table, ClearTableTest) {
   ASSERT_TRUE(dedupTable.entries() == 1);
   dedupTable.clear();
   ASSERT_TRUE(dedupTable.entries() == 0);
+}
+
+TEST(Table, EmptyTableFrequenciesTest) {
+  pt::dedup::Table dedupTable;
+  auto freq_vector = dedupTable.frequencies();
+  ASSERT_TRUE(freq_vector.size() == 0);
+}
+
+TEST(Table, NonEmptyTableFrequenciesTest) {
+  pt::dedup::Table dedupTable;
+  dedupTable.insert(10);
+  dedupTable.insert(10);
+  auto freq_vector = dedupTable.frequencies();
+  ASSERT_TRUE(freq_vector.size() == 1);
+  ASSERT_TRUE(freq_vector.front() == 2);
+}
+
+TEST(Table, SmallTableFrequenciesTest) {
+  pt::dedup::Table dedupTable;
+  for (auto i = 0; i < 10; i++)
+    dedupTable.insert(i);
+  auto freq_vector = dedupTable.frequencies();
+  ASSERT_TRUE(freq_vector.size() == 10);
+  for (auto i : freq_vector)
+    ASSERT_TRUE(i == 1);
+}
+
+TEST(Table, RepeatFrequenciesTest) {
+  pt::dedup::Table dedupTable;
+  for (auto i = 0; i < 10; i++)
+    dedupTable.insert(1000);
+  auto freq_vector = dedupTable.frequencies();
+  ASSERT_TRUE(freq_vector.size() == 1);
+  ASSERT_TRUE(freq_vector.front() == 10);
+}
+
+TEST(Table, BigTableFrequenciesTest) {
+  pt::dedup::Table dedupTable;
+  for (auto i = 0; i < 1000; i++)
+    dedupTable.insert(i);
+  auto freq_vector = dedupTable.frequencies();
+  ASSERT_TRUE(freq_vector.size() == 1000);
+}
+
+TEST(Table, EmptyTableCDFTest) {
+  pt::dedup::Table dedupTable;
+  auto cdf_vector = dedupTable.cdf();
+  ASSERT_TRUE(cdf_vector.size() == 0);
+}
+
+TEST(Table, NonEmptyTableCDFTest) {
+  pt::dedup::Table dedupTable;
+  dedupTable.insert(10);
+  auto cdf_vector = dedupTable.cdf();
+  ASSERT_TRUE(cdf_vector.size() == 1);
+  ASSERT_TRUE(cdf_vector.front() == 1);
+}
+
+TEST(Table, UniformCDFTest) {
+  pt::dedup::Table dedupTable;
+  for (auto i = 0; i < 10; i++) {
+    dedupTable.insert(1000);
+    dedupTable.insert(2000);
+  }
+
+  auto cdf_vector = dedupTable.cdf();
+  ASSERT_TRUE(cdf_vector.size() == 2);
+  ASSERT_FLOAT_EQ(cdf_vector.front(),0.5);
+  ASSERT_FLOAT_EQ(cdf_vector.back(),0.5);
+}
+
+TEST(Table, NonUniformCDFTest) {
+  pt::dedup::Table dedupTable;
+  for (auto i = 0; i < 40; i++)
+    dedupTable.insert(10);
+  for (auto i = 0; i < 60; i++)
+    dedupTable.insert(20);
+
+  auto cdf_vector = dedupTable.cdf();
+  for(auto f : cdf_vector)
+    std::cout << f << '\n';
+
+  ASSERT_TRUE(cdf_vector.size() == 2);
+  ASSERT_FLOAT_EQ(cdf_vector.front(),0.6);
+  ASSERT_FLOAT_EQ(cdf_vector.back(),0.4);
 }
 
 

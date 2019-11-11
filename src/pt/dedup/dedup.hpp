@@ -1,15 +1,18 @@
 #pragma once
 
 #include <map>
+#include <vector>
 
 namespace pt {
   namespace dedup {
     class Table {
     public:
       Table();
-      unsigned int entries();
-      unsigned int insert(unsigned int block);
       void clear();
+      unsigned int entries();
+      std::vector<float> cdf();
+      std::vector<unsigned int> frequencies();
+      bool insert(unsigned int block);
     private:
       std::map<unsigned int, unsigned int> deduptable;
     };
