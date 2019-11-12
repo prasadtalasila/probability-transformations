@@ -1,7 +1,18 @@
+import os
+from scripts.waf import utils
+
 def build(bld):
-    bld.recurse('experiments')
+    bld(features='cxx cxxprogram',
+        source='utilTest.cpp',
+        target='utilTest',
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['aloha_includes', 'experiments_includes', 'pt_includes', 'gtest']
+        )
+    #bld.recurse('experiments')
     bld.recurse('pt')
 
 def test(ctx):
-    ctx.recurse('experiments')
+    utils.exec_command(ctx, './build/test/utilTest')
+    #ctx.recurse('experiments')
     ctx.recurse('pt')

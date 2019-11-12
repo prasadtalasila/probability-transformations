@@ -12,7 +12,7 @@ Deduplication of input following the geometric distribution.
 #include "pt/generators/std/binomial.cpp"
 
 void multiple_experiments();
-unsigned int binomial_classic_dedup(unsigned int seed, unsigned int N,
+pt::dedup::Table binomial_classic_dedup(unsigned int seed, unsigned int N,
                                    float prob, unsigned long long Nblocks);
 
 int main() {
@@ -26,6 +26,11 @@ void multiple_experiments() {
   aloha::aloha dataLog {log_file};
   dataLog.data("seed,N,prob,Nblocks,Sdt,CGd");
   dataLog.timestamp_on();
+
+  log_file = "./experiments/logs/binomial_classic_pdf.log";
+  aloha::aloha pdfLog {log_file};
+  pdfLog.data("seed,N,prob,Nblocks,pdf");
+  pdfLog.timestamp_on();
 
   /*
   m = block size in bytes
@@ -58,7 +63,12 @@ void multiple_experiments() {
            N += pow(10, scale+1)) {
           for (auto trial = 0; trial < 50; trial++) {
             auto seed = rd();
-            Sdt = binomial_classic_dedup(seed, N, prob, Nblocks);
+            auto dedupTable = binomial_classic_dedup(seed, N, prob, Nblocks);
+
+            auto pdf_vector = dedupTable.pdf();
+            pdfLog.data(stringify_vector(pdf_vector));
+
+            Sdt = dedupTable.entries();
             CGd = pt::dedup::compression_gain(m, Smd, Nblocks, Si, Sdt, f);
             snprintf(str, 100, "%u,%u,%f,%llu,%u,%f", seed, N, prob, Nblocks, Sdt, CGd);
             dataLog.data(str);
@@ -69,7 +79,7 @@ void multiple_experiments() {
   }
 }
 
-unsigned int binomial_classic_dedup(unsigned int seed, unsigned int N,
+pt::dedup::Table binomial_classic_dedup(unsigned int seed, unsigned int N,
                                    float prob, unsigned long long Nblocks) {
   pt::generators::std::Distribution *gen =
       new pt::generators::std::BinomialDist(seed, N, prob);
@@ -83,5 +93,5 @@ unsigned int binomial_classic_dedup(unsigned int seed, unsigned int N,
     dedupTable.insert(gen->operator()());
   }
 
-  return dedupTable.entries();
+  return dedupTable;
 }
