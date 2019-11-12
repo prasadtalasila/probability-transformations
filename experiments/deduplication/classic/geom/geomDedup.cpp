@@ -22,7 +22,8 @@ int main() {
 
 void multiple_experiments() {
   //create header for the data log
-  aloha::aloha dataLog {std::string("./geom_classic_dedup.log")};
+  std::string log_file = "./experiments/logs/geom_classic_dedup.log";
+  aloha::aloha dataLog {log_file};
   dataLog.data("seed,probability,Nblocks,Sdt,CGd");
   dataLog.timestamp_on();
 

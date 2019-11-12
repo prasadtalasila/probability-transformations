@@ -43,6 +43,9 @@ compile_commands.json
 resolve_symlinks/
 resolved_dependencies/
 
+# Logs from fresh experiments
+experiments/logs/*.log
+
 # Waf build directory
 build/
 build_current

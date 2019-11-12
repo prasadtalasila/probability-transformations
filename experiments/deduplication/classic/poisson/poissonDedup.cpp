@@ -22,7 +22,8 @@ int main() {
 
 void multiple_experiments() {
   //create header for the data log
-  aloha::aloha dataLog {std::string("./poisson_classic_dedup.log")};
+  std::string log_file = "./experiments/logs/poisson_classic_dedup.log";
+  aloha::aloha dataLog {log_file};
   dataLog.data("seed, lambda, Nblocks, Sdt, CGd");
   dataLog.timestamp_on();
 

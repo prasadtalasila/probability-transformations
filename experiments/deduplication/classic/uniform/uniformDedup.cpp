@@ -22,7 +22,8 @@ int main() {
 
 void multiple_experiments() {
   //create header for the data log
-  aloha::aloha dataLog {std::string("./uniform_classic_dedup.log")};
+  std::string log_file = "./experiments/logs/uniform_classic_dedup.log";
+  aloha::aloha dataLog {log_file};
   dataLog.data("seed,min,max,N,Sdt,CGd");
   dataLog.timestamp_on();
 
