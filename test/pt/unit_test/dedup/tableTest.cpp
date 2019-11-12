@@ -2,6 +2,7 @@
 #include <gtest/gtest.h>
 
 #include "pt/dedup/table.cpp"
+#include "util.hpp"
 
 TEST(Table, EmptyTableTest) {
   pt::dedup::Table dedupTable;
@@ -84,47 +85,44 @@ TEST(Table, BigTableFrequenciesTest) {
   ASSERT_TRUE(freq_vector.size() == 1000);
 }
 
-TEST(Table, EmptyTableCDFTest) {
+TEST(Table, EmptyTablePDFTest) {
   pt::dedup::Table dedupTable;
-  auto cdf_vector = dedupTable.cdf();
-  ASSERT_TRUE(cdf_vector.size() == 0);
+  auto pdf_vector = dedupTable.pdf();
+  ASSERT_TRUE(pdf_vector.size() == 0);
 }
 
-TEST(Table, NonEmptyTableCDFTest) {
+TEST(Table, NonEmptyTablePDFTest) {
   pt::dedup::Table dedupTable;
   dedupTable.insert(10);
-  auto cdf_vector = dedupTable.cdf();
-  ASSERT_TRUE(cdf_vector.size() == 1);
-  ASSERT_TRUE(cdf_vector.front() == 1);
+  auto pdf_vector = dedupTable.pdf();
+  ASSERT_TRUE(pdf_vector.size() == 1);
+  ASSERT_TRUE(pdf_vector.front() == 1);
 }
 
-TEST(Table, UniformCDFTest) {
+TEST(Table, UniformPDFTest) {
   pt::dedup::Table dedupTable;
   for (auto i = 0; i < 10; i++) {
     dedupTable.insert(1000);
     dedupTable.insert(2000);
   }
 
-  auto cdf_vector = dedupTable.cdf();
-  ASSERT_TRUE(cdf_vector.size() == 2);
-  ASSERT_FLOAT_EQ(cdf_vector.front(),0.5);
-  ASSERT_FLOAT_EQ(cdf_vector.back(),0.5);
+  auto pdf_vector = dedupTable.pdf();
+  ASSERT_TRUE(pdf_vector.size() == 2);
+  ASSERT_FLOAT_EQ(pdf_vector.front(),0.5);
+  ASSERT_FLOAT_EQ(pdf_vector.back(),0.5);
 }
 
-TEST(Table, NonUniformCDFTest) {
+TEST(Table, NonUniformPDFTest) {
   pt::dedup::Table dedupTable;
   for (auto i = 0; i < 40; i++)
     dedupTable.insert(10);
   for (auto i = 0; i < 60; i++)
     dedupTable.insert(20);
 
-  auto cdf_vector = dedupTable.cdf();
-  for(auto f : cdf_vector)
-    std::cout << f << '\n';
-
-  ASSERT_TRUE(cdf_vector.size() == 2);
-  ASSERT_FLOAT_EQ(cdf_vector.front(),0.6);
-  ASSERT_FLOAT_EQ(cdf_vector.back(),0.4);
+  auto pdf_vector = dedupTable.pdf();
+  ASSERT_TRUE(pdf_vector.size() == 2);
+  ASSERT_FLOAT_EQ(pdf_vector.front(),(float) 0.4);
+  ASSERT_FLOAT_EQ(pdf_vector.back(),(float) 0.6);
 }
 
 

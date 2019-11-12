@@ -2,6 +2,7 @@
 #include <iostream>
 
 #include "dedup.hpp"
+#include "util.hpp"
 
 pt::dedup::Table::Table() {
 
@@ -13,8 +14,8 @@ unsigned int pt::dedup::Table::entries() {
   return deduptable.size();
 }
 
-std::vector<float> pt::dedup::Table::cdf() {
-  std::vector<float> cdf_vector;
+std::vector<float> pt::dedup::Table::pdf() {
+  std::vector<float> pdf_vector;
   auto freq_vector = pt::dedup::Table::frequencies();
   unsigned int total_blocks = 0;
 
@@ -22,10 +23,12 @@ std::vector<float> pt::dedup::Table::cdf() {
   for (auto i : freq_vector)
     total_blocks += i;
 
-  for (auto i : freq_vector)
-    cdf_vector.push_back((float) i/total_blocks);
+  for (auto i : freq_vector) {
+    auto pdf_i = truncate_n_digits((float) i/total_blocks, 3);
+    pdf_vector.push_back(pdf_i);
+  }
 
-  return cdf_vector;
+  return pdf_vector;
 }
 
 std::vector<unsigned int> pt::dedup::Table::frequencies() {

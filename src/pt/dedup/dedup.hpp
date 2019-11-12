@@ -10,7 +10,7 @@ namespace pt {
       Table();
       void clear();
       unsigned int entries();
-      std::vector<float> cdf();
+      std::vector<float> pdf();
       std::vector<unsigned int> frequencies();
       bool insert(unsigned int block);
     private:
