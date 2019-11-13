@@ -121,8 +121,8 @@ TEST(Table, NonUniformPDFTest) {
 
   auto pdf_vector = dedupTable.pdf();
   ASSERT_TRUE(pdf_vector.size() == 2);
-  ASSERT_FLOAT_EQ(pdf_vector.front(),(float) 0.4);
-  ASSERT_FLOAT_EQ(pdf_vector.back(),(float) 0.6);
+  ASSERT_FLOAT_EQ(pdf_vector.front(),(float) 0.6);
+  ASSERT_FLOAT_EQ(pdf_vector.back(),(float) 0.4);
 }
 
 

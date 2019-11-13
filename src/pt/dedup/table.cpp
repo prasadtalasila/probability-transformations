@@ -19,7 +19,6 @@ std::vector<float> pt::dedup::Table::pdf() {
   auto freq_vector = pt::dedup::Table::frequencies();
   unsigned int total_blocks = 0;
 
-  std::reverse(freq_vector.begin(), freq_vector.end());
   for (auto i : freq_vector)
     total_blocks += i;
 

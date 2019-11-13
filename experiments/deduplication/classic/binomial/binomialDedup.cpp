@@ -30,7 +30,7 @@ void multiple_experiments() {
   log_file = "./experiments/logs/binomial_classic_pdf.log";
   aloha::aloha pdfLog {log_file};
   pdfLog.data("seed,N,prob,Nblocks,pdf");
-  pdfLog.timestamp_on();
+  //pdfLog.timestamp_on();
 
   /*
   m = block size in bytes
@@ -61,12 +61,15 @@ void multiple_experiments() {
     for (auto scale = 5; scale > 2; scale = scale - 2) {
       for (unsigned int N = pow(10, scale); N < pow(10, scale+1);
            N += pow(10, scale+1)) {
-          for (auto trial = 0; trial < 50; trial++) {
+          for (auto trial = 0; trial < 1; trial++) {
             auto seed = rd();
             auto dedupTable = binomial_classic_dedup(seed, N, prob, Nblocks);
 
             auto pdf_vector = dedupTable.pdf();
-            pdfLog.data(stringify_vector(pdf_vector));
+            snprintf(str, 100, "%u,%u,%f,%llu,", seed, N, prob, Nblocks);
+            std::string pdf_string = stringify_vector(pdf_vector);
+            pdf_string.insert(0, str);
+            pdfLog.data(pdf_string);
 
             Sdt = dedupTable.entries();
             CGd = pt::dedup::compression_gain(m, Smd, Nblocks, Si, Sdt, f);
