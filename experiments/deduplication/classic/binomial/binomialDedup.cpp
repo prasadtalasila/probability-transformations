@@ -2,7 +2,7 @@
 Deduplication of input following the geometric distribution.
 */
 
-#include <math.h>
+#include <cmath>
 #include <random>
 #include <aloha/aloha.hpp>
 
@@ -57,10 +57,10 @@ void multiple_experiments() {
   std::random_device rd;
   int increment = 1;
   char str [100];
-  for (unsigned long long Nblocks = 1; Nblocks <= pow(10,9); Nblocks += increment) {
+  for (unsigned long long Nblocks = 1; Nblocks <= std::pow(10,9); Nblocks += increment) {
     for (auto scale = 5; scale > 2; scale = scale - 2) {
-      for (unsigned int N = pow(10, scale); N < pow(10, scale+1);
-           N += pow(10, scale+1)) {
+      for (unsigned int N = std::pow(10, scale); N < std::pow(10, scale+1);
+           N += std::pow(10, scale+1)) {
           for (auto trial = 0; trial < 1; trial++) {
             auto seed = rd();
             auto dedupTable = binomial_classic_dedup(seed, N, prob, Nblocks);
@@ -78,7 +78,7 @@ void multiple_experiments() {
           }
       }
     }
-    increment = pow(10, digits(Nblocks)-1);
+    increment = std::pow(10, digits(Nblocks)-1);
   }
 }
 

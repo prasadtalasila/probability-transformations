@@ -1,8 +1,7 @@
 /*
 Deduplication of input following the geometric distribution.
 */
-#include <assert.h>
-#include <math.h>
+#include <cmath>
 #include <random>
 #include <aloha/aloha.hpp>
 
@@ -55,10 +54,10 @@ void multiple_experiments() {
   std::random_device rd;
   int increment = 1;
   char str [100];
-  for (unsigned long long Nblocks = 1; Nblocks <= pow(10,9); Nblocks += increment) {
+  for (unsigned long long Nblocks = 1; Nblocks <= std::pow(10,9); Nblocks += increment) {
     for (auto scale = 5; scale > 0; scale--) {
-      for (auto prob = pow(10, -scale); prob < pow(10, 1-scale);
-           prob += pow(10, -scale)) {
+      for (auto prob = std::pow(10, -scale); prob < std::pow(10, 1-scale);
+           prob += std::pow(10, -scale)) {
           for (auto trial = 0; trial < 50; trial++) {
             auto seed = rd();
             Sgdt = geometric_GR_dedup(seed, prob, Nblocks);
@@ -69,7 +68,7 @@ void multiple_experiments() {
           }
       }
     }
-    increment = pow(10, digits(Nblocks)-1);
+    increment = std::pow(10, digits(Nblocks)-1);
   }
 }
 

@@ -1,12 +1,10 @@
 #pragma once
 
 //#include <cstdio>
-#include <float.h>
 #include <iterator>
 #include <iostream>
-#include <math.h>
+#include <cmath>
 #include <sstream>
-#include <stdio.h>
 #include <string>
 #include <vector>
 
@@ -26,7 +24,7 @@ double truncate_n_digits(float x, int digits)
         return x;   // good idea stolen from Chux's answer :)
 
     double l10 = std::log10(fabs(x));
-    double scale = std::pow(10.,  floor(l10) + (1 - digits));  // floor rounds towards -Inf
+    double scale = std::pow(10.,  std::floor(l10) + (1 - digits));  // floor rounds towards -Inf
     double scaled = x / scale;
     double scaletrunc = std::trunc(scaled);  // trunc rounds towards zero
     double truncated = scaletrunc * scale;

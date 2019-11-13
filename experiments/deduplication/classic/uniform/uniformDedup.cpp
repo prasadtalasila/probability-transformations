@@ -2,7 +2,7 @@
 Deduplication of input following the geometric distribution.
 */
 
-#include <math.h>
+#include <cmath>
 #include <random>
 #include <aloha/aloha.hpp>
 
@@ -54,10 +54,10 @@ void multiple_experiments() {
   std::random_device rd;
   int increment = 1;
   char str [100];
-  for (unsigned long long Nblocks = 1; Nblocks <= pow(10,9); Nblocks += increment) {
+  for (unsigned long long Nblocks = 1; Nblocks <= std::pow(10,9); Nblocks += increment) {
     for (auto scale = 5; scale > 2; scale = scale - 2) {
-      for (unsigned int max = pow(10, scale); max < pow(10, scale+1);
-           max += pow(10, scale+1)) {
+      for (unsigned int max = std::pow(10, scale); max < std::pow(10, scale+1);
+           max += std::pow(10, scale+1)) {
           for (auto trial = 0; trial < 50; trial++) {
             auto seed = rd();
             Sdt = uniform_classic_dedup(seed, min, max, Nblocks);
@@ -67,7 +67,7 @@ void multiple_experiments() {
           }
       }
     }
-    increment = pow(10, digits(Nblocks)-1);
+    increment = std::pow(10, digits(Nblocks)-1);
   }
 }
 
