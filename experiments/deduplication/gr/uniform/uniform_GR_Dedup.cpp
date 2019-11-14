@@ -28,7 +28,7 @@ void multiple_experiments() {
   dataLog.data("seed,min,max,N,Sgdt,CGgd");
   dataLog.timestamp_on();
 
-  log_file = "./experiments/logs/binomial_GR_pdf.log";
+  log_file = "./experiments/logs/uniform_GR_pdf.log";
   aloha::aloha pdfLog {log_file};
   pdfLog.data("seed,min,max,N,pdf");
 
