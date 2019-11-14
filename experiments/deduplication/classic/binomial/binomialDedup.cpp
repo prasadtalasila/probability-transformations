@@ -61,7 +61,7 @@ void multiple_experiments() {
     for (auto scale = 5; scale > 2; scale = scale - 2) {
       for (unsigned int N = std::pow(10, scale); N < std::pow(10, scale+1);
            N += std::pow(10, scale+1)) {
-          for (auto trial = 0; trial < 1; trial++) {
+          for (auto trial = 0; trial < 50; trial++) {
             auto seed = rd();
             auto dedupTable = binomial_classic_dedup(seed, N, prob, Nblocks);
 

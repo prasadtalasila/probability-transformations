@@ -12,7 +12,7 @@ Deduplication of input following the geometric distribution.
 #include "pt/generators/std/uniform.cpp"
 
 void multiple_experiments();
-unsigned int uniform_classic_dedup(unsigned int seed, unsigned int min,
+pt::dedup::Table uniform_classic_dedup(unsigned int seed, unsigned int min,
                                    unsigned int max, unsigned long long Nblocks);
 
 int main() {
@@ -26,6 +26,10 @@ void multiple_experiments() {
   aloha::aloha dataLog {log_file};
   dataLog.data("seed,min,max,N,Sdt,CGd");
   dataLog.timestamp_on();
+
+  log_file = "./experiments/logs/uniform_classic_pdf.log";
+  aloha::aloha pdfLog {log_file};
+  pdfLog.data("seed,min,max,Nblocks,pdf");
 
   /*
   m = block size in bytes
@@ -60,7 +64,14 @@ void multiple_experiments() {
            max += std::pow(10, scale+1)) {
           for (auto trial = 0; trial < 50; trial++) {
             auto seed = rd();
-            Sdt = uniform_classic_dedup(seed, min, max, Nblocks);
+            auto dedupTable = uniform_classic_dedup(seed, min, max, Nblocks);
+            auto pdf_vector = dedupTable.pdf();
+            snprintf(str, 100, "%u,%u,%u,%llu,", seed, min, max, Nblocks);
+            std::string pdf_string = stringify_vector(pdf_vector);
+            pdf_string.insert(0, str);
+            pdfLog.data(pdf_string);
+
+            Sdt = dedupTable.entries();
             CGd = pt::dedup::compression_gain(m, Smd, Nblocks, Si, Sdt, f);
             snprintf(str, 100, "%u,%u,%u,%llu,%u,%f", seed, min, max, Nblocks, Sdt, CGd);
             dataLog.data(str);
@@ -71,7 +82,7 @@ void multiple_experiments() {
   }
 }
 
-unsigned int uniform_classic_dedup(unsigned int seed, unsigned int min,
+pt::dedup::Table uniform_classic_dedup(unsigned int seed, unsigned int min,
                                    unsigned int max,
                                    unsigned long long Nblocks) {
   pt::generators::std::UniformDist gen {seed, min, max};
@@ -85,5 +96,5 @@ unsigned int uniform_classic_dedup(unsigned int seed, unsigned int min,
     dedupTable.insert(gen());
   }
 
-  return dedupTable.entries();
+  return dedupTable;
 }

@@ -12,7 +12,7 @@ Deduplication of input following the geometric distribution.
 #include "pt/generators/std/poisson.cpp"
 
 void multiple_experiments();
-unsigned int poisson_classic_dedup(unsigned int seed, unsigned int lambda,
+pt::dedup::Table poisson_classic_dedup(unsigned int seed, unsigned int lambda,
                                    unsigned long long Nblocks);
 
 int main() {
@@ -26,6 +26,10 @@ void multiple_experiments() {
   aloha::aloha dataLog {log_file};
   dataLog.data("seed, lambda, Nblocks, Sdt, CGd");
   dataLog.timestamp_on();
+
+  log_file = "./experiments/logs/poisson_classic_pdf.log";
+  aloha::aloha pdfLog {log_file};
+  pdfLog.data("seed,lambda,Nblocks,pdf");
 
   /*
   m = block size in bytes
@@ -42,7 +46,7 @@ void multiple_experiments() {
   int Sdt;
   int f=1;
   float CGd;
-  auto lambda = 1;
+  unsigned int lambda = 1;
 
   /*
   Iterate over different input sizes (Nblocks) of binomial distribution and
@@ -55,7 +59,14 @@ void multiple_experiments() {
   for (unsigned long long Nblocks = 1; Nblocks <= std::pow(10,9); Nblocks += increment) {
     for (auto trial = 0; trial < 50; trial++) {
       auto seed = rd();
-      Sdt = poisson_classic_dedup(seed, lambda, Nblocks);
+      auto dedupTable = poisson_classic_dedup(seed, lambda, Nblocks);
+      auto pdf_vector = dedupTable.pdf();
+      snprintf(str, 100, "%u,%u,%llu,", seed, lambda, Nblocks);
+      std::string pdf_string = stringify_vector(pdf_vector);
+      pdf_string.insert(0, str);
+      pdfLog.data(pdf_string);
+
+      Sdt = dedupTable.entries();
       CGd = pt::dedup::compression_gain(m, Smd, Nblocks, Si, Sdt, f);
       snprintf(str, 100, "%u,%u,%llu,%u,%f", seed, lambda, Nblocks, Sdt, CGd);
       dataLog.data(str);
@@ -64,7 +75,7 @@ void multiple_experiments() {
   }
 }
 
-unsigned int poisson_classic_dedup(unsigned int seed, unsigned int lambda,
+pt::dedup::Table poisson_classic_dedup(unsigned int seed, unsigned int lambda,
                                    unsigned long long Nblocks) {
   pt::generators::std::Distribution *gen =
       new pt::generators::std::PoissonDist(seed, lambda);
@@ -79,5 +90,5 @@ unsigned int poisson_classic_dedup(unsigned int seed, unsigned int lambda,
   }
   delete gen;
 
-  return dedupTable.entries();
+  return dedupTable;
 }

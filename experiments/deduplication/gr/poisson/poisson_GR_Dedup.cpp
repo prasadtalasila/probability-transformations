@@ -13,7 +13,7 @@ Deduplication of input following the uniform distribution using Golomb Rice tran
 #include "pt/transforms/std/GolombRice.cpp"
 
 void multiple_experiments();
-unsigned int poisson_GR_dedup(unsigned int seed, unsigned int lambda,
+pt::dedup::Table poisson_GR_dedup(unsigned int seed, unsigned int lambda,
                               unsigned long long Nblocks);
 
 int main() {
@@ -26,7 +26,10 @@ void multiple_experiments() {
   std::string log_file = "./experiments/logs/poisson_GR_Dedup.log";
   aloha::aloha dataLog {log_file};
   dataLog.data("seed,lambda,Nblocks,Sgdt,CGgd");
-  dataLog.timestamp_on();
+
+  log_file = "./experiments/logs/poisson_GR_pdf.log";
+  aloha::aloha pdfLog {log_file};
+  pdfLog.data("seed,lambda,Nblocks,pdf");
 
   /*
   m = block size in bytes
@@ -48,7 +51,7 @@ void multiple_experiments() {
   int Sgdt;
   int f=1;
   float CGgd;
-  auto lambda = 1;
+  unsigned int lambda = 1;
   /*
   Iterate over different input sizes (Nblocks) of binomial distribution and
   different random seeds.
@@ -60,7 +63,14 @@ void multiple_experiments() {
   for (unsigned long long Nblocks = 1; Nblocks <= std::pow(10,9); Nblocks += increment) {
     for (auto trial = 0; trial < 50; trial++) {
       auto seed = rd();
-      Sgdt = poisson_GR_dedup(seed, lambda, Nblocks);
+      auto dedupTable = poisson_GR_dedup(seed, lambda, Nblocks);
+      auto pdf_vector = dedupTable.pdf();
+      snprintf(str, 100, "%u,%u,%llu,", seed, lambda, Nblocks);
+      std::string pdf_string = stringify_vector(pdf_vector);
+      pdf_string.insert(0, str);
+      pdfLog.data(pdf_string);
+
+      Sgdt = dedupTable.entries();
       CGgd = pt::dedup::compression_gain_gd(m, Smd, Nblocks,
                                             Spi, Sp, Sd, Sgdt, f);
       snprintf(str, 100, "%u,%u,%llu,%u,%f", seed, lambda, Nblocks, Sgdt, CGgd);
@@ -70,7 +80,7 @@ void multiple_experiments() {
   }
 }
 
-unsigned int poisson_GR_dedup(unsigned int seed, unsigned int lambda,
+pt::dedup::Table poisson_GR_dedup(unsigned int seed, unsigned int lambda,
                               unsigned long long Nblocks) {
   pt::generators::std::Distribution *gen =
                                     new pt::generators::std::PoissonDist(seed, lambda);
@@ -89,5 +99,5 @@ unsigned int poisson_GR_dedup(unsigned int seed, unsigned int lambda,
   }
   delete gen;
 
-  return dedupTable.entries();
+  return dedupTable;
 }

@@ -12,7 +12,7 @@ Deduplication of input following the geometric distribution.
 #include "pt/generators/std/geom.cpp"
 
 void multiple_experiments();
-unsigned int geometric_classic_dedup(unsigned int seed, float prob,
+pt::dedup::Table geometric_classic_dedup(unsigned int seed, float prob,
                                      unsigned long long Nblocks);
 
 int main() {
@@ -26,6 +26,10 @@ void multiple_experiments() {
   aloha::aloha dataLog {log_file};
   dataLog.data("seed,probability,Nblocks,Sdt,CGd");
   dataLog.timestamp_on();
+
+  log_file = "./experiments/logs/geom_classic_pdf.log";
+  aloha::aloha pdfLog {log_file};
+  pdfLog.data("seed,probability,Nblocks,pdf");
 
   /*
   m = block size in bytes
@@ -58,7 +62,14 @@ void multiple_experiments() {
            prob += std::pow(10, -scale)) {
           for (auto trial = 0; trial < 50; trial++) {
             auto seed = rd();
-            Sdt = geometric_classic_dedup(seed, prob, Nblocks);
+            auto dedupTable = geometric_classic_dedup(seed, prob, Nblocks);
+            auto pdf_vector = dedupTable.pdf();
+            snprintf(str, 100, "%u,%f,%llu,", seed, prob, Nblocks);
+            std::string pdf_string = stringify_vector(pdf_vector);
+            pdf_string.insert(0, str);
+            pdfLog.data(pdf_string);
+
+            Sdt = dedupTable.entries();
             CGd = pt::dedup::compression_gain(m, Smd, Nblocks, Si, Sdt, f);
             snprintf(str, 100, "%u,%f,%llu,%u,%f", seed, prob, Nblocks, Sdt, CGd);
             dataLog.data(str);
@@ -69,7 +80,7 @@ void multiple_experiments() {
   }
 }
 
-unsigned int geometric_classic_dedup(unsigned int seed, float prob,
+pt::dedup::Table geometric_classic_dedup(unsigned int seed, float prob,
                                      unsigned long long Nblocks) {
   pt::generators::std::GeometricDist gen {seed, prob};
   pt::dedup::Table dedupTable;
@@ -82,5 +93,5 @@ unsigned int geometric_classic_dedup(unsigned int seed, float prob,
     dedupTable.insert(gen());
   }
 
-  return dedupTable.entries();
+  return dedupTable;
 }

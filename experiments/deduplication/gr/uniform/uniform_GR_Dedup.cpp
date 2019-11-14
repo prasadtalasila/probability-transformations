@@ -13,7 +13,7 @@ Deduplication of input following the uniform distribution using Golomb Rice tran
 #include "pt/transforms/std/GolombRice.cpp"
 
 void multiple_experiments();
-unsigned int uniform_GR_dedup(unsigned int seed, unsigned int min,
+pt::dedup::Table uniform_GR_dedup(unsigned int seed, unsigned int min,
                               unsigned int max, unsigned long long Nblocks);
 
 int main() {
@@ -27,6 +27,10 @@ void multiple_experiments() {
   aloha::aloha dataLog {log_file};
   dataLog.data("seed,min,max,N,Sgdt,CGgd");
   dataLog.timestamp_on();
+
+  log_file = "./experiments/logs/binomial_GR_pdf.log";
+  aloha::aloha pdfLog {log_file};
+  pdfLog.data("seed,min,max,N,pdf");
 
   /*
   m = block size in bytes
@@ -63,7 +67,14 @@ void multiple_experiments() {
            max += std::pow(10, scale+1)) {
           for (auto trial = 0; trial < 50; trial++) {
             auto seed = rd();
-            Sgdt = uniform_GR_dedup(seed, min, max, Nblocks);
+            auto dedupTable = uniform_GR_dedup(seed, min, max, Nblocks);
+            auto pdf_vector = dedupTable.pdf();
+            snprintf(str, 100, "%u,%u,%u,%llu,", seed, min, max, Nblocks);
+            std::string pdf_string = stringify_vector(pdf_vector);
+            pdf_string.insert(0, str);
+            pdfLog.data(pdf_string);
+
+            Sgdt = dedupTable.entries();
             CGgd = pt::dedup::compression_gain_gd(m, Smd, Nblocks,
                                                   Spi, Sp, Sd, Sgdt, f);
             snprintf(str, 100, "%u,%u,%u,%llu,%u,%f", seed, min, max, Nblocks, Sgdt, CGgd);
@@ -75,7 +86,7 @@ void multiple_experiments() {
   }
 }
 
-unsigned int uniform_GR_dedup(unsigned int seed, unsigned int min,
+pt::dedup::Table uniform_GR_dedup(unsigned int seed, unsigned int min,
                               unsigned int max, unsigned long long Nblocks) {
   pt::generators::std::UniformDist gen {seed, min, max};
   pt::dedup::Table dedupTable;
@@ -92,5 +103,5 @@ unsigned int uniform_GR_dedup(unsigned int seed, unsigned int min,
      dedupTable.insert(pivot);
   }
 
-  return dedupTable.entries();
+  return dedupTable;
 }
