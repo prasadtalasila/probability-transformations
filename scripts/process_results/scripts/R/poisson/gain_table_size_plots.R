@@ -5,7 +5,7 @@ library(ggplot2)
 library(scales)
 
 # read the results into data frame
-df <- read.csv(file="data/poisson.csv", header=TRUE, sep=",")
+df <- read.csv(file="data/poisson/gain_table.csv", header=TRUE, sep=",")
 
 #columns: DedupType, Input Source Model,N,Sdt,CG
 # DedupType - classic dedup, generalized dedup

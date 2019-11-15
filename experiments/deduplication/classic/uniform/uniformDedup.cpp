@@ -66,6 +66,10 @@ void multiple_experiments() {
             auto seed = rd();
             auto dedupTable = uniform_classic_dedup(seed, min, max, Nblocks);
             auto pdf_vector = dedupTable.pdf();
+            //truncate the pdf to top-30 elements
+            if (pdf_vector.size() > 30)
+              pdf_vector.resize(30);
+
             snprintf(str, 100, "%u,%u,%u,%llu,", seed, min, max, Nblocks);
             std::string pdf_string = stringify_vector(pdf_vector);
             pdf_string.insert(0, str);

@@ -1,0 +1,22 @@
+
+#create necessary directories
+mkdir -p data/uniform images/uniform
+
+#process logs from uniform distribution
+gawk -f scripts/uniform/classic.gawk logs/uniform_classic_dedup.log
+gawk -f scripts/uniform/gr.gawk logs/uniform_GR_Dedup.log
+
+cp data/uniform/classic_p_3.csv data/uniform/p_3.csv
+gawk 'NR > 1 { print $0}' data/uniform/gr_p_3.csv >> data/uniform/p_3.csv
+
+cp data/uniform/classic_p_5.csv data/uniform/p_5.csv
+gawk 'NR > 1 { print $0}' data/uniform/gr_p_5.csv >> data/uniform/p_5.csv
+
+
+#combine data to create "uniform" plots
+cp scripts/R/uniform/config.txt images/uniform/
+cp data/uniform/p_3.csv data/uniform/gain_table.csv
+gawk 'NR > 1 { print $0}' data/uniform/p_5.csv >> data/uniform/gain_table.csv
+Rscript scripts/R/uniform/gain_table_size_plots.R
+
+
