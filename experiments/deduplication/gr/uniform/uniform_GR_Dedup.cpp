@@ -62,9 +62,9 @@ void multiple_experiments() {
   int increment = 1;
   char str [100];
   for (unsigned long long Nblocks = 1; Nblocks <= std::pow(10,9); Nblocks += increment) {
-    for (auto scale = 5; scale > 2; scale = scale - 2) {
+    for (auto scale = 5; scale >= 1; scale = scale - 1) {
       for (unsigned int max = std::pow(10, scale); max < std::pow(10, scale+1);
-           max += std::pow(10, scale+1)) {
+           max += std::pow(10, scale)) {
           for (auto trial = 0; trial < 50; trial++) {
             auto seed = rd();
             auto dedupTable = uniform_GR_dedup(seed, min, max, Nblocks);

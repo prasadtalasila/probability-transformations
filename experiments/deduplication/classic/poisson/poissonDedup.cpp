@@ -46,7 +46,6 @@ void multiple_experiments() {
   int Sdt;
   int f=1;
   float CGd;
-  unsigned int lambda = 1;
 
   /*
   Iterate over different input sizes (Nblocks) of binomial distribution and
@@ -57,23 +56,25 @@ void multiple_experiments() {
   int increment = 1;
   char str [100];
   for (unsigned long long Nblocks = 1; Nblocks <= std::pow(10,9); Nblocks += increment) {
-    for (auto trial = 0; trial < 50; trial++) {
-      auto seed = rd();
-      auto dedupTable = poisson_classic_dedup(seed, lambda, Nblocks);
-      auto pdf_vector = dedupTable.pdf();
-      //truncate the pdf to top-30 elements
-      if (pdf_vector.size() > 30)
-        pdf_vector.resize(30);
-        
-      snprintf(str, 100, "%u,%u,%llu,", seed, lambda, Nblocks);
-      std::string pdf_string = stringify_vector(pdf_vector);
-      pdf_string.insert(0, str);
-      pdfLog.data(pdf_string);
+    for (unsigned int lambda = 1; lambda <= 10; lambda++) {
+      for (auto trial = 0; trial < 50; trial++) {
+        auto seed = rd();
+        auto dedupTable = poisson_classic_dedup(seed, lambda, Nblocks);
+        auto pdf_vector = dedupTable.pdf();
+        //truncate the pdf to top-30 elements
+        if (pdf_vector.size() > 30)
+          pdf_vector.resize(30);
 
-      Sdt = dedupTable.entries();
-      CGd = pt::dedup::compression_gain(m, Smd, Nblocks, Si, Sdt, f);
-      snprintf(str, 100, "%u,%u,%llu,%u,%f", seed, lambda, Nblocks, Sdt, CGd);
-      dataLog.data(str);
+        snprintf(str, 100, "%u,%u,%llu,", seed, lambda, Nblocks);
+        std::string pdf_string = stringify_vector(pdf_vector);
+        pdf_string.insert(0, str);
+        pdfLog.data(pdf_string);
+
+        Sdt = dedupTable.entries();
+        CGd = pt::dedup::compression_gain(m, Smd, Nblocks, Si, Sdt, f);
+        snprintf(str, 100, "%u,%u,%llu,%u,%f", seed, lambda, Nblocks, Sdt, CGd);
+        dataLog.data(str);
+      }
     }
     increment = std::pow(10, digits(Nblocks)-1);
   }
