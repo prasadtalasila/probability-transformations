@@ -1,6 +1,7 @@
 # script to plot CG for three different probability distributions of the input blocks 
 # input data models - binomial, geometric and uniform probability distributions
 
+library(methods)
 library(ggplot2)
 library(scales)
 
