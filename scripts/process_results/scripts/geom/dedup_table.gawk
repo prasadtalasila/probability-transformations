@@ -15,10 +15,6 @@ NR > 1 && $3 == 10000 {
   PrintLine()
 }
 
-NR > 1 && $3 == 1000000 {
-  PrintLine()
-}
-
 NR > 1 && $3 == 10000000 {
   PrintLine()
 }

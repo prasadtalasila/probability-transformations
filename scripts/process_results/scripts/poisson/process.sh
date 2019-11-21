@@ -1,5 +1,6 @@
 #!/bin/bash
 
+echo -e "Processing the logs of Poisson Distribution..."
 #create necessary directories
 mkdir -p data/poisson images/poisson
 
@@ -23,3 +24,5 @@ Rscript scripts/R/poisson/gain_table_size_plots.R
 cp data/poisson/pdf_classic.csv data/poisson/pdf.csv
 gawk 'NR > 1 { print $0}' data/poisson/pdf_gr.csv >> data/poisson/pdf.csv
 Rscript scripts/R/poisson/pdf_plot.R
+
+echo -e "\n"

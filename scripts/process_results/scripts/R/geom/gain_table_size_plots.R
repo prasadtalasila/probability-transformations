@@ -40,10 +40,10 @@ gain_plot <- gain_plot +
                            expression(10^3)), limits = c(0.5,1000))  +
   scale_linetype_manual(values=line_types, labels = labels_legend) +
   scale_shape_manual(values = point_shapes, labels = labels_legend) +
-  theme(legend.position = "bottom", legend.direction="vertical", legend.box = "horizontal", 
+  theme(legend.position = c(0.26,0.9), legend.direction="vertical", legend.box = "horizontal", 
         plot.margin = unit(c(0.1,0.5,0.1,0.2), "cm")) +
   guides(color=FALSE) +
-  theme(legend.text=element_text(size=12), legend.key.size = unit(3, "line"), legend.key.height = unit(0.6, "line")) +
+  theme(legend.text=element_text(size=8), legend.key.size = unit(3, "line"), legend.key.height = unit(0.6, "line")) +
   theme(legend.title=element_blank())
 
 ggsave("images/geom/CG.pdf", plot = gain_plot, 
@@ -70,10 +70,10 @@ dedup_table_plot <- dedup_table_plot +
                                              expression(10^7)), limits = c(1,1e7))  +
 				    scale_linetype_manual(values=line_types, labels = labels_legend) +
 					scale_shape_manual(values = point_shapes, labels = labels_legend) +
-                    theme(legend.position = "bottom", legend.direction="vertical", legend.box = "horizontal", 
+                    theme(legend.position = c(0.26,0.85), legend.direction="vertical", legend.box = "horizontal", 
                           plot.margin = unit(c(0.1,0.5,0.1,0.2), "cm")) +
                     guides(color=FALSE) +
-                    theme(legend.text=element_text(size=12), legend.key.size = unit(3, "line"), legend.key.height = unit(0.6, "line")) +
+                    theme(legend.text=element_text(size=8), legend.key.size = unit(3, "line"), legend.key.height = unit(0.6, "line")) +
                     theme(legend.title=element_blank())
   
 ggsave("images/geom/dedup_table.pdf", plot = dedup_table_plot, 

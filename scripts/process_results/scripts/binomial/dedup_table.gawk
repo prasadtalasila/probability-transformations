@@ -3,23 +3,34 @@ BEGIN {
   OFS=","
 }
 
-function PrintLine() {
-  print (DedupType),$2,$3,$4,$5 > (filename)
+function PrintN() {
+  print (DedupType),$2,$3,$4,$5 > (filename)"_n.csv"
+}
+
+function PrintP() {
+  print (DedupType),$2,$3,$4,$5 > (filename)"_p.csv"
 }
 
 NR == 1 {
-  print "DedupType,N,Probability,Nblocks,Sdt" > (filename)
+  print "DedupType,N,Probability,Nblocks,Sdt" > (filename)"_n.csv"
+  print "DedupType,N,Probability,Nblocks,Sdt" > (filename)"_p.csv"
 }
 
-NR > 1 && $4 == 10000 {
-  PrintLine()
+#extract all binomial n with p = 0.5
+NR > 1 && $3 == 0.5 && $4 == 10000 {
+  PrintN()
 }
 
-NR > 1 && $4 == 1000000 {
-  PrintLine()
+NR > 1 && $3 == 0.5 && $4 == 10000000 {
+  PrintN()
 }
 
-NR > 1 && $4 == 10000000 {
-  PrintLine()
+#extract all binomial p with n = 100
+NR > 1 && $2 == 1000 && $4 == 10000 {
+  PrintP()
+}
+
+NR > 1 && $2 == 1000 && $4 == 10000000 {
+  PrintP()
 }
 

@@ -1,4 +1,6 @@
+#!/bin/bash
 
+echo -e "Processing the logs of Binomial Distribution..."
 #create necessary directories
 mkdir -p data/uniform images/uniform
 
@@ -28,3 +30,4 @@ cp data/uniform/pdf_classic.csv data/uniform/pdf.csv
 gawk 'NR > 1 { print $0}' data/uniform/pdf_gr.csv >> data/uniform/pdf.csv
 Rscript scripts/R/uniform/pdf_plot.R
 
+echo -e "\n"

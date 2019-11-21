@@ -18,10 +18,10 @@ df <- read.csv(file="data/binomial/pdf.csv", header=TRUE, sep=",")
 cols <- c("DedupType", "Input")
 df$curves <- do.call(paste, c(df[cols], sep = ","))
 
-labels_legend=c(bquote("CD, binomial with N = "~10^5~"and p = 0.5"), 
-                bquote("CD, binomial with N = "~10^3~"and p = 0.5"), 
-                bquote("GD with GR, binomial with N = "~10^5~"and p = 0.5"),
-                bquote("GD with GR, binomial with N = "~10^3~"and p = 0.5"))
+labels_legend=c(bquote("CD, binomial with N = "~9%*%10^5~"and p = 0.9"), 
+                bquote("CD, binomial with N = 100 and p = 0.1"), 
+                bquote("GD with GR, binomial with N = "~9%*%10^5~"and p = 0.9"),
+                bquote("GD with GR, binomial with N = 100 and p = 0.1"))
 line_types=c("dotted", "dotted", "solid", "solid")
 point_shapes=c(1,2,1,2)
 
@@ -31,13 +31,15 @@ pdf_plot <- pdf_plot +
   geom_line(size=1) + 
   geom_point(size = 1.2, color="red") + 
   #scale_x_log10(name = "Most Frequent Chunks", limits = c(1,40))  +
-  #scale_y_log10(name = "Probability")  +
+  scale_y_log10(name = "Probability", 
+                breaks = trans_breaks("log10", function(x) 10^x),
+                labels = trans_format("log10", math_format(10^.x)))  +
   scale_linetype_manual(values=line_types, labels = labels_legend) +
   scale_shape_manual(values = point_shapes, labels = labels_legend) +
-  theme(legend.position = "bottom", legend.direction="vertical", legend.box = "horizontal", 
+  theme(legend.position = c(0.65,0.85), legend.direction="vertical", legend.box = "horizontal", 
         plot.margin = unit(c(0.1,0.5,0.1,0.2), "cm")) +
   guides(color=FALSE) +
-  theme(legend.text=element_text(size=12), legend.key.size = unit(3, "line"), legend.key.height = unit(0.6, "line")) +
+  theme(legend.text=element_text(size=8), legend.key.size = unit(3, "line"), legend.key.height = unit(0.6, "line")) +
   theme(legend.title=element_blank())
 
 ggsave("images/binomial/pdf.pdf", plot = pdf_plot, 
