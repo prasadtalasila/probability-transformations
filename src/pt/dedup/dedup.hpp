@@ -11,6 +11,7 @@ namespace pt {
       void clear();
       unsigned int entries();
       std::vector<float> pdf();
+      std::vector<float> originalPdf();
       std::vector<unsigned int> frequencies();
       bool insert(unsigned int block);
     private:

@@ -125,6 +125,25 @@ TEST(Table, NonUniformPDFTest) {
   ASSERT_FLOAT_EQ(pdf_vector.back(),(float) 0.4);
 }
 
+TEST(Table, EmptyTableOriginalPDFTest) {
+  pt::dedup::Table dedupTable;
+  auto pdf_vector = dedupTable.originalPdf();
+  ASSERT_TRUE(pdf_vector.size() == 0);
+}
+
+TEST(Table, NonUniformOriginalPDFTest) {
+  pt::dedup::Table dedupTable;
+  for (auto i = 0; i < 40; i++)
+    dedupTable.insert(1);
+  for (auto i = 0; i < 60; i++)
+    dedupTable.insert(5);
+
+  auto pdf_vector = dedupTable.originalPdf();
+  ASSERT_TRUE(pdf_vector.size() == 5);
+  ASSERT_FLOAT_EQ(pdf_vector.front(),(float) 0.4);
+  ASSERT_FLOAT_EQ(pdf_vector.back(),(float) 0.6);
+}
+
 
 int main(int argc, char **argv) {
     testing::InitGoogleTest(&argc, argv);
