@@ -30,7 +30,10 @@ void multiple_experiments() {
   log_file = "./experiments/logs/binomial_classic_pdf.log";
   aloha::aloha pdfLog {log_file};
   pdfLog.data("seed,N,prob,Nblocks,pdf");
-  //pdfLog.timestamp_on();
+
+  log_file = "./experiments/logs/binomial_pdf.log";
+  aloha::aloha binomialLog {log_file};
+  binomialLog.data("seed,N,prob,Nblocks,pdf");
 
   /*
   m = block size in bytes
@@ -65,13 +68,23 @@ void multiple_experiments() {
               auto seed = rd();
               auto dedupTable = binomial_classic_dedup(seed, N, prob, Nblocks);
 
-              auto pdf_vector = dedupTable.pdf();
-              //truncate the pdf to top-30 elements
-              if (pdf_vector.size() > 30)
-                pdf_vector.resize(30);
+              auto pdf_vector = dedupTable.originalPdf();
+              //truncate the pdf to top-100 elements
+              if (pdf_vector.size() > 100)
+                pdf_vector.resize(100);
 
               snprintf(str, 100, "%u,%u,%f,%llu,", seed, N, prob, Nblocks);
               std::string pdf_string = stringify_vector(pdf_vector);
+              pdf_string.insert(0, str);
+              binomialLog.data(pdf_string);
+
+              pdf_vector = dedupTable.pdf();
+              //truncate the pdf to top-100 elements
+              if (pdf_vector.size() > 100)
+                pdf_vector.resize(100);
+
+              snprintf(str, 100, "%u,%u,%f,%llu,", seed, N, prob, Nblocks);
+              pdf_string = stringify_vector(pdf_vector);
               pdf_string.insert(0, str);
               pdfLog.data(pdf_string);
 

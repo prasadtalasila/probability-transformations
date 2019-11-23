@@ -31,6 +31,10 @@ void multiple_experiments() {
   aloha::aloha pdfLog {log_file};
   pdfLog.data("seed,min,max,Nblocks,pdf");
 
+  log_file = "./experiments/logs/uniform_pdf.log";
+  aloha::aloha uniformLog {log_file};
+  uniformLog.data("seed,min,max,Nblocks,pdf");
+
   /*
   m = block size in bytes
   Smd = meta data of a file in bytes
@@ -65,13 +69,24 @@ void multiple_experiments() {
           for (auto trial = 0; trial < 50; trial++) {
             auto seed = rd();
             auto dedupTable = uniform_classic_dedup(seed, min, max, Nblocks);
-            auto pdf_vector = dedupTable.pdf();
-            //truncate the pdf to top-30 elements
-            if (pdf_vector.size() > 30)
-              pdf_vector.resize(30);
+
+            auto pdf_vector = dedupTable.originalPdf();
+            //truncate the pdf to top-100 elements
+            if (pdf_vector.size() > 100)
+              pdf_vector.resize(100);
 
             snprintf(str, 100, "%u,%u,%u,%llu,", seed, min, max, Nblocks);
             std::string pdf_string = stringify_vector(pdf_vector);
+            pdf_string.insert(0, str);
+            uniformLog.data(pdf_string);
+
+            pdf_vector = dedupTable.pdf();
+            //truncate the pdf to top-100 elements
+            if (pdf_vector.size() > 100)
+              pdf_vector.resize(100);
+
+            snprintf(str, 100, "%u,%u,%u,%llu,", seed, min, max, Nblocks);
+            pdf_string = stringify_vector(pdf_vector);
             pdf_string.insert(0, str);
             pdfLog.data(pdf_string);
 
