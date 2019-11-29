@@ -18,18 +18,22 @@ df <- read.csv(file="data/binomial/pdf.csv", header=TRUE, sep=",")
 cols <- c("DedupType", "Input")
 df$curves <- do.call(paste, c(df[cols], sep = ","))
 
-labels_legend=c(bquote("CD, binomial with N = "~9%*%10^5~"and p = 0.9"), 
-                bquote("CD, binomial with N = 100 and p = 0.1"), 
-                bquote("GD with GR, binomial with N = "~9%*%10^5~"and p = 0.9"),
-                bquote("GD with GR, binomial with N = 100 and p = 0.1"))
-line_types=c("dotted", "dotted", "solid", "solid")
-point_shapes=c(1,2,1,2)
+labels_legend=c(bquote("Native, binomial with n = 100 and p = 0.1"), 
+                bquote("Native, binomial with n = 50 and p = 0.5"), 
+				bquote("CD, binomial with n = 100 and p = 0.1"), 
+                bquote("CD, binomial with n = 50 and p = 0.5"), 
+                bquote("GD with GR, binomial with n = 100 and p = 0.1"),
+                bquote("GD with GR, binomial with n = 50 and p = 0.5"))
+line_types=c("dotted", "dotted", "dashed", "dashed", "solid", "solid")
+point_shapes=c(1,2,1,2,1,2)
 
 pdf_plot <- ggplot(df, aes(x = Block, y = Probability, group = curves, lty = curves, shape = curves))
 pdf_plot <- pdf_plot + 
   theme_bw(base_size = 12) +
+  annotate("rect", xmin = 0.8, xmax = 1.2, ymin = 0.95, ymax = 1.05) +
+  geom_point(size = 1, color="red") + 
   geom_line(size=1) + 
-  geom_point(size = 1.2, color="red") + 
+  #geom_point(size = 1.2, color="red") + 
   #scale_x_log10(name = "Most Frequent Chunks", limits = c(1,40))  +
   scale_y_log10(name = "Probability", 
                 breaks = trans_breaks("log10", function(x) 10^x),
@@ -40,7 +44,10 @@ pdf_plot <- pdf_plot +
         plot.margin = unit(c(0.1,0.5,0.1,0.2), "cm")) +
   guides(color=FALSE) +
   theme(legend.text=element_text(size=8), legend.key.size = unit(3, "line"), legend.key.height = unit(0.6, "line")) +
-  theme(legend.title=element_blank())
+  theme(legend.title=element_blank()) +
+  annotate("text", x = 5, y = 1, label = "GD with GR")
+
+
 
 ggsave("images/binomial/pdf.pdf", plot = pdf_plot, 
        width = 6, height = 5, dpi = 300, units = "in", 

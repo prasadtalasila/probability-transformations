@@ -19,11 +19,11 @@ df <- read.csv(file="data/set-1/data.csv", header=TRUE, sep=",")
 cols <- c("DedupType", "Input")
 df$curves <- do.call(paste, c(df[cols], sep = ","))
 
-labels_legend=c(bquote("CD, binomial with N = "~10^5~"and p = 0.5"), 
+labels_legend=c(bquote("CD, binomial with n = "~10^5~"and p = 0.5"), 
                 bquote("CD, geometric with p = "~10^-5), 
                 bquote("CD, poisson with "*lambda*" = 1"), 
                 bquote("CD, uniform with p = "~10^-5),
-                bquote("GD with GR, binomial with N = "~10^5~"and p = 0.5"),
+                bquote("GD with GR, binomial with n = "~10^5~"and p = 0.5"),
                 bquote("GD with GR, geometric with p = "~10^-5),
                 bquote("GD with GR, poisson with "*lambda*" = 1"), 
                 bquote("GD with GR, uniform with p = "~10^-5))

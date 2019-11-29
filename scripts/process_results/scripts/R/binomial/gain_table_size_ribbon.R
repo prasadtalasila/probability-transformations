@@ -25,7 +25,7 @@ df_gd_ribbon <- merge(x = df_gd_min, y = df_gd_max, by = "Nblocks", all = TRUE)
 
 gain_plot <- ggplot(df, aes(x = N))
 gain_plot <- gain_plot + 
-  theme_bw(base_size = 20) +
+  theme_bw(base_size = 12) +
   geom_ribbon(data = df_cd_ribbon, aes(x = Nblocks, ymin = minCG, ymax = maxCG, fill = "CD")) +
   geom_line(data = df_cd_mean, aes(x = Nblocks, y = meanCG, linetype = "dashed")) +
   geom_ribbon(data = df_gd_ribbon, aes(x = Nblocks, ymin = minCG, ymax = maxCG, fill = "GD with GR")) +
@@ -72,7 +72,7 @@ df_gd_ribbon <- merge(x = df_gd_min, y = df_gd_max, by = "Nblocks", all = TRUE)
 
 dedup_table_plot <- ggplot(df, aes(x = N))
 dedup_table_plot <- dedup_table_plot + 
-  theme_bw(base_size = 20) +
+  theme_bw(base_size = 12) +
   geom_ribbon(data = df_cd_ribbon, aes(x = Nblocks, ymin = minSdt, ymax = maxSdt, fill = "CD")) +
   geom_line(data = df_cd_mean, aes(x = Nblocks, y = meanSdt, linetype = "dashed")) +
   geom_ribbon(data = df_gd_ribbon, aes(x = Nblocks, ymin = minSdt, ymax = maxSdt, fill = "GD with GR")) +

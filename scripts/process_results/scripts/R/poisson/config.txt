@@ -1,5 +1,30 @@
 The "poisson" plots have the following configuration
 
-#dedup type: classic, GD with GR
-#input distribution: poission distribution with lamba = 1
+Images: CG, dedup_table
+------
+dedup type: classic, GD with GR
+input distribution: poission distribution with lamba = 1, 10
+Number of input chunks = 1 to 10^7
+
+Images: CG_ribbon, dedup_table_ribbon
+------
+dedup type: CD, GD with GR
+input distribution: poission distribution with lamba = 1 to 10
+Number of input chunks = 1 to 10^7
+
+Images: pdf
+------
+dedup type: CD, GD with GR
+input distribution: poission distribution with lamba = 1, 10
+Number of input chunks = 10^7
+Number of top elements in pdf vector = 100
+
+
+Images: dedup_table_variations
+------
+dedup type: CD, GD with GR
+input distribution: poisson with chunks = 10^4, 10^7
+poisson lambda parameters: p: 1 to 10
+
+
 

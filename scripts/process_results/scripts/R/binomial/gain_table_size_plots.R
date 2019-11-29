@@ -18,10 +18,10 @@ df <- read.csv(file="data/binomial/gain_table.csv", header=TRUE, sep=",")
 cols <- c("DedupType", "Input")
 df$curves <- do.call(paste, c(df[cols], sep = ","))
 
-labels_legend=c(bquote("CD, binomial with N = "~10^5~"and p = 0.5"), 
-                bquote("CD, binomial with N = "~10^3~"and p = 0.5"), 
-                bquote("GD with GR, binomial with N = "~10^5~"and p = 0.5"),
-                bquote("GD with GR, binomial with N = "~10^3~"and p = 0.5"))
+labels_legend=c(bquote("CD, binomial with n = "~10^5~"and p = 0.5"), 
+                bquote("CD, binomial with n = "~10^3~"and p = 0.5"), 
+                bquote("GD with GR, binomial with n = "~10^5~"and p = 0.5"),
+                bquote("GD with GR, binomial with n = "~10^3~"and p = 0.5"))
 line_types=c("dotted", "dotted", "solid", "solid")
 point_shapes=c(1,2,1,2)
 

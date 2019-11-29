@@ -16,6 +16,8 @@ gawk 'NR > 1 { print $0}' data/binomial/gr_N_1000.csv >> data/binomial/N_1000.cs
 
 
 #produce data for pdf plots
+gawk -v filename=data/binomial/pdf_native.csv -v DedupType='Binomial' \
+     -f scripts/binomial/pdf.gawk logs/binomial_pdf.log
 gawk -v filename=data/binomial/pdf_classic.csv -v DedupType='CD' \
      -f scripts/binomial/pdf.gawk logs/binomial_classic_pdf.log
 gawk -v filename=data/binomial/pdf_gr.csv -v DedupType='GD with GR' \
@@ -30,8 +32,8 @@ gawk -v DedupType='GD with GR' -v filename=data/binomial/dedup_table_variations_
 
 
 #R plots
-#CG and dedup table plots
 cp scripts/R/binomial/config.txt images/binomial/
+#CG and dedup table plots
 cp data/binomial/N_100000.csv data/binomial/gain_table.csv
 gawk 'NR > 1 { print $0}' data/binomial/N_1000.csv >> data/binomial/gain_table.csv
 Rscript scripts/R/binomial/gain_table_size_plots.R
@@ -42,7 +44,8 @@ gawk 'NR > 1 { print $0}' data/binomial/gain_table_gr.csv >> data/binomial/gain_
 Rscript scripts/R/binomial/gain_table_size_ribbon.R
 
 #pdf plot
-cp data/binomial/pdf_classic.csv data/binomial/pdf.csv
+cp data/binomial/pdf_native.csv data/binomial/pdf.csv
+gawk 'NR > 1 { print $0}' data/binomial/pdf_classic.csv >> data/binomial/pdf.csv
 gawk 'NR > 1 { print $0}' data/binomial/pdf_gr.csv >> data/binomial/pdf.csv
 Rscript scripts/R/binomial/pdf_plot.R
 

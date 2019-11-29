@@ -1,0 +1,141 @@
+# script to plot CG for classic deduplication of the input blocks 
+# input data models - binomial probability distributions
+
+library(methods)
+library(dplyr)
+library(ggplot2)
+library(grid)
+library(scales)
+library(gridExtra)
+
+# read the results into data frame
+df <- read.csv(file="data/uniform/gain_table_ribbon.csv", header=TRUE, sep=",")
+
+# create ribbon (range plot) for classic deduplication
+df_cd <- df %>% filter(DedupType == "CD") %>% select(Nblocks, CGd) 
+df_cd_min <- summarise(group_by(df_cd, Nblocks), min(CGd)) %>% rename(minCG = "min(CGd)")
+df_cd_max <- summarise(group_by(df_cd, Nblocks), max(CGd)) %>% rename(maxCG = "max(CGd)")
+df_cd_mean <- summarise(group_by(df_cd, Nblocks), mean(CGd)) %>% rename(meanCG = "mean(CGd)")
+df_cd_ribbon <- merge(x = df_cd_min, y = df_cd_max, by = "Nblocks", all = TRUE)
+
+# create ribbon (range plot) for generalized deduplication
+df_gd <- df %>% filter(DedupType == "GD with GR") %>% select(Nblocks, CGd) 
+df_gd_min <- summarise(group_by(df_gd, Nblocks), min(CGd)) %>% rename(minCG = "min(CGd)")
+df_gd_max <- summarise(group_by(df_gd, Nblocks), max(CGd)) %>% rename(maxCG = "max(CGd)")
+df_gd_mean <- summarise(group_by(df_gd, Nblocks), mean(CGd)) %>% rename(meanCG = "mean(CGd)")
+df_gd_ribbon <- merge(x = df_gd_min, y = df_gd_max, by = "Nblocks", all = TRUE)
+
+gain_plot_cd <- ggplot(df, aes(x = N))
+gain_plot_cd <- gain_plot_cd + 
+  theme_bw(base_size = 14) +
+  geom_ribbon(data = df_cd_ribbon, aes(x = Nblocks, ymin = minCG, ymax = maxCG, fill = "grey90")) +
+  geom_line(data = df_cd_mean, aes(x = Nblocks, y = meanCG, linetype = "dashed")) +
+  scale_x_log10(name = "", breaks = trans_breaks("log10", function(x) 10^x),
+                labels = trans_format("log10", math_format(10^.x)))  +
+  scale_y_log10(name = "", breaks = c(0.5,1,10,100,300,1000),
+                labels = c(expression("5x10"^-1),expression(10^0),expression(10^1),
+						   expression(10^2),expression("3x10"^2),
+                           expression(10^3)), limits = c(0.5,1000))  +
+  scale_fill_manual(name="", values="grey90") +
+  scale_linetype_manual(name = "", values = "dotted") +
+  theme(legend.position = "none", plot.margin = unit(c(0.2,0.4,-0.65,0), "cm")) +
+  guides(color=FALSE) +
+  annotate("text", x = 4, y = 100, label = "Classic")
+
+
+gain_plot_gd <- ggplot(df, aes(x = N))
+gain_plot_gd <- gain_plot_gd + 
+  theme_bw(base_size = 14) +
+  geom_ribbon(data = df_gd_ribbon, aes(x = Nblocks, ymin = minCG, ymax = maxCG, fill = "grey60")) +
+  geom_line(data = df_gd_mean, aes(x = Nblocks, y = meanCG, linetype = "solid")) +
+  scale_x_log10(name = "", 
+                breaks = trans_breaks("log10", function(x) 10^x),
+                labels = trans_format("log10", math_format(10^.x)))  +
+  scale_y_log10(name = "", breaks = c(0.5,1,10,100,300,1000),
+                labels = c(expression("5x10"^-1),expression(10^0),expression(10^1),
+						   expression(10^2),expression("3x10"^2),
+                           expression(10^3)), limits = c(0.5,1000))  +
+  scale_fill_manual(name="", values="grey60") +
+  scale_linetype_manual(name = "", values = "solid") +
+  theme(legend.position = "none", plot.margin = unit(c(-0.65,0.4,0.2,0), "cm")) +
+  guides(color=FALSE) +
+  annotate("text", x = 4, y = 100, label = "GD with GR")
+
+gain_plot <- grid.arrange(grobs = list(gain_plot_cd, gain_plot_gd), ncols=1,
+					bottom=grid::textGrob("Number of input blocks"),
+					left=grid::textGrob("Compression Gain", rot=90)) 
+
+grid::grid.newpage()
+grid::grid.draw(gain_plot)
+ggsave("images/uniform/CG_ribbon.pdf", plot = gain_plot, 
+       width = 6, height = 5, dpi = 300, units = "in", 
+       device='pdf')
+
+ggsave("images/uniform/CG_ribbon.png", plot = gain_plot, 
+       width = 6, height = 5, dpi = 300, units = "in", 
+       device='png')
+
+
+
+# create ribbon (range plot) for classic deduplication
+df_cd <- df %>% filter(DedupType == "CD") %>% select(Nblocks, Sdt) 
+df_cd_min <- summarise(group_by(df_cd, Nblocks), min(Sdt)) %>% rename(minSdt = "min(Sdt)")
+df_cd_max <- summarise(group_by(df_cd, Nblocks), max(Sdt)) %>% rename(maxSdt = "max(Sdt)")
+df_cd_mean <- summarise(group_by(df_cd, Nblocks), mean(Sdt)) %>% rename(meanSdt = "mean(Sdt)")
+df_cd_ribbon <- merge(x = df_cd_min, y = df_cd_max, by = "Nblocks", all = TRUE)
+
+# create ribbon (range plot) for generalized deduplication
+df_gd <- df %>% filter(DedupType == "GD with GR") %>% select(Nblocks, Sdt) 
+df_gd_min <- summarise(group_by(df_gd, Nblocks), min(Sdt)) %>% rename(minSdt = "min(Sdt)")
+df_gd_max <- summarise(group_by(df_gd, Nblocks), max(Sdt)) %>% rename(maxSdt = "max(Sdt)")
+df_gd_mean <- summarise(group_by(df_gd, Nblocks), mean(Sdt)) %>% rename(meanSdt = "mean(Sdt)")
+df_gd_ribbon <- merge(x = df_gd_min, y = df_gd_max, by = "Nblocks", all = TRUE)
+
+dedup_table_plot_cd <- ggplot(df, aes(x = N))
+dedup_table_plot_cd <- dedup_table_plot_cd + 
+  theme_bw(base_size = 14) +
+  geom_ribbon(data = df_cd_ribbon, aes(x = Nblocks, ymin = minSdt, ymax = maxSdt, fill = "grey90")) +
+  geom_line(data = df_cd_mean, aes(x = Nblocks, y = meanSdt, linetype = "dashed")) +
+  scale_x_log10(name = "", 
+                breaks = trans_breaks("log10", function(x) 10^x),
+                labels = trans_format("log10", math_format(10^.x)))  +
+  scale_y_log10(name = "", 
+                breaks = trans_breaks("log10", function(x) 10^x),
+                labels = trans_format("log10", math_format(10^.x))) +
+  scale_linetype_manual(name = "", values = "dotted") +
+  scale_fill_manual(name="", values="grey90") +
+  theme(legend.position = "none") +
+  theme(legend.title=element_blank(), plot.margin = unit(c(0.2,0.4,-0.65,0), "cm")) +
+  guides(color=FALSE) +
+  annotate("text", x = 4, y = 100, label = "Classic")
+
+dedup_table_plot_gd <- ggplot(df, aes(x = N))
+dedup_table_plot_gd <- dedup_table_plot_gd + 
+  theme_bw(base_size = 14) +
+  geom_ribbon(data = df_gd_ribbon, aes(x = Nblocks, ymin = minSdt, ymax = maxSdt, fill = "GD with GR")) +
+  geom_line(data = df_gd_mean, aes(x = Nblocks, y = meanSdt, linetype = "solid")) +
+  scale_x_log10(name = "", 
+                breaks = trans_breaks("log10", function(x) 10^x),
+                labels = trans_format("log10", math_format(10^.x)))  +
+  scale_y_log10(name = "", 
+                breaks = trans_breaks("log10", function(x) 10^x),
+                labels = trans_format("log10", math_format(10^.x))) +
+  scale_linetype_manual(name = "", values = "solid") +
+  scale_fill_manual(name="", values="grey60") +
+  theme(legend.position = "none") +
+  theme(legend.title=element_blank(), plot.margin = unit(c(-0.65,0.4,0.2,0), "cm")) +
+  guides(color=FALSE) +
+  annotate("text", x = 4, y = 100, label = "GD with GR")
+
+dedup_table_plot <- grid.arrange(grobs = list(dedup_table_plot_cd, dedup_table_plot_gd), ncols=1,
+					bottom=grid::textGrob("Number of input blocks"),
+					left=grid::textGrob("Deduplication Table Size", rot=90))
+
+ggsave("images/uniform/dedup_table_ribbon.pdf", plot = dedup_table_plot, 
+       width = 6, height = 5, dpi = 300, units = "in", 
+       device='pdf')
+
+ggsave("images/uniform/dedup_table_ribbon.png", plot = dedup_table_plot, 
+       width = 6, height = 5, dpi = 300, units = "in", 
+       device='png')
+

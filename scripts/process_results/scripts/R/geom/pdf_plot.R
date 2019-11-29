@@ -18,24 +18,24 @@ df <- read.csv(file="data/geom/pdf.csv", header=TRUE, sep=",")
 cols <- c("DedupType", "Input")
 df$curves <- do.call(paste, c(df[cols], sep = ","))
 
-labels_legend=c(bquote("CD, geometric with p = "~10^-5), 
-                bquote("CD, geometric with p = "~10^-3), 
-                bquote("GD with GR, geometric with p = "~10^-5),
-                bquote("GD with GR, geometric with p = "~10^-3))
-line_types=c("dotted", "dotted", "solid", "solid")
-point_shapes=c(1,2,1,2)
+labels_legend=c(bquote("CD"), 
+                bquote("GD with GR"), 
+                bquote("Native"))
+line_types=c("dotdash", "dashed", "solid")
+point_shapes=c(1,2,3)
 
 pdf_plot <- ggplot(df, aes(x = Block, y = Probability, group = curves, lty = curves, shape = curves))
 pdf_plot <- pdf_plot + 
   theme_bw(base_size = 12) +
   geom_line(size=1) + 
-  geom_point(size = 1.2, color="red") + 
+  #geom_point(size = 1.2, color="red") + 
   #scale_x_log10(name = "Most Frequent Chunks", limits = c(1,40))  +
   scale_y_log10(name = "Probability", 
-                breaks = trans_breaks("log10", function(x) 10^x),
-                labels = trans_format("log10", math_format(10^.x)))  +
+                breaks = c(1e-6,1e-5,1e-4,1e-3,1e-2),
+                labels = c(expression(10^-6),expression(10^-5),expression(10^-4),
+						   expression(10^-3),expression(10^-2)), limits = c(1e-6,1e-2))  +
   scale_linetype_manual(values=line_types, labels = labels_legend) +
-  scale_shape_manual(values = point_shapes, labels = labels_legend) +
+  #scale_shape_manual(values = point_shapes, labels = labels_legend) +
   theme(legend.position = c(0.7,0.8), legend.direction="vertical", legend.box = "horizontal", 
         plot.margin = unit(c(0.1,0.5,0.1,0.2), "cm")) +
   guides(color=FALSE) +
