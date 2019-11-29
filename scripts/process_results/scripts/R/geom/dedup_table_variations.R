@@ -26,7 +26,7 @@ dedup_table_plot <- dedup_table_plot +
   scale_x_log10(name = "Probability (p)", 
                 breaks = trans_breaks("log10", function(x) 10^x),
                 labels = trans_format("log10", math_format(10^.x)), limits = c(1e-5,1))  +
-  scale_y_log10(name = "Table Size", 
+  scale_y_log10(name = "Deduplication table size (S)", 
                 breaks = c(1,10,10e2,10e3,10e4,10e5),
                 labels = c(expression(10^0),expression(10^1),expression(10^2),expression(10^3),
                            expression(10^4),expression(10^5)), limits = c(1,1e6))  +

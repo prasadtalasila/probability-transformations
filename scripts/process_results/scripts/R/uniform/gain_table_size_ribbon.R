@@ -38,7 +38,7 @@ gain_plot_cd <- gain_plot_cd +
                            expression(10^3)), limits = c(0.5,1000))  +
   scale_fill_manual(name="", values="grey90") +
   scale_linetype_manual(name = "", values = "dotted") +
-  theme(legend.position = "none", plot.margin = unit(c(0.2,0.4,-0.65,0), "cm")) +
+  theme(legend.position = "none", plot.margin = unit(c(0.2,0.4,-0.3,0), "cm")) +
   guides(color=FALSE) +
   annotate("text", x = 4, y = 100, label = "Classic")
 
@@ -57,13 +57,13 @@ gain_plot_gd <- gain_plot_gd +
                            expression(10^3)), limits = c(0.5,1000))  +
   scale_fill_manual(name="", values="grey60") +
   scale_linetype_manual(name = "", values = "solid") +
-  theme(legend.position = "none", plot.margin = unit(c(-0.65,0.4,0.2,0), "cm")) +
+  theme(legend.position = "none", plot.margin = unit(c(0,0.4,0.2,0), "cm")) +
   guides(color=FALSE) +
   annotate("text", x = 4, y = 100, label = "GD with GR")
 
 gain_plot <- grid.arrange(grobs = list(gain_plot_cd, gain_plot_gd), ncols=1,
-					bottom=grid::textGrob("Number of input blocks"),
-					left=grid::textGrob("Compression Gain", rot=90)) 
+					bottom=grid::textGrob("Number of input blocks (N)"),
+					left=grid::textGrob("Compression gain (CG)", rot=90)) 
 
 grid::grid.newpage()
 grid::grid.draw(gain_plot)
@@ -105,7 +105,7 @@ dedup_table_plot_cd <- dedup_table_plot_cd +
   scale_linetype_manual(name = "", values = "dotted") +
   scale_fill_manual(name="", values="grey90") +
   theme(legend.position = "none") +
-  theme(legend.title=element_blank(), plot.margin = unit(c(0.2,0.4,-0.65,0), "cm")) +
+  theme(legend.title=element_blank(), plot.margin = unit(c(0.2,0.4,-0.3,0), "cm")) +
   guides(color=FALSE) +
   annotate("text", x = 4, y = 100, label = "Classic")
 
@@ -123,13 +123,13 @@ dedup_table_plot_gd <- dedup_table_plot_gd +
   scale_linetype_manual(name = "", values = "solid") +
   scale_fill_manual(name="", values="grey60") +
   theme(legend.position = "none") +
-  theme(legend.title=element_blank(), plot.margin = unit(c(-0.65,0.4,0.2,0), "cm")) +
+  theme(legend.title=element_blank(), plot.margin = unit(c(0,0.4,0.2,0), "cm")) +
   guides(color=FALSE) +
   annotate("text", x = 4, y = 100, label = "GD with GR")
 
 dedup_table_plot <- grid.arrange(grobs = list(dedup_table_plot_cd, dedup_table_plot_gd), ncols=1,
-					bottom=grid::textGrob("Number of input blocks"),
-					left=grid::textGrob("Deduplication Table Size", rot=90))
+					bottom=grid::textGrob("Number of input blocks (N)"),
+					left=grid::textGrob("Deduplication table size (S)", rot=90))
 
 ggsave("images/uniform/dedup_table_ribbon.pdf", plot = dedup_table_plot, 
        width = 6, height = 5, dpi = 300, units = "in", 

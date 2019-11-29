@@ -24,12 +24,12 @@ dedup_table_plot <- dedup_table_plot +
   geom_line(size=1) + 
   geom_point(size = 1.2, color="red") + 
   scale_x_log10(name = bquote(lambda), limits = c(1,10))  +
-  scale_y_log10(name = "Table Size", 
-                breaks = c(1,10,20),
-                labels = c(1,10,20), limits = c(1,20))  +
+  scale_y_log10(name = "Deduplication table size (S)", 
+                breaks = c(1,10,20,40),
+                labels = c(1,10,20,40), limits = c(1,40))  +
   scale_linetype_manual(values=line_types, labels = labels_legend) +
   scale_shape_manual(values = point_shapes, labels = labels_legend) +
-  theme(legend.position = c(0.6,0.4), legend.direction="vertical", legend.box = "horizontal", 
+  theme(legend.position = c(0.2,0.9), legend.direction="vertical", legend.box = "horizontal", 
         plot.margin = unit(c(0.1,0.5,0.1,0.2), "cm")) +
   guides(color=FALSE) +
   theme(legend.text=element_text(size=8), legend.key.size = unit(3, "line"), legend.key.height = unit(0.6, "line")) +

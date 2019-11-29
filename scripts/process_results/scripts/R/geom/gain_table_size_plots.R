@@ -33,14 +33,14 @@ gain_plot <- gain_plot +
   scale_x_log10(name = "Number of input chunks (N)", 
                 breaks = trans_breaks("log10", function(x) 10^x),
                 labels = trans_format("log10", math_format(10^.x)), limits = c(1,1e10))  +
-  scale_y_log10(name = "Compression gain", 
-                breaks = c(0.5,1,10,100,300,1000),
+  scale_y_log10(name = "Compression gain (CG)", 
+                breaks = c(0.5,1,10,100,300,1000,1e4),
                 labels = c(expression("5x10"^-1),expression(10^0),expression(10^1),
 						   expression(10^2),expression("3x10"^2),
-                           expression(10^3)), limits = c(0.5,1000))  +
+                           expression(10^3),expression(10^4)), limits = c(0.5,1e4))  +
   scale_linetype_manual(values=line_types, labels = labels_legend) +
   scale_shape_manual(values = point_shapes, labels = labels_legend) +
-  theme(legend.position = c(0.26,0.9), legend.direction="vertical", legend.box = "horizontal", 
+  theme(legend.position = c(0.35,0.8), legend.direction="vertical", legend.box = "horizontal", 
         plot.margin = unit(c(0.1,0.5,0.1,0.2), "cm")) +
   guides(color=FALSE) +
   theme(legend.text=element_text(size=8), legend.key.size = unit(3, "line"), legend.key.height = unit(0.6, "line")) +
@@ -63,14 +63,14 @@ dedup_table_plot <- dedup_table_plot +
                     scale_x_log10(name = "Number of input chunks (N)", 
                                   breaks = trans_breaks("log10", function(x) 10^x),
                                   labels = trans_format("log10", math_format(10^.x)), limits = c(1,1e10))  +
-                    scale_y_log10(name = "Table Size", 
+                    scale_y_log10(name = "Deduplication table size (S)", 
                                   breaks = c(1,10,100,300,1000,1e4,1e5,1e6,1e7),
                                   labels = c(expression(10^0),expression(10^1),expression(10^2),expression("3x10"^2),
                                              expression(10^3),expression(10^4),expression(10^5),expression(10^6),
                                              expression(10^7)), limits = c(1,1e7))  +
 				    scale_linetype_manual(values=line_types, labels = labels_legend) +
 					scale_shape_manual(values = point_shapes, labels = labels_legend) +
-                    theme(legend.position = c(0.26,0.85), legend.direction="vertical", legend.box = "horizontal", 
+                    theme(legend.position = c(0.34,0.87), legend.direction="vertical", legend.box = "horizontal", 
                           plot.margin = unit(c(0.1,0.5,0.1,0.2), "cm")) +
                     guides(color=FALSE) +
                     theme(legend.text=element_text(size=8), legend.key.size = unit(3, "line"), legend.key.height = unit(0.6, "line")) +

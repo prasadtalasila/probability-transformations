@@ -31,10 +31,10 @@ pdf_plot <- pdf_plot +
   geom_line(size=1) + 
   annotate("rect", xmin = 0.8, xmax = 1.2, ymin = 0.95, ymax = 1.05) +
   geom_point(size = 1.2, color="red") + 
-  #scale_x_log10(name = "Most Frequent Chunks", limits = c(1,40))  +
+  scale_x_continuous(name = "Most frequent chunks", limits = c(0,40))  +
   scale_y_log10(name = "Probability", 
                 breaks = trans_breaks("log10", function(x) 10^x),
-                labels = trans_format("log10", math_format(10^.x)))  +
+                labels = trans_format("log10", math_format(10^.x)), limits = c(1e-7,1.2))  +
   scale_linetype_manual(values=line_types, labels = labels_legend) +
   scale_shape_manual(values = point_shapes, labels = labels_legend) +
   theme(legend.position = c(0.65,0.85), legend.direction="vertical", legend.box = "horizontal", 
@@ -42,7 +42,7 @@ pdf_plot <- pdf_plot +
   guides(color=FALSE) +
   theme(legend.text=element_text(size=12), legend.key.size = unit(3, "line"), legend.key.height = unit(0.6, "line")) +
   theme(legend.title=element_blank()) +
-  annotate("text", x = 4, y = 1, label = "GD with GR")
+  annotate("text", x = 5, y = 1, label = "GD with GR")
 
 ggsave("images/poisson/pdf.pdf", plot = pdf_plot, 
        width = 6, height = 5, dpi = 300, units = "in", 

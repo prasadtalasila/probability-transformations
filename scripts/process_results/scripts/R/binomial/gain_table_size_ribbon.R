@@ -30,12 +30,14 @@ gain_plot <- gain_plot +
   geom_line(data = df_cd_mean, aes(x = Nblocks, y = meanCG, linetype = "dashed")) +
   geom_ribbon(data = df_gd_ribbon, aes(x = Nblocks, ymin = minCG, ymax = maxCG, fill = "GD with GR")) +
   geom_line(data = df_gd_mean, aes(x = Nblocks, y = meanCG, linetype = "solid")) +
-  scale_x_log10(name = "Number of input blocks", 
+  scale_x_log10(name = "Number of input chunks (N)", 
                 breaks = trans_breaks("log10", function(x) 10^x),
-                labels = trans_format("log10", math_format(10^.x)))  +
-  scale_y_log10(name = "compression gain", 
-                breaks = trans_breaks("log10", function(x) 10^x),
-                labels = trans_format("log10", math_format(10^.x))) +
+                labels = trans_format("log10", math_format(10^.x)), limits = c(1,1e8))  +
+  scale_y_log10(name = "Compression gain (CG)", 
+                breaks = c(0.5,1,10,100,300,1e3),
+                labels = c(expression("5x10"^-1),expression(10^0),expression(10^1),
+						   expression(10^2),expression("3x10"^2),
+                           expression(10^3)), limits = c(0.5,1000))  +
   scale_linetype_manual(name = "", values = c("dotted", "solid"), 
 						labels = c(expression(meanCG['CD']), expression(meanCG['GD with GR']))) +
   scale_fill_manual(name="", values=c("grey90", "grey60")) +
@@ -77,12 +79,12 @@ dedup_table_plot <- dedup_table_plot +
   geom_line(data = df_cd_mean, aes(x = Nblocks, y = meanSdt, linetype = "dashed")) +
   geom_ribbon(data = df_gd_ribbon, aes(x = Nblocks, ymin = minSdt, ymax = maxSdt, fill = "GD with GR")) +
   geom_line(data = df_gd_mean, aes(x = Nblocks, y = meanSdt, linetype = "solid")) +
-  scale_x_log10(name = "Number of input blocks", 
+  scale_x_log10(name = "Number of input chunks (N)", 
                 breaks = trans_breaks("log10", function(x) 10^x),
-                labels = trans_format("log10", math_format(10^.x)))  +
-  scale_y_log10(name = "Deduplication Table Size", 
+                labels = trans_format("log10", math_format(10^.x)), limits = c(1,1e8))  +
+  scale_y_log10(name = "Deduplication table size (S)", 
                 breaks = trans_breaks("log10", function(x) 10^x),
-                labels = trans_format("log10", math_format(10^.x))) +
+                labels = trans_format("log10", math_format(10^.x)), limits = c(1,1e4)) +
   scale_linetype_manual(name = "", values = c("dotted", "solid"), 
 						labels = c(expression(meanSdt['CD']), expression(meanSdt['GD with GR']))) +
   scale_fill_manual(name="", values=c("grey90", "grey60")) +

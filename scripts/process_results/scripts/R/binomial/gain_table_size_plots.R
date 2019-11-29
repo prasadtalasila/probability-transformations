@@ -33,7 +33,7 @@ gain_plot <- gain_plot +
   scale_x_log10(name = "Number of input chunks (N)", 
                 breaks = trans_breaks("log10", function(x) 10^x),
                 labels = trans_format("log10", math_format(10^.x)), limits = c(1,1e10))  +
-  scale_y_log10(name = "Compression gain", 
+  scale_y_log10(name = "Compression gain (CG)", 
                 breaks = c(0.5,1,10,100,300,1e3),
                 labels = c(expression("5x10"^-1),expression(10^0),expression(10^1),
 						   expression(10^2),expression("3x10"^2),
@@ -63,7 +63,7 @@ dedup_table_plot <- dedup_table_plot +
                     scale_x_log10(name = "Number of input chunks (N)", 
                                   breaks = trans_breaks("log10", function(x) 10^x),
                                   labels = trans_format("log10", math_format(10^.x)), limits = c(1,1e10))  +
-                    scale_y_log10(name = "Table Size", 
+                    scale_y_log10(name = "Deduplication table size (S)", 
                                   breaks = c(1,10,100,300,1000,1e4,5%*%1e4),
                                   labels = c(expression(10^0),expression(10^1),expression(10^2),expression("3x10"^2),
                                              expression(10^3),expression(10^4),expression(5%*%10^4)),
