@@ -14,6 +14,14 @@ dedup type: CD, GD with GR
 input distribution: geometric with p = 10^-5 to 1
 Number of input chunks = 1 to 10^8
 
+Images: pdf_ideal (theoretical computation)
+------
+dedup type: CD, GD with GR
+input distribution: geometric with p = 10^-5
+Number of input chunks = 10^7
+Number of top elements in pdf vector = 40
+(note: adding one more p, for example p = 10^-3 muddles the plot significantly)
+
 
 Images: pdf
 ------

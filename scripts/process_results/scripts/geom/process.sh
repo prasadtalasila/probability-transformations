@@ -45,6 +45,7 @@ gawk 'NR > 1 { print $0}' data/geom/gain_table_gr.csv >> data/geom/gain_table_ri
 Rscript scripts/R/geom/gain_table_size_ribbon.R
 
 #pdf plot
+Rscript scripts/R/geom/pdf_ideal.R
 cp data/geom/pdf_native.csv data/geom/pdf.csv
 gawk 'NR > 1 { print $0}' data/geom/pdf_classic.csv >> data/geom/pdf.csv
 gawk 'NR > 1 { print $0}' data/geom/pdf_gr.csv >> data/geom/pdf.csv

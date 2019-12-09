@@ -12,6 +12,8 @@ cp data/poisson/classic_1.csv data/poisson/1.csv
 gawk 'NR > 1 { print $0}' data/poisson/gr_1.csv >> data/poisson/1.csv
 
 #produce data for pdf plots
+gawk -v filename=data/poisson/pdf_native.csv -v DedupType='Native' \
+  -f scripts/poisson/pdf.gawk logs/poisson_pdf.log
 gawk -v filename=data/poisson/pdf_classic.csv -v DedupType='CD' \
   -f scripts/poisson/pdf.gawk logs/poisson_classic_pdf.log
 gawk -v filename=data/poisson/pdf_gr.csv -v DedupType='GD with GR' \
@@ -36,7 +38,9 @@ gawk 'NR > 1 { print $0}' data/poisson/gr_ribbon.csv >> data/poisson/gain_table_
 Rscript scripts/R/poisson/gain_table_size_ribbon.R
 
 #pdf plot
-cp data/poisson/pdf_classic.csv data/poisson/pdf.csv
+Rscript scripts/R/poisson/pdf_ideal.R
+cp data/poisson/pdf_native.csv data/poisson/pdf.csv
+gawk 'NR > 1 { print $0}' data/poisson/pdf_classic.csv >> data/poisson/pdf.csv
 gawk 'NR > 1 { print $0}' data/poisson/pdf_gr.csv >> data/poisson/pdf.csv
 Rscript scripts/R/poisson/pdf_plot.R
 

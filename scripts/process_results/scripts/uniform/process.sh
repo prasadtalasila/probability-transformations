@@ -41,6 +41,7 @@ gawk 'NR > 1 { print $0}' data/uniform/gain_table_gr.csv >> data/uniform/gain_ta
 Rscript scripts/R/uniform/gain_table_size_ribbon.R
 
 #pdf plot
+Rscript scripts/R/uniform/pdf_ideal.R
 cp data/uniform/pdf_classic.csv data/uniform/pdf.csv
 gawk 'NR > 1 { print $0}' data/uniform/pdf_gr.csv >> data/uniform/pdf.csv
 Rscript scripts/R/uniform/pdf_plot.R

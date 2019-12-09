@@ -44,6 +44,7 @@ gawk 'NR > 1 { print $0}' data/binomial/gain_table_gr.csv >> data/binomial/gain_
 Rscript scripts/R/binomial/gain_table_size_ribbon.R
 
 #pdf plot
+Rscript scripts/R/binomial/pdf_ideal.R
 cp data/binomial/pdf_native.csv data/binomial/pdf.csv
 gawk 'NR > 1 { print $0}' data/binomial/pdf_classic.csv >> data/binomial/pdf.csv
 gawk 'NR > 1 { print $0}' data/binomial/pdf_gr.csv >> data/binomial/pdf.csv

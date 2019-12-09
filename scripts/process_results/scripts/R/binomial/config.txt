@@ -15,13 +15,23 @@ input distribution: binomial with n = 10 to 9x10^5 and p = 0.1 to 0.9
 Number of input chunks = 1 to 10^7
 
 
+Images: pdf_ideal (theoretical computation)
+------
+dedup type: CD, GD with GR
+input distribution: binomial with n = 9x10^5 and p = 0.9,
+                    binomial with n = 100 and p = 0.1
+Number of input chunks = 10^7
+Number of top elements in pdf vector = 40
+
+
+
 Images: pdf
 ------
 dedup type: CD, GD with GR
 input distribution: binomial with n = 9x10^5 and p = 0.9,
                     binomial with n = 100 and p = 0.1
 Number of input chunks = 10^7
-Number of top elements in pdf vector = 100
+Number of top elements in pdf vector = 40
 
 
 Images: dedup_table_variations_n, dedup_table_variations_p

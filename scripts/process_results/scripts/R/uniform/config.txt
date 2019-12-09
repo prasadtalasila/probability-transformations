@@ -11,8 +11,17 @@ Number of input chunks = 1 to 10^7
 Images: CG_ribbon, dedup_table_ribbon
 ------
 dedup type: CD, GD with GR
-input distribution: geometric with p = 1.1x10^-6 to 0.1
+input distribution: uniform with p = 10^-5 to 0.1
 Number of input chunks = 1 to 10^7
+
+
+Images: pdf_ideal (theoretical computation)
+------
+dedup type: CD, GD with GR
+input distribution: uniform with p = 10^-5,
+                    uniform with p = 10^-3
+Number of input chunks = 10^7
+Number of top elements in pdf vector = 40
 
 
 Images: pdf
@@ -27,9 +36,9 @@ Number of top elements in pdf vector = 100
 Images: dedup_table_variations_p
 ------
 dedup type: CD, GD with GR
-input distribution: binomial with chunks = 10^4,
-                    binomial with chunks = 10^7
-binomial parameters: p: 1.1x10^-6 to 0.1
+input distribution: uniform with p = 10^-5,
+                    uniform with p = 10^-3
+Number of input chunks = 10^4, 10^7
 
 
 
