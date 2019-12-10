@@ -33,7 +33,7 @@ pdf_plot <- pdf_plot +
   geom_line(size=1) + 
   annotate("rect", xmin = 0.8, xmax = 1.2, ymin = 0.95, ymax = 1.05) +
   geom_point(size = 1.2, color="red") + 
-  scale_x_continuous(name = "Most frequent chunks", limits = c(0,50))  +
+  scale_x_continuous(name = "Chunk number", breaks = c(1,10,20,30,40,50), limits = c(1,50))  +
   scale_y_log10(name = "Probability", 
                 breaks = trans_breaks("log10", function(x) 10^x),
                 labels = trans_format("log10", math_format(10^.x)), limits = c(1e-7,1.2))  +

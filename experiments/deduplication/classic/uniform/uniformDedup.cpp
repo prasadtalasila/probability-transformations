@@ -62,18 +62,18 @@ void multiple_experiments() {
   std::random_device rd;
   int increment = 1;
   char str [100];
-  for (unsigned long long Nblocks = 1; Nblocks <= std::pow(10,9); Nblocks += increment) {
+  for (unsigned long long Nblocks = 1; Nblocks <= std::pow(10,8); Nblocks += increment) {
     for (auto scale = 5; scale >= 1; scale = scale - 1) {
       for (unsigned int max = std::pow(10, scale); max < std::pow(10, scale+1);
            max += std::pow(10, scale)) {
-          for (auto trial = 0; trial < 50; trial++) {
+          for (auto trial = 0; trial < 5; trial++) {
             auto seed = rd();
             auto dedupTable = uniform_classic_dedup(seed, min, max, Nblocks);
 
             auto pdf_vector = dedupTable.originalPdf();
-            //truncate the pdf to top-100 elements
-            if (pdf_vector.size() > 100)
-              pdf_vector.resize(100);
+            //truncate the pdf to top-500 elements
+            if (pdf_vector.size() > 500)
+              pdf_vector.resize(500);
 
             snprintf(str, 100, "%u,%u,%u,%llu,", seed, min, max, Nblocks);
             std::string pdf_string = stringify_vector(pdf_vector);
@@ -81,9 +81,9 @@ void multiple_experiments() {
             uniformLog.data(pdf_string);
 
             pdf_vector = dedupTable.pdf();
-            //truncate the pdf to top-100 elements
-            if (pdf_vector.size() > 100)
-              pdf_vector.resize(100);
+            //truncate the pdf to top-500 elements
+            if (pdf_vector.size() > 500)
+              pdf_vector.resize(500);
 
             snprintf(str, 100, "%u,%u,%u,%llu,", seed, min, max, Nblocks);
             pdf_string = stringify_vector(pdf_vector);

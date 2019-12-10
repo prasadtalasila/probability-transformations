@@ -29,7 +29,7 @@ pdf_plot <- pdf_plot +
   theme_bw(base_size = 12) +
   geom_line(size=1) + 
   #geom_point(size = 1.2, color="red") + 
-  scale_x_continuous(name = "Most frequent chunks", limits = c(1,100))  +
+  scale_x_continuous(name = "Chunk number", breaks = c(1,10,28,50,100), limits = c(1,100))  +
   scale_y_log10(name = "Probability", 
                 breaks = c(1e-6,1e-5,1e-4,1e-3,1e-2),
                 labels = c(expression(10^-6),expression(10^-5),expression(10^-4),

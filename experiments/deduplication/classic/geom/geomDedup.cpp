@@ -60,11 +60,11 @@ void multiple_experiments() {
   std::random_device rd;
   int increment = 1;
   char str [100];
-  for (unsigned long long Nblocks = 1; Nblocks <= std::pow(10,9); Nblocks += increment) {
+  for (unsigned long long Nblocks = 1; Nblocks <= std::pow(10,8); Nblocks += increment) {
     for (auto scale = 5; scale > 0; scale--) {
       for (auto prob = std::pow(10, -scale); prob < std::pow(10, 1-scale);
            prob += std::pow(10, -scale)) {
-          for (auto trial = 0; trial < 50; trial++) {
+          for (auto trial = 0; trial < 5; trial++) {
             auto seed = rd();
             auto dedupTable = geometric_classic_dedup(seed, prob, Nblocks);
 
@@ -79,7 +79,7 @@ void multiple_experiments() {
             geomLog.data(pdf_string);
 
             pdf_vector = dedupTable.pdf();
-            //truncate the pdf to top-30 elements
+            //truncate the pdf to top-100 elements
             if (pdf_vector.size() > 100)
               pdf_vector.resize(100);
 

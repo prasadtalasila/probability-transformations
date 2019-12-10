@@ -59,19 +59,19 @@ void multiple_experiments() {
   std::random_device rd;
   int increment = 1;
   char str [100];
-  for (unsigned long long Nblocks = 1; Nblocks <= std::pow(10,9); Nblocks += increment) {
+  for (unsigned long long Nblocks = 1; Nblocks <= std::pow(10,8); Nblocks += increment) {
     for (auto scale = 5; scale >= 1; scale = scale - 1) {
       for (unsigned int N = std::pow(10, scale); N < std::pow(10, scale+1);
            N += std::pow(10, scale)) {
           for (float prob = 0.1; prob < 1.0; prob += 0.1) {
-            for (auto trial = 0; trial < 50; trial++) {
+            for (auto trial = 0; trial < 5; trial++) {
               auto seed = rd();
               auto dedupTable = binomial_classic_dedup(seed, N, prob, Nblocks);
 
               auto pdf_vector = dedupTable.originalPdf();
-              //truncate the pdf to top-100 elements
-              if (pdf_vector.size() > 100)
-                pdf_vector.resize(100);
+              //truncate the pdf to top-1200 elements
+              if (pdf_vector.size() > 1200)
+                pdf_vector.resize(1200);
 
               snprintf(str, 100, "%u,%u,%f,%llu,", seed, N, prob, Nblocks);
               std::string pdf_string = stringify_vector(pdf_vector);
@@ -79,9 +79,9 @@ void multiple_experiments() {
               binomialLog.data(pdf_string);
 
               pdf_vector = dedupTable.pdf();
-              //truncate the pdf to top-100 elements
-              if (pdf_vector.size() > 100)
-                pdf_vector.resize(100);
+              //truncate the pdf to top-300 elements
+              if (pdf_vector.size() > 300)
+                pdf_vector.resize(300);
 
               snprintf(str, 100, "%u,%u,%f,%llu,", seed, N, prob, Nblocks);
               pdf_string = stringify_vector(pdf_vector);

@@ -1,5 +1,5 @@
 #!/bin/bash
-mkdir experiments/logs/nohup
+mkdir -p experiments/logs/nohup
 nohup ./build/experiments/deduplication/classic/binomial/binomialDedup >experiments/logs/nohup/binomialDedup.out 2>&1 &
 nohup ./build/experiments/deduplication/classic/geom/geomDedup >experiments/logs/nohup/geomDedup.out 2>&1 &
 nohup ./build/experiments/deduplication/classic/poisson/poissonDedup >experiments/logs/nohup/poissonDedup.out 2>&1 &

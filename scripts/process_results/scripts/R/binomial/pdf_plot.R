@@ -18,12 +18,12 @@ df <- read.csv(file="data/binomial/pdf.csv", header=TRUE, sep=",")
 cols <- c("DedupType", "Input")
 df$curves <- do.call(paste, c(df[cols], sep = ","))
 
-labels_legend=c(bquote("Native, binomial with n = 100 and p = 0.1"), 
-                bquote("Native, binomial with n = 50 and p = 0.5"), 
-				bquote("CD, binomial with n = 100 and p = 0.1"), 
-                bquote("CD, binomial with n = 50 and p = 0.5"), 
-                bquote("GD with GR, binomial with n = 100 and p = 0.1"),
-                bquote("GD with GR, binomial with n = 50 and p = 0.5"))
+labels_legend=c(bquote("Native, binomial with (n,p) = (100,0.1)"), 
+                bquote("Native, binomial with (n,p) = (50,0.5)"), 
+				bquote("CD, binomial with (n,p) = (100,0.1)"), 
+                bquote("CD, binomial with (n,p) = (50,0.5)"), 
+                bquote("GD with GR, binomial with (n,p) = (100,0.1)"),
+                bquote("GD with GR, binomial with (n,p) = (50,0.5)"))
 line_types=c("dotted", "dotted", "dashed", "dashed", "solid", "solid")
 point_shapes=c(1,2,1,2,1,2)
 
@@ -34,7 +34,7 @@ pdf_plot <- pdf_plot +
   geom_point(size = 1, color="red") + 
   geom_line(size=1) + 
   #geom_point(size = 1.2, color="red") + 
-  scale_x_continuous(name = "Most frequent chunks", limits = c(0,40))  +
+  scale_x_continuous(name = "Chunk number", breaks = c(1,10,20,30,40), limits = c(1,40))  +
   scale_y_log10(name = "Probability", 
                 breaks = trans_breaks("log10", function(x) 10^x),
                 labels = trans_format("log10", math_format(10^.x)), limits = c(1e-4,1.2))  +

@@ -10,7 +10,7 @@ library(reshape2)
 #DedupType = "Native"
 #Input = "poisson with lambda = 10"
 #run for 40 bases => max = (39+1)2^8 - 1 = 10239
-bmax = 40
+bmax = 500
 uprob <- c(10^-3, 10^-5)
 Probability <- cbind(rep(uprob[1],bmax),rep(uprob[2],bmax))
 # Native and CD probabilities are same; 
@@ -36,6 +36,8 @@ for (column in c(1, 2)) {
     Probability_base[b+1,column] = sum
   }
 }
+Probability_base <- cbind(sort(Probability_base[,1], decreasing = TRUE),
+					    sort(Probability_base[,2], decreasing = TRUE))
 
 df <- data.frame(Block = seq(1:bmax), 
 				 Probability[1:bmax,1], Probability[1:bmax,2], 
@@ -59,9 +61,8 @@ pdf_plot <- ggplot(df, aes(x = Block, y = Probability, group = DedupType, lty = 
 pdf_plot <- pdf_plot + 
   theme_bw(base_size = 12) +
   geom_line(size=1) + 
-  annotate("rect", xmin = 0.8, xmax = 1.2, ymin = 0.95, ymax = 1.05) +
   geom_point(size = 1.2, color="red") + 
-  scale_x_continuous(name = "Most frequent chunks", limits = c(0,50))  +
+  scale_x_log10(name = "Chunk number", breaks = c(1,10,100,300,500), limits = c(1,500))  +
   scale_y_log10(name = "Probability", 
                 breaks = trans_breaks("log10", function(x) 10^x),
                 labels = trans_format("log10", math_format(10^.x)), limits = c(1e-7,1.2))  +
@@ -72,8 +73,7 @@ pdf_plot <- pdf_plot +
   guides(color=FALSE) +
   theme(legend.text=element_text(size=12), legend.key.size = unit(3, "line"), 
 		legend.key.height = unit(0.6, "line")) +
-  theme(legend.title=element_blank()) +
-  annotate("text", x = 6, y = 1, label = "GD with GR")
+  theme(legend.title=element_blank())
 
 ggsave("images/uniform/pdf_ideal.pdf", plot = pdf_plot, 
        width = 6, height = 5, dpi = 300, units = "in", 

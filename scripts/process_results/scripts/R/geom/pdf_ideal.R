@@ -10,7 +10,7 @@ library(reshape2)
 #DedupType = "Native"
 #Input = "geometric with lambda = 10"
 #run for 40 bases => max = (39+1)2^8 - 1 = 10239
-bmax = 40
+bmax = 100
 max = (bmax)*2^8 - 1
 Probability <- dgeom(seq(1:max), prob = 10^-5)
 #df_native <- data.frame(DedupType, Input, Block, Probability)
@@ -27,6 +27,8 @@ for (b in seq(0, bmax-1, by = 1)) {
   Probability_base[b+1] = ((1-prob)^((b*(2^k))-1))*(1-(1-prob)^(2^k))
   #print(Probability_base[b+1])
 }
+Probability_base <- sort(Probability_base, decreasing = TRUE)
+
 
 df <- data.frame(Block = seq(1:bmax), 
 				 Probability[1:bmax],
@@ -49,7 +51,7 @@ pdf_plot <- pdf_plot +
   theme_bw(base_size = 12) +
   geom_line(size=1) + 
   geom_point(size = 1.2, color="red") + 
-  scale_x_continuous(name = "Most frequent chunks", limits = c(0,50))  +
+  scale_x_continuous(name = "Chunk number", breaks = c(1,10,28,50,100), limits = c(1,100))  +
   scale_y_log10(name = "Probability", 
                 breaks = trans_breaks("log10", function(x) 10^x),
                 labels = trans_format("log10", math_format(10^.x)), limits = c(1e-7,1.2))  +

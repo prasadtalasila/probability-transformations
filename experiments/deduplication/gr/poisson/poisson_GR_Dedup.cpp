@@ -59,15 +59,15 @@ void multiple_experiments() {
   std::random_device rd;
   int increment = 1;
   char str [100];
-  for (unsigned long long Nblocks = 1; Nblocks <= std::pow(10,9); Nblocks += increment) {
-    for (unsigned int lambda = 1; lambda <= 10; lambda++) {
-      for (auto trial = 0; trial < 50; trial++) {
+  for (unsigned long long Nblocks = 1; Nblocks <= std::pow(10,8); Nblocks += increment) {
+    for (unsigned int lambda = 1; lambda <= 100; lambda++) {
+      for (auto trial = 0; trial < 5; trial++) {
         auto seed = rd();
         auto dedupTable = poisson_GR_dedup(seed, lambda, Nblocks);
         auto pdf_vector = dedupTable.pdf();
-        //truncate the pdf to top-30 elements
-        if (pdf_vector.size() > 30)
-          pdf_vector.resize(30);
+        //truncate the pdf to top-40 elements
+        if (pdf_vector.size() > 40)
+          pdf_vector.resize(1200);
 
         snprintf(str, 100, "%u,%u,%llu,", seed, lambda, Nblocks);
         std::string pdf_string = stringify_vector(pdf_vector);
@@ -79,7 +79,7 @@ void multiple_experiments() {
                                               Spi, Sp, Sd, Sgdt, f);
         snprintf(str, 100, "%u,%u,%llu,%u,%f", seed, lambda, Nblocks, Sgdt, CGgd);
         dataLog.data(str);
-      }      
+      }
     }
     increment = std::pow(10, digits(Nblocks)-1);
   }
