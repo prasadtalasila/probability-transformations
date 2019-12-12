@@ -19,8 +19,9 @@ point_shapes=c(1,2)
 dedup_table_plot <- ggplot(df, aes(x = N, y = Sdt, group = curves, lty = curves, shape = curves))
 dedup_table_plot <- dedup_table_plot + 
   theme_bw(base_size = 12) +
-  geom_line(size=1) + 
+  #geom_line(size=1) + 
   geom_point(size = 1.2, color="red") + 
+  geom_smooth(se=FALSE, colour="black") +
   scale_x_log10(name = "Binomial n with p = 0.5", 
                 breaks = trans_breaks("log10", function(x) 10^x),
                 labels = trans_format("log10", math_format(10^.x)), limits = c(1,10e8))  +
@@ -62,8 +63,9 @@ point_shapes=c(1,2)
 dedup_table_plot <- ggplot(df, aes(x = Probability, y = Sdt, group = curves, lty = curves, shape = curves))
 dedup_table_plot <- dedup_table_plot + 
   theme_bw(base_size = 12) +
-  geom_line(size=1) + 
+  #geom_line(size=1) + 
   geom_point(size = 1.2, color="red") + 
+  geom_smooth(se=FALSE, colour="black") +
   scale_x_log10(name = "Binomial p with n = 1000", limits = c(0.05,0.95))  +
   scale_y_log10(name = "Deduplication table size (S)", 
                 breaks = c(1,10,100,200),

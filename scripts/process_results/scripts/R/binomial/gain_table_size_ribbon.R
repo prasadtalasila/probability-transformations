@@ -2,7 +2,7 @@
 # input data models - binomial probability distributions
 
 library(methods)
-library(dplyr)
+library(dplyr, warn.conflicts = FALSE)
 library(ggplot2)
 library(scales)
 

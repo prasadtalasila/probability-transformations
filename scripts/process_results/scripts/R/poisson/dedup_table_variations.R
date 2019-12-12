@@ -21,8 +21,9 @@ point_shapes=c(1,2,1,2)
 dedup_table_plot <- ggplot(df, aes(x = Lambda, y = Sdt, group = curves, lty = curves, shape = curves))
 dedup_table_plot <- dedup_table_plot + 
   theme_bw(base_size = 12) +
-  geom_line(size=1) + 
+  #geom_line(size=1) + 
   geom_point(size = 1.2, color="red") + 
+  geom_smooth(se=FALSE, colour="black") +
   scale_x_log10(name = bquote(lambda), limits = c(1,10))  +
   scale_y_log10(name = "Deduplication table size (S)", 
                 breaks = c(1,10,20,40),

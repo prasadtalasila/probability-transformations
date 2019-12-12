@@ -2,11 +2,13 @@
 # input data models - binomial, geometric and uniform probability distributions
 
 library(methods)
+library(dplyr, warn.conflicts = FALSE)
 library(ggplot2)
 library(scales)
 
 # read the results into data frame
 df <- read.csv(file="data/binomial/pdf.csv", header=TRUE, sep=",")
+df <- df %>% filter(df$Probability != 0)
 
 #columns: DedupType, Input Source Model,N,Sdt,CG
 # DedupType - classic dedup, generalized dedup
@@ -32,12 +34,11 @@ pdf_plot <- pdf_plot +
   theme_bw(base_size = 12) +
   annotate("rect", xmin = 0.8, xmax = 1.2, ymin = 0.95, ymax = 1.05) +
   geom_point(size = 1, color="red") + 
-  geom_line(size=1) + 
-  #geom_point(size = 1.2, color="red") + 
+  geom_smooth(se=FALSE, colour="black") +
   scale_x_continuous(name = "Chunk number", breaks = c(1,10,20,30,40), limits = c(1,40))  +
   scale_y_log10(name = "Probability", 
                 breaks = trans_breaks("log10", function(x) 10^x),
-                labels = trans_format("log10", math_format(10^.x)), limits = c(1e-4,1.2))  +
+                labels = trans_format("log10", math_format(10^.x)), limits = c(1e-4,10))  +
   scale_linetype_manual(values=line_types, labels = labels_legend) +
   scale_shape_manual(values = point_shapes, labels = labels_legend) +
   theme(legend.position = c(0.65,0.85), legend.direction="vertical", legend.box = "horizontal", 

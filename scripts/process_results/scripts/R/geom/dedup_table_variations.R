@@ -21,8 +21,9 @@ point_shapes=c(1,2,1,2)
 dedup_table_plot <- ggplot(df, aes(x = Probability, y = Sdt, group = curves, lty = curves, shape = curves))
 dedup_table_plot <- dedup_table_plot + 
   theme_bw(base_size = 12) +
-  geom_line(size=1) + 
+  #geom_line(size=1) + 
   geom_point(size = 1.2, color="red") + 
+  geom_smooth(se=FALSE, colour="black") +
   scale_x_log10(name = "Probability (p)", 
                 breaks = trans_breaks("log10", function(x) 10^x),
                 labels = trans_format("log10", math_format(10^.x)), limits = c(1e-5,1))  +

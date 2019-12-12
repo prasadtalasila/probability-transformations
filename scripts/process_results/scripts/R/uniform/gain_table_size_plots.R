@@ -58,8 +58,9 @@ ggsave("images/uniform/CG.png", plot = gain_plot,
 dedup_table_plot <- ggplot(df, aes(x = N, y = Sdt, group = curves, lty = curves, shape = curves))
 dedup_table_plot <- dedup_table_plot + 
                     theme_bw(base_size = 12) +
-                    geom_line(size=1) + 
-                    geom_point(size = 1.2, color="red") + 
+					#geom_line(size=1) + 
+					geom_point(size = 1.2, color="red") + 
+					geom_smooth(colour="black") +
                     scale_x_log10(name = "Number of input chunks (N)", 
                                   breaks = trans_breaks("log10", function(x) 10^x),
                                   labels = trans_format("log10", math_format(10^.x)), limits = c(1,1e10))  +

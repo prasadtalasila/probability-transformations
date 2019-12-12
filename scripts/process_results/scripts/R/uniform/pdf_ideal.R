@@ -2,7 +2,7 @@
 # input data models - binomial, geometric and uniform probability distributions
 
 library(methods)
-library(dplyr)
+library(dplyr, warn.conflicts = FALSE)
 library(ggplot2)
 library(scales)
 library(reshape2)
@@ -65,7 +65,7 @@ pdf_plot <- pdf_plot +
   scale_x_log10(name = "Chunk number", breaks = c(1,10,100,300,500), limits = c(1,500))  +
   scale_y_log10(name = "Probability", 
                 breaks = trans_breaks("log10", function(x) 10^x),
-                labels = trans_format("log10", math_format(10^.x)), limits = c(1e-7,1.2))  +
+                labels = trans_format("log10", math_format(10^.x)), limits = c(1e-5,1.2))  +
   scale_linetype_manual(values=line_types, labels = labels_legend) +
   scale_shape_manual(values = point_shapes, labels = labels_legend) +
   theme(legend.position = c(0.67,0.83), legend.direction="vertical", legend.box = "horizontal", 

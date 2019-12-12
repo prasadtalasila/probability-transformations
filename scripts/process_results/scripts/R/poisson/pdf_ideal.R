@@ -2,7 +2,7 @@
 # input data models - binomial, geometric and uniform probability distributions
 
 library(methods)
-library(dplyr)
+library(dplyr, warn.conflicts = FALSE)
 library(ggplot2)
 library(scales)
 library(reshape2)
@@ -67,9 +67,9 @@ point_shapes=c(1,2,1,2,1,2)
 pdf_plot <- ggplot(df, aes(x = Block, y = Probability, group = DedupType, lty = DedupType, shape = DedupType))
 pdf_plot <- pdf_plot + 
   theme_bw(base_size = 12) +
-  geom_line(size=1) + 
-  annotate("rect", xmin = 0.8, xmax = 1.2, ymin = 0.95, ymax = 1.05) +
   geom_point(size = 1.2, color="red") + 
+  geom_smooth(se=FALSE, colour="black") +
+  annotate("rect", xmin = 0.8, xmax = 1.2, ymin = 0.95, ymax = 1.05) +
   scale_x_continuous(name = "Chunk number", breaks = c(1,10,20,30,40,50), limits = c(1,50))  +
   scale_y_log10(name = "Probability", 
                 breaks = trans_breaks("log10", function(x) 10^x),
