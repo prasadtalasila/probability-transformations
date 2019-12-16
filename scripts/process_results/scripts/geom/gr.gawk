@@ -1,3 +1,4 @@
+#create gain and dedup table for generalized deduplication with Golomb Rice
 BEGIN {
   FS=","
   OFS=","

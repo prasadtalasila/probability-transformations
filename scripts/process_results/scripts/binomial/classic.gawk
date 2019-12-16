@@ -1,3 +1,4 @@
+#create gain and dedup table for classic deduplication
 BEGIN {
   FS=","
   OFS=","

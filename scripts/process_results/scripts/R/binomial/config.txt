@@ -5,39 +5,39 @@ Images: CG, dedup_table
 dedup type: CD, GD with GR
 input distribution: binomial with n = 100000 and p = 0.5,
                     binomial with n = 1000 and p = 0.5
-Number of input chunks = 1 to 10^7
+Number of input chunks = 1 to 10^8
 
 
 Images: CG_ribbon, dedup_table_ribbon
 ------
 dedup type: CD, GD with GR
 input distribution: binomial with n = 10 to 9x10^5 and p = 0.1 to 0.9
-Number of input chunks = 1 to 10^7
+Number of input chunks = 1 to 10^8
 
 
 Images: pdf_ideal (theoretical computation)
 ------
 dedup type: CD, GD with GR
-input distribution: binomial with n = 9x10^5 and p = 0.9,
-                    binomial with n = 100 and p = 0.1
-Number of input chunks = 10^7
-Number of top elements in pdf vector = 300
+input distribution: binomial values (n,p)
+					(50,0.5), (100,0.1), (10^3,0.5), (10^4,0.1)
+Number of input chunks = infinity
+Maximum number of elements in pdf vector = 300
 
 
 
 Images: pdf
 ------
 dedup type: CD, GD with GR
-input distribution: binomial with n = 9x10^5 and p = 0.9,
-                    binomial with n = 100 and p = 0.1
-Number of input chunks = 10^7
-Number of top elements in pdf vector = 40
+input distribution: binomial values (n,p)
+					(50,0.5), (100,0.1)
+Number of input chunks = 10^8
+Maximum number of elements in pdf vector = 40
 
 
 Images: dedup_table_variations_n, dedup_table_variations_p
 ------
 dedup type: CD, GD with GR
 input distribution: binomial with chunks = 10^4,
-                    binomial with chunks = 10^7
+                    binomial with chunks = 10^8
 binomial parameters: n: 1 to 10^6, p: 0.1 to 0.9
 

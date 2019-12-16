@@ -1,3 +1,5 @@
+#create probability density table
+#use the first 100 entries of probability density vector
 BEGIN {
   FS=","
   OFS=","

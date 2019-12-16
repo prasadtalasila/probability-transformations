@@ -1,8 +1,8 @@
 The "set-1" plots have the following configuration
 
 #dedup type: classic, GD with GR
-#input distribution: binomial with N = 100000 and p = 0.5,
-#                    geometric with p = 0.00001,
+#input distribution: binomial with N = 10^5 and p = 0.5,
+#                    geometric with p = 10^-5,
 #                    poisson with lambda = 1
-#                    uniform with p = 0.00001
+#                    uniform with p = 10^-5
 

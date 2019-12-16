@@ -1,3 +1,4 @@
+#create variations of deduplication table
 BEGIN {
   FS=","
   OFS=","
