@@ -63,9 +63,3 @@ TEST_F(DedupTest, CompressionGainGDLongTest) {
                                         Spi, Sp, Sd, Sgdt, f);
   ASSERT_NEAR(CGgd, 341.33, 0.01);
 }
-
-
-int main(int argc, char **argv) {
-    testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}

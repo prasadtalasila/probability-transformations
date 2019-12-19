@@ -35,10 +35,3 @@ TEST(GeometricDist, LargeRunTest) {
   auto result = geom(1000);
   ASSERT_EQ(result, (unsigned int) 1);
 }
-
-
-
-int main(int argc, char **argv) {
-    testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}

@@ -47,10 +47,3 @@ TEST(BinomialDist, LargeRangeLargeRunTest) {
   auto result = binomial(1000);
   ASSERT_EQ(result, (unsigned int) 5066);
 }
-
-
-
-int main(int argc, char **argv) {
-    testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}

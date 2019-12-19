@@ -143,9 +143,3 @@ TEST(Table, NonUniformOriginalPDFTest) {
   ASSERT_FLOAT_EQ(pdf_vector.front(),(float) 0.4);
   ASSERT_FLOAT_EQ(pdf_vector.back(),(float) 0.6);
 }
-
-
-int main(int argc, char **argv) {
-    testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}

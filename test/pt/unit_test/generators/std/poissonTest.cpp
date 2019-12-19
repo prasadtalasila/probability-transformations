@@ -35,10 +35,3 @@ TEST(PoissonDist, LargeRunTest) {
   auto result = poisson(1000);
   ASSERT_EQ(result, (unsigned int) 16);
 }
-
-
-
-int main(int argc, char **argv) {
-    testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}

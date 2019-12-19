@@ -2,8 +2,8 @@
     {
         "name": "gtest",
         "resolver": "git",
-        "method": "semver",
-        "major": 1,
+        "method": "checkout",
+        "checkout": "gtest_main",
         "sources": ["github.com/AgileCloudLab/gtest.git"]
     },
     {

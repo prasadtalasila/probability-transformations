@@ -78,13 +78,6 @@ TEST(PRBG, Verify1024RandomBits) {
   ASSERT_TRUE(rdata == exp_rdata);
 }
 
-
-int main(int argc, char **argv) {
-    testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}
-
-
 void _print_vector_uint8(std::vector<uint8_t> v) {
   for(uint8_t n : v) {
     printf("%hhu,", n);

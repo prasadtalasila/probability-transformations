@@ -45,6 +45,10 @@ def build(bld):
         includes = './src',
         export_includes = './src'
     )
+    bld(name = 'pt_test_includes',
+        includes = './test',
+        export_includes = './test'
+    )
 
     bld.recurse('src')
     bld.recurse('test')
