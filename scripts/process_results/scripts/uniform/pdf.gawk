@@ -20,11 +20,11 @@ NR == 1 {
   print "DedupType,Input,Nblocks,Block,Probability" > (filename)
 }
 
-$3 == 100000 && $4 == 10000000 {
+$3 == 100000 && $4 == 100000000 {
   createLine(0.00001)
 }
 
-$3 == 1000 && $4 == 10000000 {
+$3 == 1000 && $4 == 100000000 {
   createLine(0.001)
 }
 

@@ -18,20 +18,20 @@ NR == 1 {
 }
 
 #extract all binomial n with p = 0.5
-NR > 1 && $3 == 0.5 && $4 == 10000 {
-  PrintN()
-}
-
-#NR > 1 && $3 == 0.5 && $4 == 10000000 {
+#NR > 1 && $3 == 0.5 && $4 == 10000 {
 #  PrintN()
 #}
 
-#extract all binomial p with n = 1000
-NR > 1 && $2 == 1000 && $4 == 10000 {
-  PrintP()
+NR > 1 && $3 == 0.5 && $4 == 100000000 {
+  PrintN()
 }
 
-#NR > 1 && $2 == 1000 && $4 == 10000000 {
+#extract all binomial p with n = 1000
+#NR > 1 && $2 == 1000 && $4 == 10000 {
 #  PrintP()
 #}
+
+NR > 1 && $2 == 1000 && $4 == 100000000 {
+  PrintP()
+}
 

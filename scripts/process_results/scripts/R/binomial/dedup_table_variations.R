@@ -21,7 +21,7 @@ df <- read.csv(file = "data/binomial/dedup_table_variations_n.csv",
 cols <- c("DedupType", "Nblocks")
 df$curves <- do.call(paste, c(df[cols], sep = ","))
 
-labels_legend = c(bquote("CD, N = "~10^4), bquote("GD with GR, N = "~10^4))
+labels_legend = c(bquote("CD, N = "~10^8), bquote("GD with GR, N = "~10^8))
 line_types = c("dotted", "solid")
 point_shapes = c(1,2)
 
@@ -71,7 +71,7 @@ df <- read.csv(file = "data/binomial/dedup_table_variations_p.csv",
 cols <- c("DedupType", "Nblocks")
 df$curves <- do.call(paste, c(df[cols], sep = ","))
 
-labels_legend = c(bquote("CD, N = "~10^4), bquote("GD with GR, N = "~10^4))
+labels_legend = c(bquote("CD, N = "~10^8), bquote("GD with GR, N = "~10^8))
 line_types = c("dotted", "solid")
 point_shapes = c(1, 2)
 

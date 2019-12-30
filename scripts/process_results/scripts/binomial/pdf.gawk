@@ -21,7 +21,7 @@ NR == 1 {
   print "DedupType,Input,Nblocks,Block,Probability" > (filename)
 }
 
-$2 == 50 && $3 == 0.5 && $4 == 10000 {
+$2 == 50 && $3 == 0.5 && $4 == 100000000 {
   if (select_50) {
     createLine()
     select_50=0
@@ -30,7 +30,7 @@ $2 == 50 && $3 == 0.5 && $4 == 10000 {
     next
 }
 
-$2 == 100 && $3 == 0.1 && $4 == 10000 {
+$2 == 100 && $3 == 0.1 && $4 == 100000000 {
   if (select_100) {
     createLine()
     select_100=0
