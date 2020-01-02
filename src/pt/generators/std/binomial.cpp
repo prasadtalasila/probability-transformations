@@ -5,7 +5,7 @@ integer generator from binomial distribution.
 #include <random>
 #include <tuple>
 
-#include "pt/generators/std/distribution.cpp"
+#include "pt/generators/std/distribution.hpp"
 
 namespace pt {
   namespace generators {

@@ -1,9 +1,4 @@
 def build(bld):
-    bld.objects(source='distribution.cpp',
-                target='distribution',
-                includes=['include/'],
-                use=['aloha_includes', 'pt_includes']
-    )
     bld.objects(source='binomial.cpp',
                 target='binomial',
                 includes=['include/'],

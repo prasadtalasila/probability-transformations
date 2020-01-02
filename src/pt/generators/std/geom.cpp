@@ -5,7 +5,7 @@ integer generator from geometric distribution.
 #include <random>
 #include <tuple>
 
-#include "pt/generators/std/distribution.cpp"
+#include "pt/generators/std/distribution.hpp"
 
 namespace pt {
   namespace generators {

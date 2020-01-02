@@ -8,6 +8,8 @@
 #include <string>
 #include <vector>
 
+#include <aloha/aloha.hpp>
+
 int digits(unsigned int number) {
   int digits = 0;
   while(number > 0) {

@@ -1,3 +1,5 @@
+#pragma once
+
 namespace pt {
   namespace generators {
     namespace std {
