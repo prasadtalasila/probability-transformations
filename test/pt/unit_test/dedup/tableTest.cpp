@@ -143,3 +143,75 @@ TEST(Table, NonUniformOriginalPDFTest) {
   ASSERT_FLOAT_EQ(pdf_vector.front(),(float) 0.4);
   ASSERT_FLOAT_EQ(pdf_vector.back(),(float) 0.6);
 }
+
+TEST(Table, FindTest) {
+  pt::dedup::Table dedupTable;
+  for (auto i = 0; i < 40; i++)
+    dedupTable.insert(1);
+  for (auto i = 0; i < 60; i++)
+    dedupTable.insert(2);
+  dedupTable.insert(5);
+
+  auto itr = dedupTable.find(1);
+  ASSERT_EQ(itr->second, (unsigned int) 40);
+  itr = dedupTable.find(2);
+  ASSERT_EQ(itr->second, (unsigned int) 60);
+  itr = dedupTable.find(5);
+  ASSERT_EQ(itr->second, (unsigned int) 1);
+}
+
+TEST(Table, IteratorSingleElementTest) {
+  pt::dedup::Table dedupTable;
+  const unsigned int value = 10;
+  dedupTable.insert(value);
+  std::map<unsigned int, unsigned int>::iterator itr = dedupTable.begin();
+  ASSERT_NE(&itr, nullptr);
+  ASSERT_EQ(itr->first, value);
+  ASSERT_EQ(itr->second, (const unsigned int) 1);
+}
+
+TEST(Table, IteratorSingleElementRepeatTest) {
+  pt::dedup::Table dedupTable;
+  const unsigned int value = 10;
+  for (auto i = 0; i < 40; i++)
+    dedupTable.insert(value);
+  std::map<unsigned int, unsigned int>::iterator itr = dedupTable.begin();
+  ASSERT_NE(&itr, nullptr);
+  ASSERT_EQ(itr->first, value);
+  ASSERT_EQ(itr->second, (const unsigned int) 40);
+}
+
+TEST(Table, IteratorMultipleElementRepeatTest) {
+  pt::dedup::Table dedupTable;
+  for (auto i = 0; i < 40; i++)
+    dedupTable.insert(1);
+  for (auto i = 0; i < 40; i++)
+    dedupTable.insert(2);
+  dedupTable.insert(5);
+  std::map<unsigned int, unsigned int>::iterator itr = dedupTable.begin();
+  while (itr != dedupTable.end()) {
+    ASSERT_EQ(itr->second, (dedupTable.find(itr->first))->second);
+    itr++;
+  }
+}
+
+TEST(Table, MergeTableTest) {
+  pt::dedup::Table base_table;
+  pt::dedup::Table delta_table;
+  for (auto i = 0; i < 40; i++)
+    base_table.insert(1);
+  for (auto i = 0; i < 40; i++)
+    base_table.insert(2);
+  for (auto i = 0; i < 10; i++)
+    delta_table.insert(3);
+  for (auto i = 0; i < 10; i++)
+    delta_table.insert(4);
+
+  base_table.merge(delta_table);
+
+  auto itr = delta_table.begin();
+  while (itr != delta_table.end()) {
+    ASSERT_EQ((base_table.find(itr->first))->second, itr->second);
+    itr++;
+  }
+}

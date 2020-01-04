@@ -4,9 +4,8 @@
 #include "dedup.hpp"
 #include "util.hpp"
 
-pt::dedup::Table::Table() {
+pt::dedup::Table::Table() { }
 
-}
 void pt::dedup::Table::clear() {
   deduptable.clear();
 }
@@ -75,18 +74,62 @@ std::vector<unsigned int> pt::dedup::Table::frequencies() {
 }
 
 bool pt::dedup::Table::insert(unsigned int block) {
-  //compute index later using a hash function
-  auto index = block;
+  auto index = hash(block);
   bool status;
   unsigned int frequency = 1;
   auto search = deduptable.find(index);
   if (search == deduptable.end()) {
-    deduptable.insert(std::pair<unsigned int,unsigned int>(index, frequency));
-    status = true;
+    status = insert(block, frequency);
   } else {
     frequency = search -> second;
     search -> second = ++frequency;
     status = false;
   }
   return status;
+}
+
+bool pt::dedup::Table::insert(unsigned int block, unsigned int frequency) {
+  //compute index later using a hash function
+  auto index = hash(block);
+  bool status = false;
+  std::tie(std::ignore, status) =
+    deduptable.insert(std::pair<unsigned int,unsigned int>(index, frequency));
+  return status;
+}
+
+std::map<unsigned int, unsigned int>::iterator
+ pt::dedup::Table::find(unsigned int block) {
+  return deduptable.find(block);
+}
+
+std::map<unsigned int, unsigned int>::iterator pt::dedup::Table::begin() {
+  return deduptable.begin();
+}
+
+std::map<unsigned int, unsigned int>::iterator pt::dedup::Table::end() {
+  return deduptable.end();
+}
+
+void pt::dedup::Table::merge(pt::dedup::Table delta_table) {
+  auto itr = delta_table.begin();
+  while (itr != delta_table.end()) {
+    auto base_itr = deduptable.find(itr->first);
+    if (base_itr != deduptable.end())
+      base_itr->second = base_itr->second + itr->second;
+    else
+      insert(itr->first, itr->second);
+    itr++;
+  }
+}
+
+unsigned int pt::dedup::Table::hash(unsigned int block) {
+  //compute index later using a hash function
+  return block;
+}
+
+//Ref: https://stackoverflow.com/questions/8473009/how-to-efficiently-compare-two-maps-of-strings-in-c-only-for-a-subset-of-the-k
+bool pt::dedup::Table::operator==(Table other) {
+  return entries() == other.entries() &&
+    std::equal(begin(), end(), other.begin());
+
 }

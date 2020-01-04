@@ -14,8 +14,16 @@ namespace pt {
       std::vector<float> originalPdf();
       std::vector<unsigned int> frequencies();
       bool insert(unsigned int block);
+      bool insert(unsigned int block, unsigned int frequency);
+      std::map<unsigned int, unsigned int>::iterator find(unsigned int block);
+      std::map<unsigned int, unsigned int>::iterator begin();
+      std::map<unsigned int, unsigned int>::iterator end();
+      void merge(pt::dedup::Table delta_table);
+      bool operator==(Table other);
+
     private:
       std::map<unsigned int, unsigned int> deduptable;
+      unsigned int hash(unsigned int block);
     };
 
     /*
