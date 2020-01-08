@@ -1,3 +1,5 @@
+#include <iostream>
+#include <vector>
 
 #include "pt/dedup/dedup.hpp"
 #include "pt/generators/std/distribution.hpp"
@@ -9,7 +11,9 @@ namespace pt {
       Experiment(pt::generators::std::Distribution& gen);
       Experiment(pt::generators::std::Distribution& gen,
         pt::dedup::Table deduptable);
-      pt::dedup::Table run(unsigned int Nblocks);
+      pt::dedup::Table run(unsigned long long int Nblocks);
+      std::vector<pt::dedup::Table> run(
+        std::vector<unsigned long long int> vec_Nblocks);
       pt::dedup::Table table();
     private:
       void coldrun();
@@ -30,7 +34,17 @@ pt::experiments::Experiment::Experiment(
     coldrun();
 }
 
-pt::dedup::Table pt::experiments::Experiment::run(unsigned int Nblocks)
+std::vector<pt::dedup::Table> pt::experiments::Experiment::run(
+  std::vector<unsigned long long int> vec_Nblocks) {
+  std::vector<pt::dedup::Table> v;
+  for(auto itr = vec_Nblocks.begin(); itr != vec_Nblocks.end(); ++itr) {
+    v.push_back(run(*itr));
+  }
+  return v;
+}
+
+pt::dedup::Table pt::experiments::Experiment::run(
+  unsigned long long int Nblocks)
 {
   auto i = Nblocks;
   while (i-- > 0) {

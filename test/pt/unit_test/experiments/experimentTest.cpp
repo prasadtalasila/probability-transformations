@@ -57,11 +57,28 @@ TEST(Experiment, IncrementalGeometricExperimentTest) {
   auto deduptable2 = experiment_ptr->run(Nblocks);
   delete experiment_ptr;
 
-  //geom = pt::generators::std::GeometricDist {0, 0.5};
   experiment_ptr = new pt::experiments::Experiment {geom, deduptable2};
   Nblocks = std::pow(Nblocks, 5);
   auto deduptable_exp = experiment_ptr->run(Nblocks);
   delete experiment_ptr;
 
   ASSERT_FALSE(deduptable2 == deduptable_exp);
+}
+
+TEST(Experiment, RunVectorTest) {
+  pt::generators::std::GeometricDist geom {0, 0.5};
+  pt::dedup::Table deduptable;
+  std::vector<unsigned long long int> vec_Nblocks {1000, 1000};
+  std::vector<pt::dedup::Table> v, v_exp;
+
+  auto experiment_ptr = new pt::experiments::Experiment {geom, deduptable};
+  v_exp.push_back(experiment_ptr->run(vec_Nblocks[1]));
+  v_exp.push_back(experiment_ptr->run(vec_Nblocks[2]));
+  delete experiment_ptr;
+
+  experiment_ptr = new pt::experiments::Experiment {geom, deduptable};
+  v = experiment_ptr->run(vec_Nblocks);
+  delete experiment_ptr;
+
+  ASSERT_TRUE(v.size() == v_exp.size());
 }

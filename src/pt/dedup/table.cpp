@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <iostream>
+#include <utility>
 
 #include "dedup.hpp"
 #include "util.hpp"
@@ -9,7 +10,7 @@ pt::dedup::Table::Table() { }
 void pt::dedup::Table::clear() {
   deduptable.clear();
 }
-unsigned int pt::dedup::Table::entries() {
+unsigned int pt::dedup::Table::entries() const {
   return deduptable.size();
 }
 
@@ -102,17 +103,17 @@ std::map<unsigned int, unsigned int>::iterator
   return deduptable.find(block);
 }
 
-std::map<unsigned int, unsigned int>::iterator pt::dedup::Table::begin() {
+std::map<unsigned int, unsigned int>::const_iterator pt::dedup::Table::begin() const {
   return deduptable.begin();
 }
 
-std::map<unsigned int, unsigned int>::iterator pt::dedup::Table::end() {
+std::map<unsigned int, unsigned int>::const_iterator pt::dedup::Table::end() const {
   return deduptable.end();
 }
 
-void pt::dedup::Table::merge(pt::dedup::Table delta_table) {
-  auto itr = delta_table.begin();
-  while (itr != delta_table.end()) {
+void pt::dedup::Table::merge(pt::dedup::Table otable) {
+  auto itr = otable.begin();
+  while (itr != otable.end()) {
     auto base_itr = deduptable.find(itr->first);
     if (base_itr != deduptable.end())
       base_itr->second = base_itr->second + itr->second;
@@ -128,8 +129,9 @@ unsigned int pt::dedup::Table::hash(unsigned int block) {
 }
 
 //Ref: https://stackoverflow.com/questions/8473009/how-to-efficiently-compare-two-maps-of-strings-in-c-only-for-a-subset-of-the-k
-bool pt::dedup::Table::operator==(Table other) {
-  return entries() == other.entries() &&
-    std::equal(begin(), end(), other.begin());
-
+bool pt::dedup::Table::operator==(Table const other) {
+  // No predicate needed because there is operator== for pairs already.
+  return entries() == other.entries()
+      && std::equal(begin(), end(),
+                    other.begin());
 }

@@ -164,7 +164,7 @@ TEST(Table, IteratorSingleElementTest) {
   pt::dedup::Table dedupTable;
   const unsigned int value = 10;
   dedupTable.insert(value);
-  std::map<unsigned int, unsigned int>::iterator itr = dedupTable.begin();
+  auto itr = dedupTable.begin();
   ASSERT_NE(&itr, nullptr);
   ASSERT_EQ(itr->first, value);
   ASSERT_EQ(itr->second, (const unsigned int) 1);
@@ -175,7 +175,7 @@ TEST(Table, IteratorSingleElementRepeatTest) {
   const unsigned int value = 10;
   for (auto i = 0; i < 40; i++)
     dedupTable.insert(value);
-  std::map<unsigned int, unsigned int>::iterator itr = dedupTable.begin();
+  auto itr = dedupTable.begin();
   ASSERT_NE(&itr, nullptr);
   ASSERT_EQ(itr->first, value);
   ASSERT_EQ(itr->second, (const unsigned int) 40);
@@ -188,7 +188,7 @@ TEST(Table, IteratorMultipleElementRepeatTest) {
   for (auto i = 0; i < 40; i++)
     dedupTable.insert(2);
   dedupTable.insert(5);
-  std::map<unsigned int, unsigned int>::iterator itr = dedupTable.begin();
+  auto itr = dedupTable.begin();
   while (itr != dedupTable.end()) {
     ASSERT_EQ(itr->second, (dedupTable.find(itr->first))->second);
     itr++;
@@ -197,21 +197,37 @@ TEST(Table, IteratorMultipleElementRepeatTest) {
 
 TEST(Table, MergeTableTest) {
   pt::dedup::Table base_table;
-  pt::dedup::Table delta_table;
+  pt::dedup::Table otable;
   for (auto i = 0; i < 40; i++)
     base_table.insert(1);
   for (auto i = 0; i < 40; i++)
     base_table.insert(2);
   for (auto i = 0; i < 10; i++)
-    delta_table.insert(3);
+    otable.insert(3);
   for (auto i = 0; i < 10; i++)
-    delta_table.insert(4);
+    otable.insert(4);
 
-  base_table.merge(delta_table);
+  base_table.merge(otable);
 
-  auto itr = delta_table.begin();
-  while (itr != delta_table.end()) {
+  auto itr = otable.begin();
+  while (itr != otable.end()) {
     ASSERT_EQ((base_table.find(itr->first))->second, itr->second);
     itr++;
   }
+}
+
+TEST(Table, EqualityTest) {
+  pt::dedup::Table table1, table2;
+
+  table1.insert(1);
+  table1.insert(5);
+  table2.insert(1);
+  table2.insert(5);
+  ASSERT_TRUE(table1 == table2);
+
+  table1.insert(1);
+  table1.insert(5);
+  table2.insert(2);
+  table2.insert(5);
+  ASSERT_FALSE(table1 == table2);
 }
