@@ -19,8 +19,7 @@ namespace pt {
       std::map<unsigned int, unsigned int>::const_iterator begin() const;
       std::map<unsigned int, unsigned int>::const_iterator end() const;
       void merge(pt::dedup::Table otable);
-      //TODO: demerge method
-      //void demerge(pt::dedup::Table otable);
+      bool demerge(pt::dedup::Table otable);
       bool operator==(Table other);
 
     private:

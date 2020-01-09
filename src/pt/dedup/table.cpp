@@ -123,6 +123,24 @@ void pt::dedup::Table::merge(pt::dedup::Table otable) {
   }
 }
 
+bool pt::dedup::Table::demerge(pt::dedup::Table otable) {
+  int base_freq, ofreq;
+  auto itr = otable.begin();
+  while (itr != otable.end()) {
+    auto base_itr = deduptable.find(itr->first);
+    base_freq = (int) base_itr->second;
+    ofreq = (int) itr->second;
+    if (base_itr != deduptable.end() && base_freq - ofreq >= 0)
+      base_itr->second = base_itr->second - itr->second;
+    else
+      throw std::invalid_argument(
+        "demerge target table frequencies greater than those of base table");
+    itr++;
+  }
+  return true;
+}
+
+
 unsigned int pt::dedup::Table::hash(unsigned int block) {
   //compute index later using a hash function
   return block;

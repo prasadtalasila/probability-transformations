@@ -10,8 +10,18 @@ def build(bld):
         linkflags=['-pthread'],
         use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
         )
+    bld(features='cxx cxxprogram',
+        source='range_experiment_test.cpp',
+        target='range_experiment_test',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
+        )
 
 def test(ctx):
     print(os.getcwd())
     utils.exec_command(ctx,
         './build/test/pt/unit_test/experiments/experimentTest')
+    utils.exec_command(ctx,
+        './build/test/pt/unit_test/experiments/range_experiment_test')

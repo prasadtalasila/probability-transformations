@@ -1,5 +1,6 @@
 #include <iostream>
 #include <gtest/gtest.h>
+#include <stdexcept>
 
 #include "pt/dedup/table.cpp"
 #include "util.hpp"
@@ -183,10 +184,10 @@ TEST(Table, IteratorSingleElementRepeatTest) {
 
 TEST(Table, IteratorMultipleElementRepeatTest) {
   pt::dedup::Table dedupTable;
-  for (auto i = 0; i < 40; i++)
+  for (auto i = 0; i < 40; i++) {
     dedupTable.insert(1);
-  for (auto i = 0; i < 40; i++)
     dedupTable.insert(2);
+  }
   dedupTable.insert(5);
   auto itr = dedupTable.begin();
   while (itr != dedupTable.end()) {
@@ -198,14 +199,14 @@ TEST(Table, IteratorMultipleElementRepeatTest) {
 TEST(Table, MergeTableTest) {
   pt::dedup::Table base_table;
   pt::dedup::Table otable;
-  for (auto i = 0; i < 40; i++)
+  for (auto i = 0; i < 40; i++) {
     base_table.insert(1);
-  for (auto i = 0; i < 40; i++)
     base_table.insert(2);
-  for (auto i = 0; i < 10; i++)
+  }
+  for (auto i = 0; i < 10; i++) {
     otable.insert(3);
-  for (auto i = 0; i < 10; i++)
     otable.insert(4);
+  }
 
   base_table.merge(otable);
 
@@ -214,6 +215,35 @@ TEST(Table, MergeTableTest) {
     ASSERT_EQ((base_table.find(itr->first))->second, itr->second);
     itr++;
   }
+}
+
+TEST(Table, DemergeTableTest) {
+  pt::dedup::Table base_table;
+  pt::dedup::Table otable;
+  for (auto i = 0; i < 40; i++) {
+    base_table.insert((unsigned int)1);
+    base_table.insert((unsigned int)2);
+  }
+  for (auto i = 0; i < 10; i++)
+    otable.insert((unsigned int)1);
+
+  auto status = base_table.demerge(otable);
+  ASSERT_TRUE(status);
+  ASSERT_EQ((base_table.find((unsigned int)1))->second, (unsigned int)30);
+  ASSERT_EQ((base_table.find((unsigned int)2))->second, (unsigned int)40);
+}
+
+TEST(Table, DemergeTableExceptionTest) {
+  pt::dedup::Table base_table;
+  pt::dedup::Table otable;
+  for (auto i = 0; i < 40; i++) {
+    base_table.insert((unsigned int)1);
+    base_table.insert((unsigned int)2);
+  }
+  for (auto i = 0; i < 50; i++)
+    otable.insert((unsigned int)1);
+
+  ASSERT_THROW(base_table.demerge(otable), std::invalid_argument);
 }
 
 TEST(Table, EqualityTest) {
