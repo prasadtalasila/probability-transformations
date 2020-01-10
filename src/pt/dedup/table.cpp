@@ -153,3 +153,21 @@ bool pt::dedup::Table::operator==(Table const other) {
       && std::equal(begin(), end(),
                     other.begin());
 }
+
+bool compare_tables(std::vector<pt::dedup::Table>& lhs,
+  std::vector<pt::dedup::Table>& rhs) {
+  if (lhs.size() != rhs.size())
+    return false;
+
+  auto status = true;
+  auto itr_l = lhs.begin();
+  auto itr_r = rhs.begin();
+  while (itr_l != lhs.end() && itr_r != rhs.end()) {
+    if (*itr_l == *itr_r)
+        ;
+    else
+      status = false;
+    itr_l++; itr_r++;
+  }
+  return status;
+}
