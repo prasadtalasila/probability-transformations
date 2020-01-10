@@ -26,7 +26,8 @@ def configure(ctx):
     ctx.load('compiler_cxx')
     ctx.env.append_value('CXXFLAGS',
                          ['-std=c++17', '-Wall', '-Werror', '-Wextra',
-                          '-pthread'])
+                          '-pthread', '-fno-omit-frame-pointer'])
+#                          '-pthread'])
 
 def build(bld):
     """

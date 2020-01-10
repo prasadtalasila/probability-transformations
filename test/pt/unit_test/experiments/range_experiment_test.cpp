@@ -14,11 +14,24 @@ TEST(range_experiment, create) {
   gen.push_back(binomial);
   gen.push_back(geom);
 
-  std::vector<unsigned long long int> Nblocks;
-  Nblocks.push_back(1000);
-  Nblocks.push_back(5000);
+  pt::experiments::range_experiment range_experiment {gen};
 
-  pt::experiments::range_experiment range_experiment {gen, Nblocks};
+  ASSERT_NE(&range_experiment, nullptr);
+}
+
+TEST(range_experiment, createwithtables) {
+  std::vector<std::reference_wrapper<pt::generators::std::Distribution>> gen;
+  pt::generators::std::BinomialDist binomial {0, 100, 0.5};
+  pt::generators::std::GeometricDist geom {0, 0.5};
+  gen.push_back(binomial);
+  gen.push_back(geom);
+
+  pt::dedup::Table table1, table2;
+  table1.insert(10);
+  table2.insert(20);
+  std::vector<pt::dedup::Table> deduptables = { table1, table2 };
+
+  pt::experiments::range_experiment range_experiment {gen, deduptables};
 
   ASSERT_NE(&range_experiment, nullptr);
 }

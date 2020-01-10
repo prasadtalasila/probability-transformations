@@ -28,16 +28,21 @@ namespace pt {
   namespace experiments {
     class range_experiment {
     public:
-      range_experiment(const 
+      range_experiment(const
+        std::vector<std::reference_wrapper<
+          pt::generators::std::Distribution>> gen);
+      range_experiment(const
         std::vector<std::reference_wrapper<
           pt::generators::std::Distribution>> gen,
-		    std::vector<unsigned long long int> Nblocks);
-      std::vector<pt::dedup::Table> run();	//multi-threaded implementation???
+  		    std::vector<pt::dedup::Table> deduptables);
+      //multi-threaded implementation of run() method
+      //number of threads is equal to the number of generators
+      std::vector<pt::dedup::Table> run(
+        std::vector<unsigned long long int> Nblocks);
     private:
       std::vector<std::reference_wrapper<
         pt::generators::std::Distribution>> gen;
-	    std::vector<unsigned long long int> Nblocks;
-      std::vector<pt::dedup::Table> deduptable;
+      std::vector<pt::dedup::Table> deduptables;
     };
   }
 }
