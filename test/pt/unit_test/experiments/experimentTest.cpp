@@ -6,13 +6,13 @@
 #include "pt/generators/std/binomial.cpp"
 #include "pt/generators/std/geom.cpp"
 
-TEST(Experiment, CreateExperimentTest) {
+TEST(Experiment, create) {
   pt::generators::std::BinomialDist binomial {0, 100, 0.5};
   pt::experiments::Experiment experiment(binomial);
   ASSERT_NE(&experiment, nullptr);
 }
 
-TEST(Experiment, BinomialExperimentWithOneBlockTest) {
+TEST(Experiment, binomial_with_one_block) {
   pt::generators::std::BinomialDist binomial {0, 100, 0.5};
   pt::experiments::Experiment experiment(binomial);
   unsigned int Nblocks = 1;
@@ -21,7 +21,7 @@ TEST(Experiment, BinomialExperimentWithOneBlockTest) {
   ASSERT_EQ(deduptable.entries(), (unsigned int)1);
 }
 
-TEST(Experiment, BinomialExperimentWithMultipleBlockTest) {
+TEST(Experiment, binomial_with_multiple_blocks) {
   pt::generators::std::BinomialDist binomial {0, 100, 0.5};
   pt::experiments::Experiment experiment(binomial);
   unsigned int Nblocks = 10;
@@ -29,7 +29,7 @@ TEST(Experiment, BinomialExperimentWithMultipleBlockTest) {
   ASSERT_GE(deduptable.entries(), (unsigned int)9);
 }
 
-TEST(Experiment, GeometricExperimentWithOneBlockTest) {
+TEST(Experiment, geometric_with_one_block) {
   pt::generators::std::GeometricDist geom {0, 0.5};
   pt::experiments::Experiment experiment(geom);
   unsigned int Nblocks = 1;
@@ -38,17 +38,17 @@ TEST(Experiment, GeometricExperimentWithOneBlockTest) {
   ASSERT_EQ(deduptable.entries(), (unsigned int)1);
 }
 
-TEST(Experiment, IncrementalBinomialExperimentTest) {
+TEST(Experiment, binomial_incremental) {
   pt::generators::std::BinomialDist binomial {0, 100, 0.5};
   pt::dedup::Table deduptable;
   pt::experiments::Experiment experiment {binomial, deduptable};
   unsigned int Nblocks = 10;
   auto deduptable_run = experiment.run(Nblocks);
-  auto deduptable_exp = experiment.table();
+  auto deduptable_exp = experiment.run();
   ASSERT_TRUE(deduptable_run == deduptable_exp);
 }
 
-TEST(Experiment, IncrementalGeometricExperimentTest) {
+TEST(Experiment, geometric_incremental) {
   pt::generators::std::GeometricDist geom {0, 0.5};
   pt::dedup::Table deduptable;
   auto experiment_ptr = new pt::experiments::Experiment {geom, deduptable};
@@ -64,7 +64,7 @@ TEST(Experiment, IncrementalGeometricExperimentTest) {
   ASSERT_FALSE(deduptable2 == deduptable_exp);
 }
 
-TEST(Experiment, RunVectorTest) {
+TEST(Experiment, run_vector) {
   pt::generators::std::GeometricDist geom {0, 0.5};
   pt::dedup::Table deduptable;
   std::vector<unsigned long long int> vec_Nblocks {1000, 1000};
@@ -80,4 +80,15 @@ TEST(Experiment, RunVectorTest) {
   delete experiment_ptr;
 
   ASSERT_TRUE(v.size() == v_exp.size());
+}
+
+TEST(Experiment, set_and_check_deduptable) {
+  pt::generators::std::GeometricDist geom {0, 0.5};
+  pt::dedup::Table table_exp;
+  table_exp.insert(19);
+  pt::experiments::Experiment experiment { geom };
+
+  experiment.set_table(table_exp);
+  auto table = experiment.run();
+  ASSERT_TRUE(table == table_exp);
 }

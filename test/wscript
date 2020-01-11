@@ -2,10 +2,7 @@ import os
 from scripts.waf import utils
 
 def build(bld):
-    #bld.recurse('experiments')
     bld.recurse('pt')
 
 def test(ctx):
-    #utils.exec_command(ctx, './build/test/mainTest')
-    #ctx.recurse('experiments')
     ctx.recurse('pt')

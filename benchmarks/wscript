@@ -1,0 +1,9 @@
+def build(bld):
+    bld(features='cxx cxxprogram',
+        source='range_experiment.cpp',
+        target='range_experiment',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['aloha_includes', 'pt_includes']
+        )

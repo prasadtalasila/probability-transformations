@@ -30,8 +30,9 @@ pt::dedup::Table pt::experiments::Experiment::run(
   return deduptable;
 }
 
-pt::dedup::Table pt::experiments::Experiment::table() {
-  return deduptable;
+void pt::experiments::Experiment::set_table(
+  pt::dedup::Table table) {
+  deduptable = table;
 }
 
 void pt::experiments::Experiment::coldrun() {

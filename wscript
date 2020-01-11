@@ -51,9 +51,10 @@ def build(bld):
         export_includes = './test'
     )
 
+    bld.recurse('benchmarks')
+    bld.recurse('experiments')
     bld.recurse('src')
     bld.recurse('test')
-    bld.recurse('experiments')
 
 def test(ctx):
     """

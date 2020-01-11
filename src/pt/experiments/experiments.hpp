@@ -12,10 +12,10 @@ namespace pt {
       Experiment(pt::generators::std::Distribution& gen);
       Experiment(pt::generators::std::Distribution& gen,
         pt::dedup::Table deduptable);
-      pt::dedup::Table run(unsigned long long int Nblocks);
+      pt::dedup::Table run(unsigned long long int Nblocks = 0);
       std::vector<pt::dedup::Table> run(
         std::vector<unsigned long long int> vec_Nblocks);
-      pt::dedup::Table table();
+      void set_table(pt::dedup::Table table);
     private:
       void coldrun();
       pt::generators::std::Distribution& gen;
@@ -28,6 +28,7 @@ namespace pt {
   namespace experiments {
     class range_experiment {
     public:
+      //start all experiments with empty deduptables
       range_experiment(const
         std::vector<std::reference_wrapper<
           pt::generators::std::Distribution>> gen);
@@ -45,11 +46,20 @@ namespace pt {
       //number of threads is equal to the number of generators
       std::vector<pt::dedup::Table> run(
         const unsigned long long int Nblocks = 0);
+      /*
+      first part of the pair consists of the merged table and
+      the second part of the pair consists of the delta tables
+      from all the experiments
+      */
+      std::pair<pt::dedup::Table, std::vector<pt::dedup::Table>>  merge_tables(
+        pt::dedup::Table base_table);
+      void set_tables(std::vector<pt::dedup::Table> deduptables);
+      void set_tables(pt::dedup::Table common_table);
     private:
-      void create_experiments(std::vector<
-        std::reference_wrapper<pt::generators::std::Distribution>> gen);
+      //wrapper to run an experiment in a thread
+      void concurrent_run(pt::experiments::Experiment& experiment,
+        const unsigned long long int Nblocks);
       std::vector<pt::experiments::Experiment> experiments;
-      std::vector<pt::dedup::Table> deduptables;
     };
   }
 }
