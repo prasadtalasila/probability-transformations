@@ -10,6 +10,7 @@
 #include "pt/generators/std/binomial.cpp"
 #include "pt/generators/std/const.cpp"
 #include "pt/generators/std/geom.cpp"
+#include "pt/generators/std/increment.cpp"
 
 TEST(range_experiment, create_without_table) {
   std::vector<std::reference_wrapper<pt::generators::std::Distribution>> gen;
@@ -277,4 +278,29 @@ TEST(range_experiment, set_tables) {
   auto tables = range_experiment.run();
 
   ASSERT_TRUE(compare_tables(tables, tables_exp));
+}
+
+
+TEST(range_experiment, generator_reference_check) {
+  std::vector<std::reference_wrapper<pt::generators::std::Distribution>> gen;
+  pt::generators::std::increment_distribution increment_dist1 {1, 2};
+  pt::generators::std::increment_distribution increment_dist2 {1, 5};
+  gen.push_back(increment_dist1);
+  gen.push_back(increment_dist2);
+
+  //initialization of range_experiment requires coldruns of 1000 iterations
+  //for each generator
+  pt::experiments::range_experiment range_experiment {gen};
+  std::cout << increment_dist1() << std::endl;
+  std::cout << increment_dist2() << std::endl;
+
+  ASSERT_EQ(increment_dist1(), (unsigned int) 2005);
+  ASSERT_EQ(increment_dist2(), (unsigned int) 5011);
+  range_experiment.run();
+  ASSERT_EQ(increment_dist1(), (unsigned int) 2007);
+  ASSERT_EQ(increment_dist2(), (unsigned int) 5016);
+
+  range_experiment.run(1000);
+  ASSERT_EQ(increment_dist1(), (unsigned int) 4009);
+  ASSERT_EQ(increment_dist2(), (unsigned int) 10021);
 }

@@ -8,7 +8,6 @@ namespace pt {
     class Table {
     public:
       Table();
-      void clear();
       unsigned int entries() const;
       std::vector<float> pdf();
       std::vector<float> originalPdf();

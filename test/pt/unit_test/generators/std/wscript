@@ -27,6 +27,14 @@ def build(bld):
         use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
         )
     bld(features='cxx cxxprogram',
+        source='increment_test.cpp',
+        target='increment_test',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
+        )
+    bld(features='cxx cxxprogram',
         source='poissonTest.cpp',
         target='poissonTest',
         includes=['include/'],
@@ -45,8 +53,15 @@ def build(bld):
 
 def test(ctx):
     print(os.getcwd())
-    utils.exec_command(ctx, './build/test/pt/unit_test/generators/std/binomialTest')
-    utils.exec_command(ctx, './build/test/pt/unit_test/generators/std/const_test')
-    utils.exec_command(ctx, './build/test/pt/unit_test/generators/std/geomTest')
-    utils.exec_command(ctx, './build/test/pt/unit_test/generators/std/poissonTest')
-    utils.exec_command(ctx, './build/test/pt/unit_test/generators/std/uniformTest')
+    utils.exec_command(ctx,
+      './build/test/pt/unit_test/generators/std/binomialTest')
+    utils.exec_command(ctx,
+      './build/test/pt/unit_test/generators/std/const_test')
+    utils.exec_command(ctx,
+      './build/test/pt/unit_test/generators/std/geomTest')
+    utils.exec_command(ctx,
+      './build/test/pt/unit_test/generators/std/increment_test')
+    utils.exec_command(ctx,
+      './build/test/pt/unit_test/generators/std/poissonTest')
+    utils.exec_command(ctx,
+      './build/test/pt/unit_test/generators/std/uniformTest')

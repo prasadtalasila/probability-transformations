@@ -25,7 +25,7 @@ TEST(const_distribution, small_run) {
   ASSERT_EQ(const_dist(100), (unsigned int) 10);
 }
 
-TEST(const_distribution, LargeRunTest) {
+TEST(const_distribution, large_run) {
   pt::generators::std::const_distribution const_dist {50};
   ASSERT_EQ(const_dist(10000), (unsigned int) 50);
 }

@@ -7,9 +7,6 @@
 
 pt::dedup::Table::Table() { }
 
-void pt::dedup::Table::clear() {
-  deduptable.clear();
-}
 unsigned int pt::dedup::Table::entries() const {
   return deduptable.size();
 }
