@@ -35,6 +35,14 @@ def build(bld):
         use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
         )
     bld(features='cxx cxxprogram',
+        source='log_test.cpp',
+        target='log_test',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
+        )
+    bld(features='cxx cxxprogram',
         source='poissonTest.cpp',
         target='poissonTest',
         includes=['include/'],
@@ -61,6 +69,8 @@ def test(ctx):
       './build/test/pt/unit_test/generators/std/geomTest')
     utils.exec_command(ctx,
       './build/test/pt/unit_test/generators/std/increment_test')
+    utils.exec_command(ctx,
+      './build/test/pt/unit_test/generators/std/log_test')
     utils.exec_command(ctx,
       './build/test/pt/unit_test/generators/std/poissonTest')
     utils.exec_command(ctx,
