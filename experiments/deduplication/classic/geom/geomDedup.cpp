@@ -7,7 +7,7 @@ Deduplication of input following the geometric distribution.
 #include <aloha/aloha.hpp>
 
 #include "util.hpp"
-#include "pt/dedup/dedup.hpp"
+#include "pt/experiments/util.hpp"
 #include "pt/dedup/table.cpp"
 #include "pt/generators/std/geom.cpp"
 
@@ -89,7 +89,7 @@ void multiple_experiments() {
             pdfLog.data(pdf_string);
 
             Sdt = dedupTable.entries();
-            CGd = pt::dedup::compression_gain(m, Smd, Nblocks, Si, Sdt, f);
+            CGd = pt::experiments::compression_gain(m, Smd, Nblocks, Si, Sdt, f);
             snprintf(str, 100, "%u,%f,%llu,%u,%f", seed, prob, Nblocks, Sdt, CGd);
             dataLog.data(str);
           }

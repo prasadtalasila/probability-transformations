@@ -7,7 +7,7 @@ Deduplication of input following the uniform distribution using Golomb Rice tran
 #include <aloha/aloha.hpp>
 
 #include "util.hpp"
-#include "pt/dedup/dedup.hpp"
+#include "pt/experiments/util.hpp"
 #include "pt/dedup/table.cpp"
 #include "pt/generators/std/poisson.cpp"
 #include "pt/transforms/std/GolombRice.cpp"
@@ -75,7 +75,7 @@ void multiple_experiments() {
         pdfLog.data(pdf_string);
 
         Sgdt = dedupTable.entries();
-        CGgd = pt::dedup::compression_gain_gd(m, Smd, Nblocks,
+        CGgd = pt::experiments::compression_gain_gd(m, Smd, Nblocks,
                                               Spi, Sp, Sd, Sgdt, f);
         snprintf(str, 100, "%u,%u,%llu,%u,%f", seed, lambda, Nblocks, Sgdt, CGgd);
         dataLog.data(str);

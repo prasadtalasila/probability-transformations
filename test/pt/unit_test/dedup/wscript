@@ -10,16 +10,7 @@ def build(bld):
         linkflags=['-pthread'],
         use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
         )
-    bld(features='cxx cxxprogram',
-        source='dedupTest.cpp',
-        target='dedupTest',
-        includes=['include/'],
-        libpath=['lib'],
-        linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
-        )
 
 def test(ctx):
     print(os.getcwd())
     utils.exec_command(ctx, './build/test/pt/unit_test/dedup/tableTest')
-    utils.exec_command(ctx, './build/test/pt/unit_test/dedup/dedupTest')
