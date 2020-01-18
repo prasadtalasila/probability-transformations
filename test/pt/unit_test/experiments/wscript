@@ -3,8 +3,16 @@ from scripts.waf import utils
 
 def build(bld):
     bld(features='cxx cxxprogram',
-        source='experimentTest.cpp',
-        target='experimentTest',
+        source='generation_size_test.cpp',
+        target='generation_size_test',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
+        )
+    bld(features='cxx cxxprogram',
+        source='single_experiment_test.cpp',
+        target='single_experiment_test',
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
@@ -30,8 +38,10 @@ def build(bld):
 def test(ctx):
     print(os.getcwd())
     utils.exec_command(ctx,
-      './build/test/pt/unit_test/experiments/experimentTest')
-    utils.exec_command(ctx,
-      './build/test/pt/unit_test/experiments/range_experiment_test')
-    utils.exec_command(ctx,
-      './build/test/pt/unit_test/experiments/util_test')
+      './build/test/pt/unit_test/experiments/generation_size_test')
+    #utils.exec_command(ctx,
+    #  './build/test/pt/unit_test/experiments/single_experiment_test')
+    #utils.exec_command(ctx,
+    #  './build/test/pt/unit_test/experiments/range_experiment_test')
+    #utils.exec_command(ctx,
+    #  './build/test/pt/unit_test/experiments/util_test')

@@ -1,6 +1,6 @@
 def build(bld):
-    bld.objects(source='experiment.cpp',
-                target='experiment',
+    bld.objects(source='single_experiment.cpp',
+                target='single_experiment',
                 lib=['gmp'],
                 includes=['include/'],
                 use=['aloha_includes', 'pt_includes']

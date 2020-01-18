@@ -50,11 +50,11 @@ namespace pt {
 
     //deduplication table size of the generalized block matching deduplication
     //schemes for a given compression gain
-    int table_size_gd(int m, int Smd, unsigned long long N, int Spi, int Sp,
+    unsigned int table_size_gd(int m, int Smd, unsigned long long N, int Spi, int Sp,
       int Sd, double CGgd, int f=1) {
       double multiplier1 = ((double) (f*N)/(Spi + Sp));
       double multiplier2 = ((double) ((m + Smd/N)/CGgd) - (Smd/N) - Spi - Sd);
-      int Sgdt = (int) (multiplier1 * multiplier2);
+      unsigned int Sgdt = (unsigned int) (multiplier1 * multiplier2);
       return Sgdt;
     }
   }

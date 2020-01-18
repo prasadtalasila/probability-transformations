@@ -1,0 +1,9 @@
+def build(bld):
+    bld(features='cxx cxxprogram',
+        source='driver.cpp',
+        target='driver',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['aloha_includes', 'pt_includes']
+        )

@@ -1,5 +1,6 @@
 #pragma once
-
+#include <cassert>
+#include <cmath>
 #include <vector>
 
 #include "pt/dedup/dedup.hpp"
@@ -7,10 +8,10 @@
 
 namespace pt {
   namespace experiments {
-    class Experiment {
+    class single_experiment {
     public:
-      Experiment(pt::generators::std::Distribution& gen);
-      Experiment(pt::generators::std::Distribution& gen,
+      single_experiment(pt::generators::std::Distribution& gen);
+      single_experiment(pt::generators::std::Distribution& gen,
         pt::dedup::Table deduptable);
       pt::dedup::Table run(unsigned long long int Nblocks = 0);
       std::vector<pt::dedup::Table> run(
@@ -57,9 +58,18 @@ namespace pt {
       void set_tables(pt::dedup::Table common_table);
     private:
       //wrapper to run an experiment in a thread
-      void concurrent_run(pt::experiments::Experiment& experiment,
+      void concurrent_run(pt::experiments::single_experiment& experiment,
         const unsigned long long int Nblocks);
-      std::vector<pt::experiments::Experiment> experiments;
+      std::vector<pt::experiments::single_experiment> experiments;
     };
+
+    /*
+    returns the generation size, i.e., the number of blocks required to
+    produce the required compression gain.
+    */
+    unsigned long long int generation_size(
+      pt::experiments::range_experiment range_experiment,
+      unsigned int table_size_limit,
+      unsigned long long int Nblocks_limit);
   }
 }

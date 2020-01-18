@@ -4,7 +4,7 @@
 #include <utility>
 
 #include "pt/experiments/experiments.hpp"
-#include "pt/experiments/experiment.cpp"
+#include "pt/experiments/single_experiment.cpp"
 
 //start all experiments with empty deduptable
 pt::experiments::range_experiment::range_experiment(const
@@ -14,7 +14,7 @@ pt::experiments::range_experiment::range_experiment(const
 
   auto gen_itr = gen.begin();
   while (gen_itr != gen.end()) {
-    experiments.push_back(pt::experiments::Experiment {gen_itr->get()});
+    experiments.push_back(pt::experiments::single_experiment {gen_itr->get()});
     gen_itr++;
   }
 }
@@ -30,7 +30,7 @@ pt::experiments::range_experiment::range_experiment(const
    auto table_itr = deduptables.begin();
    while (gen_itr != gen.end()) {
      experiments.push_back(
-       pt::experiments::Experiment {gen_itr->get(), *table_itr});
+       pt::experiments::single_experiment {gen_itr->get(), *table_itr});
      gen_itr++;
      table_itr++;
    }
@@ -49,7 +49,7 @@ pt::experiments::range_experiment::range_experiment(const
   auto table_itr = deduptables.begin();
   while (gen_itr != gen.end()) {
     experiments.push_back(
-      pt::experiments::Experiment {gen_itr->get(), *table_itr});
+      pt::experiments::single_experiment {gen_itr->get(), *table_itr});
     gen_itr++;
     table_itr++;
   }
@@ -141,7 +141,7 @@ void pt::experiments::range_experiment::set_tables(
 }
 
 void pt::experiments::range_experiment::concurrent_run(
-  pt::experiments::Experiment& experiment,
+  pt::experiments::single_experiment& experiment,
   const unsigned long long int Nblocks) {
   experiment.run(Nblocks);
 

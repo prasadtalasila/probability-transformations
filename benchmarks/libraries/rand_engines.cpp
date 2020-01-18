@@ -26,11 +26,11 @@ void randlux48(unsigned int a) {
 }
 
 void randlux24(unsigned int a) {
-    std::random_device rd3;
-    std::ranlux24 gen3(rd3());
-    std::binomial_distribution<> d3(1000, 0.5);
-    for (int n = 0; n < std::pow(10,7); ++n)
-        d3(gen3);
+    std::random_device rd;
+    std::ranlux24 gen(rd());
+    std::binomial_distribution<> d(1000, 0.5);
+    for (int n = 0; n < std::pow(10,a); ++n)
+        d(gen);
 }
 
 void randlux48_base(unsigned int a) {
@@ -42,11 +42,11 @@ void randlux48_base(unsigned int a) {
 }
 
 void randlux24_base(unsigned int a) {
-    std::random_device rd3;
-    std::ranlux24_base gen3(rd3());
-    std::binomial_distribution<> d3(1000, 0.5);
-    for (int n = 0; n < std::pow(10,7); ++n)
-        d3(gen3);
+    std::random_device rd;
+    std::ranlux24_base gen(rd());
+    std::binomial_distribution<> d(1000, 0.5);
+    for (int n = 0; n < std::pow(10,a); ++n)
+        d(gen);
 }
 
 void minstd_rand(unsigned int a) {
@@ -69,5 +69,8 @@ int main()
   minstd_rand(a);
 }
 
-//speed rankings:
-//mt19937_64 ~ mt19937 ~ minstd_rand ~ randlux48_base << randlux48 <<<< randlux24_base << randlux24
+/*
+speed rankings:
+mt19937_64 ~ mt19937 ~ minstd_rand ~ randlux48_base << randlux48
+  <<<< randlux24_base << randlux24
+*/

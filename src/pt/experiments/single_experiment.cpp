@@ -1,17 +1,17 @@
 #include "pt/experiments/experiments.hpp"
 
-pt::experiments::Experiment::Experiment(
+pt::experiments::single_experiment::single_experiment(
   pt::generators::std::Distribution& gen) : gen(gen) {
   coldrun();
 }
 
-pt::experiments::Experiment::Experiment(
+pt::experiments::single_experiment::single_experiment(
   pt::generators::std::Distribution& gen, pt::dedup::Table deduptable) :
   gen(gen), deduptable(deduptable) {
     coldrun();
 }
 
-std::vector<pt::dedup::Table> pt::experiments::Experiment::run(
+std::vector<pt::dedup::Table> pt::experiments::single_experiment::run(
   std::vector<unsigned long long int> vec_Nblocks) {
   std::vector<pt::dedup::Table> v;
   for(auto itr = vec_Nblocks.begin(); itr != vec_Nblocks.end(); ++itr) {
@@ -20,7 +20,7 @@ std::vector<pt::dedup::Table> pt::experiments::Experiment::run(
   return v;
 }
 
-pt::dedup::Table pt::experiments::Experiment::run(
+pt::dedup::Table pt::experiments::single_experiment::run(
   unsigned long long int Nblocks)
 {
   auto i = Nblocks;
@@ -30,11 +30,11 @@ pt::dedup::Table pt::experiments::Experiment::run(
   return deduptable;
 }
 
-void pt::experiments::Experiment::set_table(
+void pt::experiments::single_experiment::set_table(
   pt::dedup::Table table) {
   deduptable = table;
 }
 
-void pt::experiments::Experiment::coldrun() {
+void pt::experiments::single_experiment::coldrun() {
   gen(1000);
 }
