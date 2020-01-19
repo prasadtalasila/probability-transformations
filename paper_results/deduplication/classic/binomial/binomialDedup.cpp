@@ -22,16 +22,16 @@ int main() {
 
 void multiple_experiments() {
   //create header for the data log
-  std::string log_file = "./experiments/logs/binomial_classic_dedup.log";
+  std::string log_file = "./paper_results/logs/binomial_classic_dedup.log";
   aloha::aloha dataLog {log_file};
   dataLog.data("seed,N,prob,Nblocks,Sdt,CGd");
   dataLog.timestamp_on();
 
-  log_file = "./experiments/logs/binomial_classic_pdf.log";
+  log_file = "./paper_results/logs/binomial_classic_pdf.log";
   aloha::aloha pdfLog {log_file};
   pdfLog.data("seed,N,prob,Nblocks,pdf");
 
-  log_file = "./experiments/logs/binomial_pdf.log";
+  log_file = "./paper_results/logs/binomial_pdf.log";
   aloha::aloha binomialLog {log_file};
   binomialLog.data("seed,N,prob,Nblocks,pdf");
 

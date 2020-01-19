@@ -1,5 +1,5 @@
 /*
-Deduplication of input following the geometric distribution.
+Deduplication of input following the uniform distribution using Golomb Rice transform function.
 */
 
 #include <cmath>
@@ -10,10 +10,11 @@ Deduplication of input following the geometric distribution.
 #include "pt/experiments/util.hpp"
 #include "pt/dedup/table.cpp"
 #include "pt/generators/std/poisson.cpp"
+#include "pt/transforms/std/GolombRice.cpp"
 
 void multiple_experiments();
-pt::dedup::Table poisson_classic_dedup(unsigned int seed, unsigned int lambda,
-                                   unsigned long long Nblocks);
+pt::dedup::Table poisson_GR_dedup(unsigned int seed, unsigned int lambda,
+                              unsigned long long Nblocks);
 
 int main() {
   multiple_experiments();
@@ -22,35 +23,34 @@ int main() {
 
 void multiple_experiments() {
   //create header for the data log
-  std::string log_file = "./experiments/logs/poisson_classic_dedup.log";
+  std::string log_file = "./paper_results/logs/poisson_GR_Dedup.log";
   aloha::aloha dataLog {log_file};
-  dataLog.data("seed, lambda, Nblocks, Sdt, CGd");
-  dataLog.timestamp_on();
+  dataLog.data("seed,lambda,Nblocks,Sgdt,CGgd");
 
-  log_file = "./experiments/logs/poisson_classic_pdf.log";
+  log_file = "./paper_results/logs/poisson_GR_pdf.log";
   aloha::aloha pdfLog {log_file};
   pdfLog.data("seed,lambda,Nblocks,pdf");
-
-  log_file = "./experiments/logs/poisson_pdf.log";
-  aloha::aloha poissonLog {log_file};
-  poissonLog.data("seed,lambda,Nblocks,pdf");
 
   /*
   m = block size in bytes
   Smd = meta data of a file in bytes
-  Si = size of index (a positive integer)
-  Sdt = size of deduplication table (a positive integer)
+  N = number of blocks per file
+  Spi = size of pivot index (a positive integer)
+  Sp =  size of pivot (a positive integer)
+  Sd =  size of deviation (a positive integer)
+  Sgdt = size of generalized deduplication table (a positive integer)
   f = number of files
-  CGd = compression gain of the classic deduplication
+  CGgd = compression gain of the generalized deduplication
   lamba = parameter of poisson distribution
   */
   int m = 1024;
   int Smd = 40;
-  int Si = 2;
-  int Sdt;
+  int Spi = 2;
+  int Sp = 1022;
+  int Sd = 1;
+  int Sgdt;
   int f=1;
-  float CGd;
-
+  float CGgd;
   /*
   Iterate over different input sizes (Nblocks) of binomial distribution and
   different random seeds.
@@ -63,31 +63,21 @@ void multiple_experiments() {
     for (unsigned int lambda = 1; lambda <= 100; lambda++) {
       for (auto trial = 0; trial < 5; trial++) {
         auto seed = rd();
-        auto dedupTable = poisson_classic_dedup(seed, lambda, Nblocks);
-
-        auto pdf_vector = dedupTable.originalPdf();
+        auto dedupTable = poisson_GR_dedup(seed, lambda, Nblocks);
+        auto pdf_vector = dedupTable.pdf();
         //truncate the pdf to top-40 elements
         if (pdf_vector.size() > 40)
-          pdf_vector.resize(40);
+          pdf_vector.resize(1200);
 
         snprintf(str, 100, "%u,%u,%llu,", seed, lambda, Nblocks);
         std::string pdf_string = stringify_vector(pdf_vector);
         pdf_string.insert(0, str);
-        poissonLog.data(pdf_string);
-
-        pdf_vector = dedupTable.pdf();
-        //truncate the pdf to top-40 elements
-        if (pdf_vector.size() > 40)
-          pdf_vector.resize(40);
-
-        snprintf(str, 100, "%u,%u,%llu,", seed, lambda, Nblocks);
-        pdf_string = stringify_vector(pdf_vector);
-        pdf_string.insert(0, str);
         pdfLog.data(pdf_string);
 
-        Sdt = dedupTable.entries();
-        CGd = pt::experiments::compression_gain(m, Smd, Nblocks, Si, Sdt, f);
-        snprintf(str, 100, "%u,%u,%llu,%u,%f", seed, lambda, Nblocks, Sdt, CGd);
+        Sgdt = dedupTable.entries();
+        CGgd = pt::experiments::compression_gain_gd(m, Smd, Nblocks,
+                                              Spi, Sp, Sd, Sgdt, f);
+        snprintf(str, 100, "%u,%u,%llu,%u,%f", seed, lambda, Nblocks, Sgdt, CGgd);
         dataLog.data(str);
       }
     }
@@ -95,18 +85,22 @@ void multiple_experiments() {
   }
 }
 
-pt::dedup::Table poisson_classic_dedup(unsigned int seed, unsigned int lambda,
-                                   unsigned long long Nblocks) {
+pt::dedup::Table poisson_GR_dedup(unsigned int seed, unsigned int lambda,
+                              unsigned long long Nblocks) {
   pt::generators::std::Distribution *gen =
-      new pt::generators::std::PoissonDist(seed, lambda);
+                                    new pt::generators::std::PoissonDist(seed, lambda);
   pt::dedup::Table dedupTable;
+  pt::transforms::std::GolombRice gr {1}; //one byte deviation
 
   //one cold run of the random number generator
   gen->operator()(1000);
 
   auto i = Nblocks;
   while (i-- > 0) {
-    dedupTable.insert(gen->operator()());
+     auto block = gen->operator()();
+     //take top 3 bytes of 4-byte number
+     auto pivot = std::get<0>(gr.decode(block));
+     dedupTable.insert(pivot);
   }
   delete gen;
 

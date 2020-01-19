@@ -52,7 +52,7 @@ def build(bld):
     )
 
     bld.recurse('benchmarks')
-    bld.recurse('experiments')
+    bld.recurse('paper_results')
     bld.recurse('src')
     bld.recurse('test')
 
@@ -63,12 +63,12 @@ def test(ctx):
 
     ctx.recurse('test')
 
-def experiments(ctx):
+def paper_results(ctx):
     """
     Runs all the experiments.
     """
 
-    ctx.recurse('experiments')
+    ctx.recurse('paper_results')
 
 def dist(ctx):
     """

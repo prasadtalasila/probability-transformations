@@ -1,7 +1,6 @@
 /*
-Deduplication of input following the uniform distribution using Golomb Rice transform function.
+Deduplication of input following the geometric distribution.
 */
-
 #include <cmath>
 #include <random>
 #include <aloha/aloha.hpp>
@@ -9,12 +8,12 @@ Deduplication of input following the uniform distribution using Golomb Rice tran
 #include "util.hpp"
 #include "pt/experiments/util.hpp"
 #include "pt/dedup/table.cpp"
-#include "pt/generators/std/uniform.cpp"
+#include "pt/generators/std/geom.cpp"
 #include "pt/transforms/std/GolombRice.cpp"
 
 void multiple_experiments();
-pt::dedup::Table uniform_GR_dedup(unsigned int seed, unsigned int min,
-                              unsigned int max, unsigned long long Nblocks);
+pt::dedup::Table geometric_GR_dedup(unsigned int seed, float prob,
+                                unsigned long long Nblocks);
 
 int main() {
   multiple_experiments();
@@ -23,14 +22,14 @@ int main() {
 
 void multiple_experiments() {
   //create header for the data log
-  std::string log_file = "./experiments/logs/uniform_GR_Dedup.log";
+  std::string log_file = "./paper_results/logs/geom_GR_Dedup.log";
   aloha::aloha dataLog {log_file};
-  dataLog.data("seed,min,max,N,Sgdt,CGgd");
+  dataLog.data("seed,probability,Nblocks,Sgdt,CGgd");
   dataLog.timestamp_on();
 
-  log_file = "./experiments/logs/uniform_GR_pdf.log";
+  log_file = "./paper_results/logs/geom_GR_pdf.log";
   aloha::aloha pdfLog {log_file};
-  pdfLog.data("seed,min,max,N,pdf");
+  pdfLog.data("seed,probability,Nblocks,pdf");
 
   /*
   m = block size in bytes
@@ -42,7 +41,6 @@ void multiple_experiments() {
   Sgdt = size of generalized deduplication table (a positive integer)
   f = number of files
   CGgd = compression gain of the generalized deduplication
-  min = minimum number for the range of uniform distribution
   */
   int m = 1024;
   int Smd = 40;
@@ -52,7 +50,6 @@ void multiple_experiments() {
   int Sgdt;
   int f=1;
   float CGgd;
-  auto min = 0;
 
   /*
   Iterate over different input sizes (Nblocks) and different probabilities (prob)
@@ -62,18 +59,18 @@ void multiple_experiments() {
   int increment = 1;
   char str [100];
   for (unsigned long long Nblocks = 1; Nblocks <= std::pow(10,8); Nblocks += increment) {
-    for (auto scale = 5; scale >= 1; scale = scale - 1) {
-      for (unsigned int max = std::pow(10, scale); max < std::pow(10, scale+1);
-           max += std::pow(10, scale)) {
+    for (auto scale = 5; scale > 0; scale--) {
+      for (auto prob = std::pow(10, -scale); prob < std::pow(10, 1-scale);
+           prob += std::pow(10, -scale)) {
           for (auto trial = 0; trial < 5; trial++) {
             auto seed = rd();
-            auto dedupTable = uniform_GR_dedup(seed, min, max, Nblocks);
+            auto dedupTable = geometric_GR_dedup(seed, prob, Nblocks);
             auto pdf_vector = dedupTable.pdf();
-            //truncate the pdf to top-500 elements
-            if (pdf_vector.size() > 500)
-              pdf_vector.resize(500);
+            //truncate the pdf to top-100 elements
+            if (pdf_vector.size() > 100)
+              pdf_vector.resize(100);
 
-            snprintf(str, 100, "%u,%u,%u,%llu,", seed, min, max, Nblocks);
+            snprintf(str, 100, "%u,%f,%llu,", seed, prob, Nblocks);
             std::string pdf_string = stringify_vector(pdf_vector);
             pdf_string.insert(0, str);
             pdfLog.data(pdf_string);
@@ -81,7 +78,7 @@ void multiple_experiments() {
             Sgdt = dedupTable.entries();
             CGgd = pt::experiments::compression_gain_gd(m, Smd, Nblocks,
                                                   Spi, Sp, Sd, Sgdt, f);
-            snprintf(str, 100, "%u,%u,%u,%llu,%u,%f", seed, min, max, Nblocks, Sgdt, CGgd);
+            snprintf(str, 100, "%u,%f,%llu,%u,%f", seed, prob, Nblocks, Sgdt, CGgd);
             dataLog.data(str);
           }
       }
@@ -90,9 +87,9 @@ void multiple_experiments() {
   }
 }
 
-pt::dedup::Table uniform_GR_dedup(unsigned int seed, unsigned int min,
-                              unsigned int max, unsigned long long Nblocks) {
-  pt::generators::std::UniformDist gen {seed, min, max};
+pt::dedup::Table geometric_GR_dedup(unsigned int seed, float prob,
+                                unsigned long long Nblocks) {
+  pt::generators::std::GeometricDist gen {seed, prob};
   pt::dedup::Table dedupTable;
   pt::transforms::std::GolombRice gr {1}; //one byte deviation
 

@@ -22,16 +22,16 @@ int main() {
 
 void multiple_experiments() {
   //create header for the data log
-  std::string log_file = "./experiments/logs/uniform_classic_dedup.log";
+  std::string log_file = "./paper_results/logs/uniform_classic_dedup.log";
   aloha::aloha dataLog {log_file};
   dataLog.data("seed,min,max,N,Sdt,CGd");
   dataLog.timestamp_on();
 
-  log_file = "./experiments/logs/uniform_classic_pdf.log";
+  log_file = "./paper_results/logs/uniform_classic_pdf.log";
   aloha::aloha pdfLog {log_file};
   pdfLog.data("seed,min,max,Nblocks,pdf");
 
-  log_file = "./experiments/logs/uniform_pdf.log";
+  log_file = "./paper_results/logs/uniform_pdf.log";
   aloha::aloha uniformLog {log_file};
   uniformLog.data("seed,min,max,Nblocks,pdf");
 

@@ -23,12 +23,12 @@ int main() {
 
 void multiple_experiments() {
   //create header for the data log
-  std::string log_file = "./experiments/logs/binomial_GR_Dedup.log";
+  std::string log_file = "./paper_results/logs/binomial_GR_Dedup.log";
   aloha::aloha dataLog {log_file};
   dataLog.data("seed,N,prob,Nblocks,Sgdt,CGgd");
   dataLog.timestamp_on();
 
-  log_file = "./experiments/logs/binomial_GR_pdf.log";
+  log_file = "./paper_results/logs/binomial_GR_pdf.log";
   aloha::aloha pdfLog {log_file};
   pdfLog.data("seed,N,prob,Nblocks,pdf");
 

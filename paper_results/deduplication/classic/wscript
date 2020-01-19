@@ -6,12 +6,12 @@ def build(bld):
     bld.recurse('poisson')
     bld.recurse('uniform')
 
-def experiments(ctx):
-    utils.exec_command(ctx, './build/experiments/deduplication/classic/' +
+def paper_results(ctx):
+    utils.exec_command(ctx, './build/paper_results/deduplication/classic/' +
                             'binomial/binomialDedup')
-    utils.exec_command(ctx, './build/experiments/deduplication/classic/' +
+    utils.exec_command(ctx, './build/paper_results/deduplication/classic/' +
                             'geom/geomDedup')
-    utils.exec_command(ctx, './build/experiments/deduplication/classic/' +
+    utils.exec_command(ctx, './build/paper_results/deduplication/classic/' +
                             'poisson/poissonDedup')
-    utils.exec_command(ctx, './build/experiments/deduplication/classic/' +
+    utils.exec_command(ctx, './build/paper_results/deduplication/classic/' +
                             'uniform/uniformDedup')
