@@ -2,31 +2,31 @@
 
 #include <gtest/gtest.h>
 
-#include "pt/transforms/std/GolombRice.cpp"
+#include "pt/transforms/std/golomb_rice.cpp"
 
-TEST(GolombRice, CreateTest) {
-  pt::transforms::std::GolombRice gr {1};
+TEST(golomb_rice, CreateTest) {
+  pt::transforms::std::golomb_rice gr {1};
   ASSERT_NE(&gr, nullptr);
 }
 
-TEST(GolombRice, DecodeTest) {
-  pt::transforms::std::GolombRice gr {1};
+TEST(golomb_rice, decode) {
+  pt::transforms::std::golomb_rice gr {1};
   auto num = (unsigned int) 10;
   auto result = gr.decode(num);
   std::pair<unsigned int, unsigned int> expected {0, num};
   ASSERT_EQ(result, expected);
 }
 
-TEST(GolombRice, DecodeLargeNumberTest) {
-  pt::transforms::std::GolombRice gr {1};
+TEST(golomb_rice, decode_large_number) {
+  pt::transforms::std::golomb_rice gr {1};
   auto num = (unsigned int) 100000;
   auto result = gr.decode(num);
   std::pair<unsigned int, unsigned int> expected {99840, 160};
   ASSERT_EQ(result, expected);
 }
 
-TEST(GolombRice, EncodeTest) {
-  pt::transforms::std::GolombRice gr {2};
+TEST(golomb_rice, encode) {
+  pt::transforms::std::golomb_rice gr {2};
   unsigned int expected = 10;
   std::pair<unsigned int, unsigned int> pair {expected, expected};
   auto result = gr.encode(pair);

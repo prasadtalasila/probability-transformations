@@ -38,9 +38,9 @@ def build(bld):
     #bld.program(features="cxx cxxprogram",
     #             source='code/S3API.hpp', target='S3API',
     #            name='S3API', export_includes='../../')
-    bld(name = 'experiments_includes',
-        includes = './experiments',
-        export_includes = './experiments'
+    bld(name = 'paper_results_includes',
+        includes = './paper_results',
+        export_includes = './paper_results'
     )
     bld(name = 'pt_includes',
         includes = './src',

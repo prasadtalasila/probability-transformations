@@ -10,7 +10,7 @@ Deduplication of input following the uniform distribution using Golomb Rice tran
 #include "pt/experiments/util.hpp"
 #include "pt/dedup/table.cpp"
 #include "pt/generators/std/poisson.cpp"
-#include "pt/transforms/std/GolombRice.cpp"
+#include "pt/transforms/std/golomb_rice.cpp"
 
 void multiple_experiments();
 pt::dedup::Table poisson_GR_dedup(unsigned int seed, unsigned int lambda,
@@ -90,7 +90,7 @@ pt::dedup::Table poisson_GR_dedup(unsigned int seed, unsigned int lambda,
   pt::generators::std::Distribution *gen =
                                     new pt::generators::std::PoissonDist(seed, lambda);
   pt::dedup::Table dedupTable;
-  pt::transforms::std::GolombRice gr {1}; //one byte deviation
+  pt::transforms::std::golomb_rice gr {1}; //one byte deviation
 
   //one cold run of the random number generator
   gen->operator()(1000);

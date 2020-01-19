@@ -10,7 +10,7 @@ Deduplication of input following the uniform distribution using Golomb Rice tran
 #include "pt/experiments/util.hpp"
 #include "pt/dedup/table.cpp"
 #include "pt/generators/std/uniform.cpp"
-#include "pt/transforms/std/GolombRice.cpp"
+#include "pt/transforms/std/golomb_rice.cpp"
 
 void multiple_experiments();
 pt::dedup::Table uniform_GR_dedup(unsigned int seed, unsigned int min,
@@ -94,7 +94,7 @@ pt::dedup::Table uniform_GR_dedup(unsigned int seed, unsigned int min,
                               unsigned int max, unsigned long long Nblocks) {
   pt::generators::std::UniformDist gen {seed, min, max};
   pt::dedup::Table dedupTable;
-  pt::transforms::std::GolombRice gr {1}; //one byte deviation
+  pt::transforms::std::golomb_rice gr {1}; //one byte deviation
 
   //one cold run of the random number generator
   gen(1000);

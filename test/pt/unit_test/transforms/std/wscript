@@ -3,8 +3,8 @@ from scripts.waf import utils
 
 def build(bld):
     bld(features='cxx cxxprogram',
-        source='GolombRiceTest.cpp',
-        target='GolombRiceTest',
+        source='golomb_rice_test.cpp',
+        target='golomb_rice_test',
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
@@ -14,4 +14,4 @@ def build(bld):
 def test(ctx):
     print(os.getcwd())
     utils.exec_command(ctx,
-        './build/test/pt/unit_test/transforms/std/GolombRiceTest')
+        './build/test/pt/unit_test/transforms/std/golomb_rice_test')

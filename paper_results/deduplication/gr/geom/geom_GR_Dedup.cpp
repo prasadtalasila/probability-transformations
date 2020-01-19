@@ -9,7 +9,7 @@ Deduplication of input following the geometric distribution.
 #include "pt/experiments/util.hpp"
 #include "pt/dedup/table.cpp"
 #include "pt/generators/std/geom.cpp"
-#include "pt/transforms/std/GolombRice.cpp"
+#include "pt/transforms/std/golomb_rice.cpp"
 
 void multiple_experiments();
 pt::dedup::Table geometric_GR_dedup(unsigned int seed, float prob,
@@ -91,7 +91,7 @@ pt::dedup::Table geometric_GR_dedup(unsigned int seed, float prob,
                                 unsigned long long Nblocks) {
   pt::generators::std::GeometricDist gen {seed, prob};
   pt::dedup::Table dedupTable;
-  pt::transforms::std::GolombRice gr {1}; //one byte deviation
+  pt::transforms::std::golomb_rice gr {1}; //one byte deviation
 
   //one cold run of the random number generator
   gen(1000);

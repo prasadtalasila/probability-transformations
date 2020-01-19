@@ -1,6 +1,6 @@
 def build(bld):
-    bld.objects(source='Transformer.cpp',
-                target='Transformer',
+    bld.objects(source='transformer.cpp',
+                target='transformer',
                 includes=['include/'],
                 use=['aloha_includes', 'pt_includes']
     )

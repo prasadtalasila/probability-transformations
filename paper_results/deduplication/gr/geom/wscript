@@ -5,5 +5,5 @@ def build(bld):
         includes=['include/', '../'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'experiments_includes']
+        use = ['aloha_includes', 'pt_includes', 'paper_results_includes']
         )
