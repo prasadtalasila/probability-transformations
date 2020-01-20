@@ -26,7 +26,7 @@ int main() {
     pv.push_back(lambda);
   }
 
-  std::cout << "execution_mode,distribution,distribution_parameters,\
+  std::cout << "execution_mode,distribution,lambda,\
 generation_size" << std::endl;
   auto pv_itr = pv.begin();
   while (pv_itr != pv.end()) {
@@ -38,7 +38,7 @@ generation_size" << std::endl;
           gen;
       gen.push_back(poisson);
       pt::experiments::range_experiment range_experiment {gen};
-      std::cout << "sequential,poisson,lambda=" << *pv_itr << ","
+      std::cout << "sequential,poisson," << *pv_itr << ","
         << generation_size_cg_classic(range_experiment) << std::endl;
     }
     */
@@ -54,7 +54,7 @@ generation_size" << std::endl;
       std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
         gen(dist_list.begin(), dist_list.end());
       pt::experiments::range_experiment range_experiment {gen};
-      std::cout << "concurrent,poisson,lambda=" << *pv_itr << ","
+      std::cout << "concurrent,poisson," << *pv_itr << ","
         << generation_size_cg_classic(range_experiment) << std::endl;
     }
     pv_itr++;

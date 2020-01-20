@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <list>
 #include <vector>
 
@@ -28,8 +29,9 @@ int main() {
       pv.push_back(prob);
     }
   }
+  std::reverse(pv.begin(), pv.end());
 
-  std::cout << "execution_mode,distribution,distribution_parameters,\
+  std::cout << "execution_mode,distribution,p,\
 generation_size" << std::endl;
   auto pv_itr = pv.begin();
   while (pv_itr != pv.end()) {
@@ -41,7 +43,7 @@ generation_size" << std::endl;
           gen;
       gen.push_back(geom);
       pt::experiments::range_experiment range_experiment {gen};
-      std::cout << "sequential,geom,p=" << *pv_itr << ","
+      std::cout << "sequential,geom," << *pv_itr << ","
         << generation_size_cg_classic(range_experiment) << std::endl;
     }
     */
@@ -57,7 +59,7 @@ generation_size" << std::endl;
       std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
         gen(dist_list.begin(), dist_list.end());
       pt::experiments::range_experiment range_experiment {gen};
-      std::cout << "concurrent,geom,p=" << *pv_itr << ","
+      std::cout << "concurrent,geom," << *pv_itr << ","
         << generation_size_cg_classic(range_experiment) << std::endl;
     }
     pv_itr++;

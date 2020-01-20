@@ -10,8 +10,8 @@ range_experiment::range_experiment(
 void range_experiment::binomial_dist() {
   range_experiment::binomial_dist(std::pow(10,3),
     "binomial_dist,N=10^3 and p=0.5");
-  range_experiment::binomial_dist(std::pow(10,3),
-    "binomial_dist,N=10^3 and p=0.5");
+  range_experiment::binomial_dist(std::pow(10,5),
+    "binomial_dist,N=10^5 and p=0.5");
 }
 
 void range_experiment::const_dist() {
@@ -59,9 +59,9 @@ void range_experiment::run_all() {
   binomial_dist();
   const_dist();
   geom_dist();
-  increment_dist();
   poisson_dist();
   uniform_dist();
+  increment_dist();
 }
 
 

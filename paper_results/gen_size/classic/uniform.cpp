@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <list>
 #include <vector>
 
@@ -29,6 +30,7 @@ int main() {
       Maxv.push_back(max);
     }
   }
+  std::reverse(Maxv.begin(), Maxv.end());
   std::cout << "execution_mode,distribution,distribution_parameters,\
 generation_size" << std::endl;
 
@@ -43,7 +45,7 @@ generation_size" << std::endl;
           gen;
       gen.push_back(uniform);
       pt::experiments::range_experiment range_experiment {gen};
-      std::cout << "sequential,uniform,min=0 and max=" << *Maxv_itr << ","
+      std::cout << "sequential,uniform,0," << *Maxv_itr << ","
         << generation_size_cg_classic(range_experiment) << std::endl;
     }
     */
@@ -60,7 +62,7 @@ generation_size" << std::endl;
       std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
         gen(dist_list.begin(), dist_list.end());
       pt::experiments::range_experiment range_experiment {gen};
-      std::cout << "concurrent,uniform,min=0 and max=" << *Maxv_itr << ","
+      std::cout << "concurrent,uniform,0," << *Maxv_itr << ","
         << generation_size_cg_classic(range_experiment) << std::endl;
     }
     Maxv_itr++;

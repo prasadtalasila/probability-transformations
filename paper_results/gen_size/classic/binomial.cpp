@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <iostream>
 #include <list>
 #include <tuple>
@@ -37,6 +38,7 @@ int main() {
         }
     }
   }
+  std::reverse(binomial_params.begin(), binomial_params.end());
 
   std::cout << "execution_mode,distribution,N,p,\
 generation_size" << std::endl;
