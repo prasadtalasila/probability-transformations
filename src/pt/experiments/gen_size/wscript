@@ -1,0 +1,19 @@
+def build(bld):
+    bld.objects(source='calculator.cpp',
+                target='calculator',
+                lib=['gmp'],
+                includes=['include/'],
+                use=['aloha_includes', 'pt_includes']
+    )
+    bld.objects(source='calculator_cd.cpp',
+                target='calculator_cd',
+                lib=['gmp'],
+                includes=['include/'],
+                use=['aloha_includes', 'pt_includes']
+    )
+    bld.objects(source='calculator_gd.cpp',
+                target='calculator_gd',
+                lib=['gmp'],
+                includes=['include/'],
+                use=['aloha_includes', 'pt_includes']
+    )

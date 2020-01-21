@@ -34,14 +34,16 @@ def build(bld):
         linkflags=['-pthread'],
         use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
         )
+    bld.recurse('gen_size')
 
 def test(ctx):
     print(os.getcwd())
     utils.exec_command(ctx,
       './build/test/pt/unit_test/experiments/generation_size_test')
-    #utils.exec_command(ctx,
-    #  './build/test/pt/unit_test/experiments/single_experiment_test')
-    #utils.exec_command(ctx,
-    #  './build/test/pt/unit_test/experiments/range_experiment_test')
-    #utils.exec_command(ctx,
-    #  './build/test/pt/unit_test/experiments/util_test')
+    utils.exec_command(ctx,
+      './build/test/pt/unit_test/experiments/single_experiment_test')
+    utils.exec_command(ctx,
+      './build/test/pt/unit_test/experiments/range_experiment_test')
+    utils.exec_command(ctx,
+      './build/test/pt/unit_test/experiments/util_test')
+    ctx.recurse('gen_size')

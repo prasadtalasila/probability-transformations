@@ -1,0 +1,27 @@
+import os
+from scripts.waf import utils
+
+def build(bld):
+    bld(features='cxx cxxprogram',
+        source='calculator_cd_test.cpp',
+        target='calculator_cd_test',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
+        )
+    bld(features='cxx cxxprogram',
+        source='calculator_gd_test.cpp',
+        target='calculator_gd_test',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
+        )
+
+def test(ctx):
+    print(os.getcwd())
+    utils.exec_command(ctx,
+      './build/test/pt/unit_test/experiments/gen_size/calculator_cd_test')
+    utils.exec_command(ctx,
+      './build/test/pt/unit_test/experiments/gen_size/calculator_gd_test')

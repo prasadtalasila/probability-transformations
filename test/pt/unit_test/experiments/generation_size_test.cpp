@@ -90,13 +90,13 @@ TEST(generation_size_cg_classic, binomial) {
 TEST(generation_size_cg_classic, geometric) {
   std::vector<std::reference_wrapper<
   pt::generators::std::Distribution>> gen;
-  pt::generators::std::GeometricDist geom {0, (float) std::pow(10,-3)};
+  pt::generators::std::GeometricDist geom {0, (float) std::pow(10,-1)};
   gen.push_back(geom);
 
   pt::experiments::range_experiment range_experiment {gen};
 
   ASSERT_GE(generation_size_cg_classic(range_experiment),
-    (unsigned long long int) 9*std::pow(10,5));
+    (unsigned long long int) 8000);
 }
 
 TEST(generation_size_cg_classic, increment) {
