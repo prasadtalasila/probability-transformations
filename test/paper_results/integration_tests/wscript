@@ -1,0 +1,17 @@
+import os
+from scripts.waf import utils
+
+def build(bld):
+    bld(features='cxx cxxprogram',
+        source='gr_wrapper_test.cpp',
+        target='gr_wrapper_test',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['paper_results_includes', 'pt_includes', 'gtest', 'gtest_main']
+        )
+
+def test(ctx):
+    print(os.getcwd())
+    utils.exec_command(ctx,
+      './build/test/paper_results/integration_tests/gr_wrapper_test')

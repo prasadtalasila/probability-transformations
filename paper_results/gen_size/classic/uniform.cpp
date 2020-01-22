@@ -7,20 +7,6 @@
 #include "pt/generators/std/uniform.cpp"
 
 int main() {
-  /*
-  m = block size in bytes
-  Smd = meta data of a file in bytes
-  Si = size of index (a positive integer)
-  Sdt = size of deduplication table (a positive integer)
-  f = number of files
-  CG = compression gain of the classic deduplication
-  int m = 1024;
-  int Smd = 40;
-  int Si = 2;
-  int Sdt;
-  int f=1;
-  float CG = 100;
-  */
 
   std::vector<unsigned int> Maxv;
   Maxv.push_back(std::pow(10,6));
@@ -31,7 +17,7 @@ int main() {
     }
   }
   std::reverse(Maxv.begin(), Maxv.end());
-  std::cout << "execution_mode,distribution,distribution_parameters,\
+  std::cout << "execution_mode,distribution,min,max,\
 generation_size" << std::endl;
 
   unsigned int min = 0;

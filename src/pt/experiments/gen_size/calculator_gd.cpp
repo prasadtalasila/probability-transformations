@@ -11,11 +11,11 @@ float pt::experiments::gen_size::calculator_gd::compression_gain(
   unsigned long long Nblocks, int Sdt) {
   auto CG = pt::experiments::compression_gain_gd(m, Smd, Nblocks,
     Spi, Sp, Sd, Sdt, f);
-
+  /*
   std::cout << "generalized: m=" << m << ",Smd=" << Smd
     << ",Nblocks=" << Nblocks << ",Spi=" << Spi
     << ",Sp=" << Sp << ",Sd=" << Sd << ",Sdt=" << Sdt << ",f=" << f
     << ",CG="<< CG << std::endl;
-
+  */
   return CG;
 }

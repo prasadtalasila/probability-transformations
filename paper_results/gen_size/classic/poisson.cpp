@@ -6,20 +6,6 @@
 #include "pt/generators/std/poisson.cpp"
 
 int main() {
-  /*
-  m = block size in bytes
-  Smd = meta data of a file in bytes
-  Si = size of index (a positive integer)
-  Sdt = size of deduplication table (a positive integer)
-  f = number of files
-  CG = compression gain of the classic deduplication
-  int m = 1024;
-  int Smd = 40;
-  int Si = 2;
-  int Sdt;
-  int f=1;
-  float CG = 100;
-  */
 
   std::vector<unsigned int> pv;
   for (unsigned int lambda = 1; lambda <= 10; lambda++) {

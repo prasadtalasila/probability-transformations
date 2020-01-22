@@ -1,0 +1,8 @@
+import os
+from scripts.waf import utils
+
+def build(bld):
+    bld.recurse('integration_tests')
+
+def test(ctx):
+    ctx.recurse('integration_tests')

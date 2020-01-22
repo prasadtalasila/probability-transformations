@@ -1,0 +1,41 @@
+from scripts.waf import utils
+
+def build(bld):
+    bld(features='cxx cxxprogram',
+        source='binomial.cpp',
+        target='binomial',
+        includes=['include/', '../'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['pt_includes', 'paper_results_includes']
+        )
+    bld(features='cxx cxxprogram',
+        source='geom.cpp',
+        target='geom',
+        includes=['include/', '../'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['pt_includes', 'paper_results_includes']
+        )
+    bld(features='cxx cxxprogram',
+        source='poisson.cpp',
+        target='poisson',
+        includes=['include/', '../'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['pt_includes', 'paper_results_includes']
+        )
+    bld(features='cxx cxxprogram',
+        source='uniform.cpp',
+        target='uniform',
+        includes=['include/', '../'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['pt_includes', 'paper_results_includes']
+        )
+
+def paper_results(ctx):
+    utils.exec_command(ctx, './build/paper_results/gen_size/gr/binomial')
+    utils.exec_command(ctx, './build/paper_results/gen_size/gr/geom')
+    utils.exec_command(ctx, './build/paper_results/gen_size/gr/poisson')
+    utils.exec_command(ctx, './build/paper_results/gen_size/gr/uniform')
