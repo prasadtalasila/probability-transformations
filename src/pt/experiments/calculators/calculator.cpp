@@ -4,7 +4,7 @@
 
 #include "calculator.hpp"
 
-pt::experiments::gen_size::calculator::calculator(
+pt::experiments::calculators::calculator::calculator(
   pt::experiments::range_experiment& range_experiment) :
   range_experiment(range_experiment) { }
 
@@ -15,7 +15,7 @@ This is the correct behavior.
 However, for distributions like "incremental" that have inverse
 relationship between compression gain and Nblocks.
 */
-unsigned long long int pt::experiments::gen_size::calculator::blocks (
+unsigned long long int pt::experiments::calculators::calculator::blocks (
   float CG) {
   //empty tables of range experiment
   range_experiment.set_tables(pt::dedup::Table {});
@@ -32,7 +32,7 @@ experiments which produce non-constant and non-decreasing
 deduplication tables.
 For this reason, this method can't be used on constant distribution.
 */
-unsigned int pt::experiments::gen_size::calculator::table_size(
+unsigned int pt::experiments::calculators::calculator::table_size(
   unsigned int table_size_limit,
   unsigned long long int Nblocks_limit) {
 
@@ -57,7 +57,7 @@ the given Nblocks_limit");
 
 //private methods
 //iterate over the experiment to estimate the number of blocks
-unsigned long long int pt::experiments::gen_size::calculator::iterate_blocks(
+unsigned long long int pt::experiments::calculators::calculator::iterate_blocks(
   float CG, unsigned int threads) {
 
   unsigned long long int Nblocks_est, Nblocks_est_tmp;
@@ -90,7 +90,7 @@ unsigned long long int pt::experiments::gen_size::calculator::iterate_blocks(
 
 //iterate over the experiment to estimate the number of blocks
 std::pair<unsigned long long int, unsigned int>
-  pt::experiments::gen_size::calculator::iterate_table(
+  pt::experiments::calculators::calculator::iterate_table(
     unsigned int table_size_limit, unsigned long long int Nblocks_limit,
     unsigned int threads) {
 

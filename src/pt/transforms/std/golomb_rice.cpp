@@ -3,7 +3,7 @@ Golomb Rice transformation function
 */
 #include <utility>
 
-#include "pt/transforms/transformer.cpp"
+#include "pt/transforms/transformer.hpp"
 
 namespace pt {
   namespace transforms {

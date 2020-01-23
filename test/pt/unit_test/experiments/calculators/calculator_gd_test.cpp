@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "pt/experiments/gen_size/calculator_gd.cpp"
+#include "pt/experiments/calculators/calculator_gd.cpp"
 
 //TODO: change the generators to those of generalized deduplication
 
@@ -14,7 +14,7 @@ TEST(calculator_gd, create) {
   gen.push_back(binomial);
   pt::experiments::range_experiment range_experiment {gen};
 
-  pt::experiments::gen_size::calculator_gd calc_gd
+  pt::experiments::calculators::calculator_gd calc_gd
     {range_experiment};
   ASSERT_NE(&calc_gd, nullptr);
 }
@@ -25,7 +25,7 @@ TEST(calculator_gd, compression_gain_binomial) {
   gen.push_back(binomial);
   pt::experiments::range_experiment range_experiment {gen};
 
-  pt::experiments::gen_size::calculator_gd calc_gd
+  pt::experiments::calculators::calculator_gd calc_gd
     {range_experiment};
   ASSERT_GE(calc_gd.blocks(), (unsigned long long int)4400);
 }
@@ -37,7 +37,7 @@ TEST(calculator_gd, compression_gain_geometric) {
   gen.push_back(geom);
 
   pt::experiments::range_experiment range_experiment {gen};
-  pt::experiments::gen_size::calculator_gd calc_gd {range_experiment};
+  pt::experiments::calculators::calculator_gd calc_gd {range_experiment};
 
   ASSERT_GE(calc_gd.blocks(), (unsigned long long int) 8000);
 }
@@ -49,7 +49,7 @@ TEST(calculator_gd, compression_gain_increment) {
   gen.push_back(increment_dist);
 
   pt::experiments::range_experiment range_experiment {gen};
-  pt::experiments::gen_size::calculator_gd calc_gd {range_experiment};
+  pt::experiments::calculators::calculator_gd calc_gd {range_experiment};
 
   ASSERT_GE(calc_gd.blocks(1), (unsigned long long int) 0);
 }

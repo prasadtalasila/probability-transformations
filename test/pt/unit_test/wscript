@@ -1,4 +1,15 @@
+import os
+from scripts.waf import utils
+
 def build(bld):
+    bld(features='cxx cxxprogram',
+        source='utilTest.cpp',
+        target='utilTest',
+        includes=['include/', '../'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['pt_includes', 'gtest', 'gtest_main']
+    )
     bld.recurse('dedup')
     bld.recurse('experiments')
     bld.recurse('generators/block')
@@ -6,6 +17,8 @@ def build(bld):
     bld.recurse('transforms/std')
 
 def test(ctx):
+    print(os.getcwd())
+    utils.exec_command(ctx, './build/test/pt/unit_test/utilTest')
     ctx.recurse('dedup')
     ctx.recurse('experiments')
     ctx.recurse('generators/block')

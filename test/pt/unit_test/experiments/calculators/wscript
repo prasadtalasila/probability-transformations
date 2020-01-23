@@ -18,10 +18,20 @@ def build(bld):
         linkflags=['-pthread'],
         use = ['pt_includes', 'gtest', 'gtest_main']
         )
+    bld(features='cxx cxxprogram',
+        source='util_test.cpp',
+        target='util_test',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['pt_includes', 'gtest', 'gtest_main']
+        )
 
 def test(ctx):
     print(os.getcwd())
     utils.exec_command(ctx,
-      './build/test/pt/unit_test/experiments/gen_size/calculator_cd_test')
+      './build/test/pt/unit_test/experiments/calculators/calculator_cd_test')
     utils.exec_command(ctx,
-      './build/test/pt/unit_test/experiments/gen_size/calculator_gd_test')
+      './build/test/pt/unit_test/experiments/calculators/calculator_gd_test')
+    utils.exec_command(ctx,
+      './build/test/pt/unit_test/experiments/calculators/util_test')

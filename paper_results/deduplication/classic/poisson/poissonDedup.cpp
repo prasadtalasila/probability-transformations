@@ -6,8 +6,8 @@ Deduplication of input following the geometric distribution.
 #include <random>
 #include <aloha/aloha.hpp>
 
-#include "util.hpp"
-#include "pt/experiments/util.hpp"
+#include "pt/util.hpp"
+#include "pt/experiments/calculators/util.hpp"
 #include "pt/dedup/table.cpp"
 #include "pt/generators/std/poisson.cpp"
 
@@ -71,7 +71,7 @@ void multiple_experiments() {
           pdf_vector.resize(40);
 
         snprintf(str, 100, "%u,%u,%llu,", seed, lambda, Nblocks);
-        std::string pdf_string = stringify_vector(pdf_vector);
+        std::string pdf_string = pt::stringify_vector(pdf_vector);
         pdf_string.insert(0, str);
         poissonLog.data(pdf_string);
 
@@ -81,17 +81,18 @@ void multiple_experiments() {
           pdf_vector.resize(40);
 
         snprintf(str, 100, "%u,%u,%llu,", seed, lambda, Nblocks);
-        pdf_string = stringify_vector(pdf_vector);
+        pdf_string = pt::stringify_vector(pdf_vector);
         pdf_string.insert(0, str);
         pdfLog.data(pdf_string);
 
         Sdt = dedupTable.entries();
-        CGd = pt::experiments::compression_gain(m, Smd, Nblocks, Si, Sdt, f);
+        CGd = pt::experiments::calculators::compression_gain(
+          m, Smd, Nblocks, Si, Sdt, f);
         snprintf(str, 100, "%u,%u,%llu,%u,%f", seed, lambda, Nblocks, Sdt, CGd);
         dataLog.data(str);
       }
     }
-    increment = std::pow(10, digits(Nblocks)-1);
+    increment = std::pow(10, pt::digits(Nblocks)-1);
   }
 }
 

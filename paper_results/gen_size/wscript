@@ -1,0 +1,9 @@
+from scripts.waf import utils
+
+def build(bld):
+    bld.recurse('classic')
+    bld.recurse('gr')
+
+def paper_results(ctx):
+    ctx.recurse('classic')
+    ctx.recurse('gr')

@@ -2,11 +2,11 @@
 
 #include "pt/dedup/table.cpp"
 #include "pt/experiments/range_experiment.cpp"
-#include "util.hpp"
+#include "pt/util.hpp"
 
 namespace pt {
   namespace experiments {
-    namespace gen_size {
+    namespace calculators {
       class calculator {
         public:
           calculator(pt::experiments::range_experiment& range_experiment);

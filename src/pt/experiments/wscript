@@ -11,4 +11,4 @@ def build(bld):
                 includes=['include/'],
                 use=['pt_includes']
     )
-    bld.recurse('gen_size')
+    bld.recurse('calculators')

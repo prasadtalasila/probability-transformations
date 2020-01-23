@@ -37,7 +37,7 @@ int main() {
         }
       }
     }
-    increment = std::pow(10, digits(Nblocks)-1);
+    increment = std::pow(10, pt::digits(Nblocks)-1);
   }
 
   return 0;

@@ -3,7 +3,7 @@
 #include <stdexcept>
 
 #include "pt/dedup/table.cpp"
-#include "util.hpp"
+#include "pt/util.hpp"
 
 TEST(Table, EmptyTableTest) {
   pt::dedup::Table dedupTable;

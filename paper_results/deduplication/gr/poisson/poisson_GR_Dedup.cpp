@@ -6,8 +6,8 @@ Deduplication of input following the uniform distribution using Golomb Rice tran
 #include <random>
 #include <aloha/aloha.hpp>
 
-#include "util.hpp"
-#include "pt/experiments/util.hpp"
+#include "pt/util.hpp"
+#include "pt/experiments/calculators/util.hpp"
 #include "pt/dedup/table.cpp"
 #include "pt/generators/std/poisson.cpp"
 #include "pt/transforms/std/golomb_rice.cpp"
@@ -70,18 +70,18 @@ void multiple_experiments() {
           pdf_vector.resize(1200);
 
         snprintf(str, 100, "%u,%u,%llu,", seed, lambda, Nblocks);
-        std::string pdf_string = stringify_vector(pdf_vector);
+        std::string pdf_string = pt::stringify_vector(pdf_vector);
         pdf_string.insert(0, str);
         pdfLog.data(pdf_string);
 
         Sgdt = dedupTable.entries();
-        CGgd = pt::experiments::compression_gain_gd(m, Smd, Nblocks,
-                                              Spi, Sp, Sd, Sgdt, f);
+        CGgd = pt::experiments::calculators::compression_gain_gd(
+          m, Smd, Nblocks, Spi, Sp, Sd, Sgdt, f);
         snprintf(str, 100, "%u,%u,%llu,%u,%f", seed, lambda, Nblocks, Sgdt, CGgd);
         dataLog.data(str);
       }
     }
-    increment = std::pow(10, digits(Nblocks)-1);
+    increment = std::pow(10, pt::digits(Nblocks)-1);
   }
 }
 

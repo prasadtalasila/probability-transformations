@@ -1,16 +1,12 @@
-#include <list>
-#include <vector>
+#include <iostream>
 
 #include "gr_wrapper.cpp"
-#include "pt/experiments/gen_size/calculator_gd.cpp"
+#include "parameters.hpp"
+#include "pt/experiments/calculators/calculator_gd.cpp"
 #include "pt/generators/std/poisson.cpp"
 
 int main() {
-
-  std::vector<unsigned int> pv;
-  for (unsigned int lambda = 1; lambda <= 10; lambda++) {
-    pv.push_back(lambda);
-  }
+  auto pv = poisson_parameters();
 
   std::cout << "execution_mode,distribution,lambda,\
 generation_size" << std::endl;
@@ -26,7 +22,7 @@ generation_size" << std::endl;
           gen;
       gen.push_back(gr_wrapper);
       pt::experiments::range_experiment range_experiment {gen};
-      pt::experiments::gen_size::calculator_gd calc_gd {range_experiment};
+      pt::experiments::calculators::calculator_gd calc_gd {range_experiment};
 
 
       std::cout << "sequential,poisson," << *pv_itr << ","

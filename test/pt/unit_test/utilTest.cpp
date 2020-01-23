@@ -3,11 +3,11 @@
 //#include <cstdio>
 #include <stdio.h>
 
-#include "util.hpp"
+#include "pt/util.hpp"
 
 TEST(UtilTest, DigitsTest) {
-  ASSERT_EQ(digits(5), 1);
-  ASSERT_EQ(digits(500), 3);
+  ASSERT_EQ(pt::digits(5), 1);
+  ASSERT_EQ(pt::digits(500), 3);
 }
 
 TEST(UtilTest, TruncateTest) {
@@ -15,13 +15,13 @@ TEST(UtilTest, TruncateTest) {
   std::ostringstream ss;
 
   str_expected.assign("0.01");
-  ss << truncate_n_digits(0.014568, 1);
+  ss << pt::truncate_n_digits(0.014568, 1);
   str_out.assign(ss.str());
   ASSERT_EQ(str_out, str_expected);
 
   str_expected.assign("0.246");
   ss.str("");   //clear ostringstream
-  ss << truncate_n_digits(0.24678, 3);
+  ss << pt::truncate_n_digits(0.24678, 3);
   str_out.assign(ss.str());
   ASSERT_EQ(str_out, str_expected);
 }
@@ -33,6 +33,6 @@ TEST(UtilTest, StringifyTest) {
   v.insert(v.end(), 0.1);
   v.insert(v.end(), 0.2);
 
-  std::string str = stringify_vector(v);
+  std::string str = pt::stringify_vector(v);
   ASSERT_EQ(str, oss.str());
 }

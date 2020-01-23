@@ -1,7 +1,7 @@
 #include <math.h>
 #include <gtest/gtest.h>
 
-#include "pt/experiments/util.hpp"
+#include "pt/experiments/calculators/util.hpp"
 
 TEST(util, compression_gain) {
   int m = 1024;
@@ -12,7 +12,7 @@ TEST(util, compression_gain) {
   int f=1;
   double CGd;
 
-  CGd = pt::experiments::compression_gain(m, Smd, N, Si, Sdt, f);
+  CGd = pt::experiments::calculators::compression_gain(m, Smd, N, Si, Sdt, f);
   ASSERT_NEAR(CGd, 142.823, 0.5);
 }
 
@@ -27,8 +27,8 @@ TEST(util, compression_gain_gd) {
   int f=1;
   double CGgd;
 
-  CGgd = pt::experiments::compression_gain_gd(m, Smd, N,
-                                        Spi, Sp, Sd, Sgdt, f);
+  CGgd = pt::experiments::calculators::compression_gain_gd(m, Smd, N,
+    Spi, Sp, Sd, Sgdt, f);
   ASSERT_NEAR(CGgd, 35.78, 0.5);
 }
 
@@ -41,7 +41,7 @@ TEST(util, compression_gain_long) {
   int f=1;
   double CGd;
 
-  CGd = pt::experiments::compression_gain(m, Smd, N, Si, Sdt, f);
+  CGd = pt::experiments::calculators::compression_gain(m, Smd, N, Si, Sdt, f);
   ASSERT_NEAR(CGd, 511.0797, 0.01);
 }
 
@@ -56,8 +56,8 @@ TEST(util, compression_gain_gd_long) {
   int f=1;
   double CGgd;
 
-  CGgd = pt::experiments::compression_gain_gd(m, Smd, N,
-                                        Spi, Sp, Sd, Sgdt, f);
+  CGgd = pt::experiments::calculators::compression_gain_gd(m, Smd, N,
+    Spi, Sp, Sd, Sgdt, f);
   ASSERT_NEAR(CGgd, 341.33, 0.01);
 }
 
@@ -70,7 +70,7 @@ TEST(util, table_size) {
   double CG = 100;
   int Sdt;
 
-  Sdt = pt::experiments::table_size(m, Smd, N, Si, CG, f);
+  Sdt = pt::experiments::calculators::table_size(m, Smd, N, Si, CG, f);
   ASSERT_EQ(Sdt, 8);
 }
 
@@ -85,6 +85,7 @@ TEST(util, table_size_gd) {
   double CGgd = 23.8;
   int Sgdt;
 
-  Sgdt = pt::experiments::table_size_gd(m, Smd, N, Spi, Sp, Sd, CGgd, f);
+  Sgdt = pt::experiments::calculators::table_size_gd(
+    m, Smd, N, Spi, Sp, Sd, CGgd, f);
   ASSERT_EQ(Sgdt, 381);
 }

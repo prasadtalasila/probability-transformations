@@ -8,7 +8,13 @@
 #include <string>
 #include <vector>
 
-int digits(unsigned int number) {
+namespace pt {
+  int digits(unsigned int number);
+  double truncate_n_digits(float x, int digits);
+  std::string stringify_vector(std::vector<float> v);
+  
+}
+int pt::digits(unsigned int number) {
   int digits = 0;
   while(number > 0) {
     number = number/10;
@@ -18,7 +24,7 @@ int digits(unsigned int number) {
 }
 
 //source: https://stackoverflow.com/questions/40618967/truncate-a-floating-point-number-to-the-leading-n-decimal-digits#40620511
-double truncate_n_digits(float x, int digits)
+double pt::truncate_n_digits(float x, int digits)
 {
     if (x==0 || !std::isfinite(x))
         return x;   // good idea stolen from Chux's answer :)
@@ -33,7 +39,7 @@ double truncate_n_digits(float x, int digits)
 }
 
 //source: https://stackoverflow.com/questions/8581832/converting-a-vectorint-to-string
-std::string stringify_vector(std::vector<float> v) {
+std::string pt::stringify_vector(std::vector<float> v) {
   std::string str;
   std::ostringstream oss;
 

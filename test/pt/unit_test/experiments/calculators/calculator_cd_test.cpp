@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "pt/experiments/gen_size/calculator_cd.cpp"
+#include "pt/experiments/calculators/calculator_cd.cpp"
 #include "pt/generators/std/binomial.cpp"
 #include "pt/generators/std/geom.cpp"
 #include "pt/generators/std/increment.cpp"
@@ -11,7 +11,7 @@ TEST(calculator_cd, create) {
   gen.push_back(binomial);
   pt::experiments::range_experiment range_experiment {gen};
 
-  pt::experiments::gen_size::calculator_cd calc_cd
+  pt::experiments::calculators::calculator_cd calc_cd
     {range_experiment};
   ASSERT_NE(&calc_cd, nullptr);
 }
@@ -23,7 +23,7 @@ TEST(calculator_table_size, insufficient_Nblocks_limit) {
   gen.push_back(binomial);
 
   pt::experiments::range_experiment range_experiment {gen};
-  pt::experiments::gen_size::calculator_cd calc_cd
+  pt::experiments::calculators::calculator_cd calc_cd
     {range_experiment};
 
   ASSERT_DEATH(calc_cd.table_size(15, 10),
@@ -39,7 +39,7 @@ TEST(calculator_table_size, small_table_with_incremental) {
   gen.push_back(increment_dist);
 
   pt::experiments::range_experiment range_experiment {gen};
-  pt::experiments::gen_size::calculator_cd calc_cd
+  pt::experiments::calculators::calculator_cd calc_cd
     {range_experiment};
 
   ASSERT_EQ(calc_cd.table_size(10, 100), (unsigned int) 10);
@@ -52,7 +52,7 @@ TEST(calculator_table_size, small_table_with_binomial) {
   gen.push_back(binomial);
 
   pt::experiments::range_experiment range_experiment {gen};
-  pt::experiments::gen_size::calculator_cd calc_cd
+  pt::experiments::calculators::calculator_cd calc_cd
     {range_experiment};
 
   ASSERT_GE(calc_cd.table_size(10, 100), (unsigned int) 10);
@@ -65,7 +65,7 @@ TEST(calculator_table_size, large_table_with_incremental) {
   gen.push_back(increment_dist);
 
   pt::experiments::range_experiment range_experiment {gen};
-  pt::experiments::gen_size::calculator_cd calc_cd
+  pt::experiments::calculators::calculator_cd calc_cd
     {range_experiment};
 
   ASSERT_GE(calc_cd.table_size(1000, std::pow(10,4)),
@@ -79,7 +79,7 @@ TEST(calculator_table_size, large_table_with_binomial) {
   gen.push_back(binomial);
 
   pt::experiments::range_experiment range_experiment {gen};
-  pt::experiments::gen_size::calculator_cd calc_cd
+  pt::experiments::calculators::calculator_cd calc_cd
     {range_experiment};
 
   ASSERT_GE(calc_cd.table_size(100, std::pow(10,6)),
@@ -92,7 +92,7 @@ TEST(calculator_cd, compression_gain_binomial) {
   gen.push_back(binomial);
   pt::experiments::range_experiment range_experiment {gen};
 
-  pt::experiments::gen_size::calculator_cd calc_cd
+  pt::experiments::calculators::calculator_cd calc_cd
     {range_experiment};
   ASSERT_GE(calc_cd.blocks(), (unsigned long long int)4400);
 }
@@ -104,7 +104,7 @@ TEST(calculator_cd, compression_gain_geometric) {
   gen.push_back(geom);
 
   pt::experiments::range_experiment range_experiment {gen};
-  pt::experiments::gen_size::calculator_cd calc_cd {range_experiment};
+  pt::experiments::calculators::calculator_cd calc_cd {range_experiment};
 
   ASSERT_GE(calc_cd.blocks(), (unsigned long long int) 8000);
 }
@@ -116,7 +116,7 @@ TEST(calculator_cd, compression_gain_increment) {
   gen.push_back(increment_dist);
 
   pt::experiments::range_experiment range_experiment {gen};
-  pt::experiments::gen_size::calculator_cd calc_cd {range_experiment};
+  pt::experiments::calculators::calculator_cd calc_cd {range_experiment};
 
   ASSERT_GE(calc_cd.blocks(1), (unsigned long long int) 0);
 }

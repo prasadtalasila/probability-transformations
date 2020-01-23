@@ -1,23 +1,12 @@
-#include <algorithm>
 #include <iostream>
-#include <list>
-#include <tuple>
-#include <vector>
 
 #include "gr_wrapper.cpp"
-#include "pt/experiments/gen_size/calculator_gd.cpp"
+#include "parameters.hpp"
+#include "pt/experiments/calculators/calculator_gd.cpp"
 #include "pt/generators/std/geom.cpp"
 
 int main() {
-
-  std::vector<float> pv;
-  for (auto scale = 5; scale > 0; scale--) {
-    for (auto prob = std::pow(10, -scale); prob < std::pow(10, 1-scale);
-      prob += std::pow(10, -scale)) {
-      pv.push_back(prob);
-    }
-  }
-  std::reverse(pv.begin(), pv.end());
+  auto pv = geom_parameters();
 
   std::cout << "execution_mode,distribution,p,generation_size" << std::endl;
   auto pv_itr = pv.begin();
@@ -32,7 +21,7 @@ int main() {
           gen;
       gen.push_back(gr_wrapper);
       pt::experiments::range_experiment range_experiment {gen};
-      pt::experiments::gen_size::calculator_gd calc_gd {range_experiment};
+      pt::experiments::calculators::calculator_gd calc_gd {range_experiment};
 
       std::cout << "sequential,geom," << *pv_itr << ","
         << calc_gd.blocks() << std::endl;

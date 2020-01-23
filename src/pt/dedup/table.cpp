@@ -3,7 +3,7 @@
 #include <utility>
 
 #include "dedup.hpp"
-#include "util.hpp"
+#include "pt/util.hpp"
 
 pt::dedup::Table::Table() { }
 

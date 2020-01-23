@@ -18,24 +18,12 @@ def build(bld):
         linkflags=['-pthread'],
         use = ['pt_includes', 'gtest', 'gtest_main']
         )
-    bld(features='cxx cxxprogram',
-        source='util_test.cpp',
-        target='util_test',
-        includes=['include/'],
-        libpath=['lib'],
-        linkflags=['-pthread'],
-        use = ['pt_includes', 'gtest', 'gtest_main']
-        )
-    bld.recurse('gen_size')
+    bld.recurse('calculators')
 
 def test(ctx):
     print(os.getcwd())
     utils.exec_command(ctx,
-      './build/test/pt/unit_test/experiments/generation_size_test')
-    utils.exec_command(ctx,
       './build/test/pt/unit_test/experiments/single_experiment_test')
     utils.exec_command(ctx,
       './build/test/pt/unit_test/experiments/range_experiment_test')
-    utils.exec_command(ctx,
-      './build/test/pt/unit_test/experiments/util_test')
-    ctx.recurse('gen_size')
+    ctx.recurse('calculators')

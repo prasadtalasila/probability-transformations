@@ -1,22 +1,13 @@
-#include <algorithm>
 #include <list>
-#include <vector>
 
 #include "gr_wrapper.cpp"
-#include "pt/experiments/gen_size/calculator_gd.cpp"
+#include "parameters.hpp"
+#include "pt/experiments/calculators/calculator_gd.cpp"
 #include "pt/generators/std/uniform.cpp"
 
 int main() {
+  auto Maxv = uniform_parameters();
 
-  std::vector<unsigned int> Maxv;
-  Maxv.push_back(std::pow(10,6));
-  for (auto scale = 5; scale >= 1; scale = scale - 1) {
-    for (unsigned int max = std::pow(10, scale); max < std::pow(10, scale+1);
-      max += std::pow(10, scale)) {
-      Maxv.push_back(max);
-    }
-  }
-  std::reverse(Maxv.begin(), Maxv.end());
   std::cout << "execution_mode,distribution,min,max,\
 generation_size" << std::endl;
 
@@ -33,7 +24,7 @@ generation_size" << std::endl;
           gen;
       gen.push_back(gr_wrapper);
       pt::experiments::range_experiment range_experiment {gen};
-      pt::experiments::gen_size::calculator_gd calc_gd {range_experiment};
+      pt::experiments::calculators::calculator_gd calc_gd {range_experiment};
 
       std::cout << "sequential,uniform,0," << *Maxv_itr << ","
         << calc_gd.blocks() << std::endl;

@@ -1,7 +1,2 @@
 def build(bld):
-    bld.objects(source='transformer.cpp',
-                target='transformer',
-                includes=['include/'],
-                use=['pt_includes']
-    )
     bld.recurse('std')
