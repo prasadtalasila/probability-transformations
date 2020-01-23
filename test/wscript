@@ -3,8 +3,8 @@ from scripts.waf import utils
 
 def build(bld):
     bld.recurse('paper_results')
-    #bld.recurse('pt')
+    bld.recurse('pt')
 
 def test(ctx):
     ctx.recurse('paper_results')
-    #ctx.recurse('pt')
+    ctx.recurse('pt')

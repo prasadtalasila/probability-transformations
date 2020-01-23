@@ -5,6 +5,17 @@
 #include "pt/generators/std/geom.cpp"
 #include "pt/generators/std/increment.cpp"
 
+TEST(calculator_cd, create) {
+  std::vector<std::reference_wrapper<pt::generators::std::Distribution>> gen;
+  pt::generators::std::BinomialDist binomial {0, 100, 0.5};
+  gen.push_back(binomial);
+  pt::experiments::range_experiment range_experiment {gen};
+
+  pt::experiments::gen_size::calculator_cd calc_cd
+    {range_experiment};
+  ASSERT_NE(&calc_cd, nullptr);
+}
+
 TEST(calculator_table_size, insufficient_Nblocks_limit) {
   std::vector<std::reference_wrapper<
   pt::generators::std::Distribution>> gen;
@@ -73,17 +84,6 @@ TEST(calculator_table_size, large_table_with_binomial) {
 
   ASSERT_GE(calc_cd.table_size(100, std::pow(10,6)),
     (unsigned int) 2000);
-}
-
-TEST(calculator_cd, create) {
-  std::vector<std::reference_wrapper<pt::generators::std::Distribution>> gen;
-  pt::generators::std::BinomialDist binomial {0, 100, 0.5};
-  gen.push_back(binomial);
-  pt::experiments::range_experiment range_experiment {gen};
-
-  pt::experiments::gen_size::calculator_cd calc_cd
-    {range_experiment};
-  ASSERT_NE(&calc_cd, nullptr);
 }
 
 TEST(calculator_cd, compression_gain_binomial) {

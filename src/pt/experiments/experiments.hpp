@@ -62,14 +62,5 @@ namespace pt {
         const unsigned long long int Nblocks);
       std::vector<pt::experiments::single_experiment> experiments;
     };
-
-    /*
-    returns the generation size, i.e., the number of blocks required to
-    produce the required compression gain.
-    */
-    unsigned long long int generation_size(
-      pt::experiments::range_experiment range_experiment,
-      unsigned int table_size_limit,
-      unsigned long long int Nblocks_limit);
   }
 }

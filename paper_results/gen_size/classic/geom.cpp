@@ -2,8 +2,7 @@
 #include <list>
 #include <vector>
 
-#include "pt/experiments/generation_size.cpp"
-#include "pt/experiments/util.hpp"
+#include "pt/experiments/gen_size/calculator_cd.cpp"
 #include "pt/generators/std/geom.cpp"
 
 int main() {
@@ -29,8 +28,9 @@ generation_size" << std::endl;
           gen;
       gen.push_back(geom);
       pt::experiments::range_experiment range_experiment {gen};
+      pt::experiments::gen_size::calculator_cd calc_cd {range_experiment};
       std::cout << "sequential,geom," << *pv_itr << ","
-        << generation_size_cg_classic(range_experiment) << std::endl;
+        << calc_cd.blocks() << std::endl;
     }
     */
 
@@ -45,8 +45,9 @@ generation_size" << std::endl;
       std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
         gen(dist_list.begin(), dist_list.end());
       pt::experiments::range_experiment range_experiment {gen};
+      pt::experiments::gen_size::calculator_cd calc_cd {range_experiment};
       std::cout << "concurrent,geom," << *pv_itr << ","
-        << generation_size_cg_classic(range_experiment) << std::endl;
+        << calc_cd.blocks() << std::endl;
     }
     pv_itr++;
   }

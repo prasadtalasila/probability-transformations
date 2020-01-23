@@ -3,14 +3,6 @@ from scripts.waf import utils
 
 def build(bld):
     bld(features='cxx cxxprogram',
-        source='generation_size_test.cpp',
-        target='generation_size_test',
-        includes=['include/'],
-        libpath=['lib'],
-        linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
-        )
-    bld(features='cxx cxxprogram',
         source='single_experiment_test.cpp',
         target='single_experiment_test',
         includes=['include/'],
