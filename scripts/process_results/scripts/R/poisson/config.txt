@@ -34,5 +34,9 @@ dedup type: CD, GD with GR
 input distribution: poisson with chunks = 10^4, 10^7
 poisson lambda parameters: p: 1 to 10
 
+Images: gen_size
+------
+dedup type: CD, GD with GR
+poisson parameters: lambda: 10 to 100
 
 

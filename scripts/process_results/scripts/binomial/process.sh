@@ -57,4 +57,7 @@ cp data/binomial/dedup_table_variations_classic_p.csv data/binomial/dedup_table_
 gawk 'NR > 1 { print $0}' data/binomial/dedup_table_variations_gr_p.csv >> data/binomial/dedup_table_variations_p.csv
 Rscript scripts/R/binomial/dedup_table_variations.R
 
+echo -e ">>>Producing generation size vs distribution parameters plots..."
+Rscript scripts/R/binomial/gen_size.R
+
 echo -e "\n"

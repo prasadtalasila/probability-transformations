@@ -38,3 +38,8 @@ input distribution: geometric with chunks = 10^4,
                     geometric with chunks = 10^7
 geometric parameters: p: 10^-5 to 1
 
+Images: gen_size
+------
+dedup type: CD, GD with GR
+geometric parameters: p: 10^-5 to 1
+

@@ -51,4 +51,7 @@ cp data/uniform/dedup_table_variations_classic.csv data/uniform/dedup_table_vari
 gawk 'NR > 1 { print $0}' data/uniform/dedup_table_variations_gr.csv >> data/uniform/dedup_table_variations.csv
 Rscript scripts/R/uniform/dedup_table_variations.R
 
+echo -e ">>>Producing generation size vs distribution parameter (p)..."
+Rscript scripts/R/uniform/gen_size.R
+
 echo -e "\n"

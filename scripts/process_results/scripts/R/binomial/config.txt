@@ -41,3 +41,9 @@ input distribution: binomial with chunks = 10^4,
                     binomial with chunks = 10^8
 binomial parameters: n: 1 to 10^6, p: 0.1 to 0.9
 
+
+Images: gen_size_n_ribbon, gen_size_p_ribbon
+------
+dedup type: CD, GD with GR
+binomial parameters: n: 1 to 10^6, p: 0.1 to 0.9
+

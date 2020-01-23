@@ -1,0 +1,77 @@
+dedup_type,execution_mode,distribution,min,max,generation_size
+CD,concurrent,uniform,0,90,11321
+CD,concurrent,uniform,0,80,10071
+CD,concurrent,uniform,0,70,8831
+CD,concurrent,uniform,0,60,7581
+CD,concurrent,uniform,0,50,6341
+CD,concurrent,uniform,0,40,5101
+CD,concurrent,uniform,0,30,3851
+CD,concurrent,uniform,0,20,2611
+CD,concurrent,uniform,0,10,1371
+CD,concurrent,uniform,0,900,112051
+CD,concurrent,uniform,0,800,99611
+CD,concurrent,uniform,0,700,87181
+CD,concurrent,uniform,0,600,74741
+CD,concurrent,uniform,0,500,62301
+CD,concurrent,uniform,0,400,49871
+CD,concurrent,uniform,0,300,37431
+CD,concurrent,uniform,0,200,25001
+CD,concurrent,uniform,0,100,12561
+CD,concurrent,uniform,0,9000,1119361
+CD,concurrent,uniform,0,8000,995001
+CD,concurrent,uniform,0,7000,870521
+CD,concurrent,uniform,0,6000,746161
+CD,concurrent,uniform,0,5000,621921
+CD,concurrent,uniform,0,4000,497561
+CD,concurrent,uniform,0,3000,373201
+CD,concurrent,uniform,0,2000,248841
+CD,concurrent,uniform,0,1000,124481
+CD,concurrent,uniform,0,90000,11192511
+CD,concurrent,uniform,0,80000,9948911
+CD,concurrent,uniform,0,70000,8705311
+CD,concurrent,uniform,0,60000,7461711
+CD,concurrent,uniform,0,50000,6218121
+CD,concurrent,uniform,0,40000,4974521
+CD,concurrent,uniform,0,30000,3730791
+CD,concurrent,uniform,0,20000,2487321
+CD,concurrent,uniform,0,10000,1243721
+GD with GR,sequential,uniform,0,90,146
+GD with GR,sequential,uniform,0,80,146
+GD with GR,sequential,uniform,0,70,146
+GD with GR,sequential,uniform,0,60,146
+GD with GR,sequential,uniform,0,50,146
+GD with GR,sequential,uniform,0,40,146
+GD with GR,sequential,uniform,0,30,146
+GD with GR,sequential,uniform,0,20,146
+GD with GR,sequential,uniform,0,10,146
+GD with GR,sequential,uniform,0,900,570
+GD with GR,sequential,uniform,0,800,570
+GD with GR,sequential,uniform,0,700,429
+GD with GR,sequential,uniform,0,600,429
+GD with GR,sequential,uniform,0,500,288
+GD with GR,sequential,uniform,0,400,288
+GD with GR,sequential,uniform,0,300,288
+GD with GR,sequential,uniform,0,200,146
+GD with GR,sequential,uniform,0,100,146
+GD with GR,sequential,uniform,0,9000,5094
+GD with GR,sequential,uniform,0,8000,4529
+GD with GR,sequential,uniform,0,7000,3963
+GD with GR,sequential,uniform,0,6000,3398
+GD with GR,sequential,uniform,0,5000,2832
+GD with GR,sequential,uniform,0,4000,2267
+GD with GR,sequential,uniform,0,3000,1701
+GD with GR,sequential,uniform,0,2000,1136
+GD with GR,sequential,uniform,0,1000,570
+GD with GR,sequential,uniform,0,90000,49769
+GD with GR,sequential,uniform,0,80000,44255
+GD with GR,sequential,uniform,0,70000,38742
+GD with GR,sequential,uniform,0,60000,33228
+GD with GR,sequential,uniform,0,50000,27714
+GD with GR,sequential,uniform,0,40000,22201
+GD with GR,sequential,uniform,0,30000,16687
+GD with GR,sequential,uniform,0,20000,11174
+GD with GR,sequential,uniform,0,10000,5660
+GD with GR,sequential,uniform,0,900000,497077
+GD with GR,sequential,uniform,0,800000,441800
+GD with GR,sequential,uniform,0,700000,386664
+GD with GR,sequential,uniform,0,600000,331387

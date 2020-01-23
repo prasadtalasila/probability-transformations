@@ -56,4 +56,7 @@ cp data/geom/dedup_table_variations_classic.csv data/geom/dedup_table_variations
 gawk 'NR > 1 { print $0}' data/geom/dedup_table_variations_gr.csv >> data/geom/dedup_table_variations.csv
 Rscript scripts/R/geom/dedup_table_variations.R
 
+echo -e ">>>Producing generation size vs distribution parameter (p)..."
+Rscript scripts/R/geom/gen_size.R
+
 echo -e "\n"

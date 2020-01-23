@@ -40,4 +40,9 @@ input distribution: uniform with p = 10^-5 to 0.1
 Number of input chunks = 10^4, 10^7
 
 
+Images: gen_size
+------
+dedup type: CD, GD with GR
+input distribution: uniform with p = 10^-6 to 0.1
+
 

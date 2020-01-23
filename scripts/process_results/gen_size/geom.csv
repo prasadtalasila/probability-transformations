@@ -1,0 +1,94 @@
+dedup_type,execution_mode,distribution,p,generation_size
+CD,concurrent,geom,1,121
+CD,concurrent,geom,0.9,501
+CD,concurrent,geom,0.8,741
+CD,concurrent,geom,0.7,871
+CD,concurrent,geom,0.6,1121
+CD,concurrent,geom,0.5,1241
+CD,concurrent,geom,0.4,1861
+CD,concurrent,geom,0.3,2611
+CD,concurrent,geom,0.2,4101
+CD,concurrent,geom,0.1,9081
+CD,concurrent,geom,0.1,9081
+CD,concurrent,geom,0.09,10201
+CD,concurrent,geom,0.08,10691
+CD,concurrent,geom,0.07,12681
+CD,concurrent,geom,0.06,15171
+CD,concurrent,geom,0.05,18401
+CD,concurrent,geom,0.04,23011
+CD,concurrent,geom,0.03,31211
+CD,concurrent,geom,0.02,46631
+CD,concurrent,geom,0.01,92031
+CD,concurrent,geom,0.009,101601
+CD,concurrent,geom,0.008,114531
+CD,concurrent,geom,0.007,131201
+CD,concurrent,geom,0.006,152461
+CD,concurrent,geom,0.005,183061
+CD,concurrent,geom,0.004,229821
+CD,concurrent,geom,0.003,304681
+CD,concurrent,geom,0.002,456281
+CD,concurrent,geom,0.001,912551
+CD,concurrent,geom,0.0009,1013031
+CD,concurrent,geom,0.0008,1143741
+CD,concurrent,geom,0.0007,1307521
+CD,concurrent,geom,0.0006,1526641
+CD,concurrent,geom,0.0005,1836051
+CD,concurrent,geom,0.0004,2302021
+CD,concurrent,geom,0.0003,3059621
+CD,concurrent,geom,0.0002,4593111
+CD,concurrent,geom,0.0001,9201761
+CD,concurrent,geom,0.00009,10217531
+CD,concurrent,geom,0.00008,11499061
+CD,concurrent,geom,0.00007,13127671
+CD,concurrent,geom,0.00006,15323501
+CD,concurrent,geom,0.00005,18376531
+CD,concurrent,geom,0.00004,22990781
+CD,concurrent,geom,0.00003,30636301
+CD,concurrent,geom,0.00002,45962041
+GD with GR,sequential,geom,1,146
+GD with GR,sequential,geom,0.9,146
+GD with GR,sequential,geom,0.8,146
+GD with GR,sequential,geom,0.7,146
+GD with GR,sequential,geom,0.6,146
+GD with GR,sequential,geom,0.5,146
+GD with GR,sequential,geom,0.4,146
+GD with GR,sequential,geom,0.3,146
+GD with GR,sequential,geom,0.2,146
+GD with GR,sequential,geom,0.1,146
+GD with GR,sequential,geom,0.1,146
+GD with GR,sequential,geom,0.09,146
+GD with GR,sequential,geom,0.08,146
+GD with GR,sequential,geom,0.07,146
+GD with GR,sequential,geom,0.06,146
+GD with GR,sequential,geom,0.05,146
+GD with GR,sequential,geom,0.04,146
+GD with GR,sequential,geom,0.03,146
+GD with GR,sequential,geom,0.02,146
+GD with GR,sequential,geom,0.01,429
+GD with GR,sequential,geom,0.009,570
+GD with GR,sequential,geom,0.008,570
+GD with GR,sequential,geom,0.007,712
+GD with GR,sequential,geom,0.006,853
+GD with GR,sequential,geom,0.005,995
+GD with GR,sequential,geom,0.004,995
+GD with GR,sequential,geom,0.003,1419
+GD with GR,sequential,geom,0.002,2267
+GD with GR,sequential,geom,0.001,4246
+GD with GR,sequential,geom,0.0009,4953
+GD with GR,sequential,geom,0.0008,5236
+GD with GR,sequential,geom,0.0007,6084
+GD with GR,sequential,geom,0.0006,7074
+GD with GR,sequential,geom,0.0005,8063
+GD with GR,sequential,geom,0.0004,10467
+GD with GR,sequential,geom,0.0003,14142
+GD with GR,sequential,geom,0.0002,21353
+GD with GR,sequential,geom,0.0001,41004
+GD with GR,sequential,geom,0.00009,45669
+GD with GR,sequential,geom,0.00008,51465
+GD with GR,sequential,geom,0.00007,59806
+GD with GR,sequential,geom,0.00006,68713
+GD with GR,sequential,geom,0.00005,83557
+GD with GR,sequential,geom,0.00004,104198
+GD with GR,sequential,geom,0.00003,138552
+GD with GR,sequential,geom,0.00002,206553
+GD with GR,sequential,geom,0.00001,416211
