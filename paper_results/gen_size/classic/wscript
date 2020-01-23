@@ -7,7 +7,7 @@ def build(bld):
         includes=['include/', '../'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'paper_results_includes']
+        use = ['pt_includes', 'paper_results_includes']
         )
     bld(features='cxx cxxprogram',
         source='geom.cpp',
@@ -15,7 +15,7 @@ def build(bld):
         includes=['include/', '../'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'paper_results_includes']
+        use = ['pt_includes', 'paper_results_includes']
         )
     bld(features='cxx cxxprogram',
         source='poisson.cpp',
@@ -23,7 +23,7 @@ def build(bld):
         includes=['include/', '../'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'paper_results_includes']
+        use = ['pt_includes', 'paper_results_includes']
         )
     bld(features='cxx cxxprogram',
         source='uniform.cpp',
@@ -31,7 +31,7 @@ def build(bld):
         includes=['include/', '../'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'paper_results_includes']
+        use = ['pt_includes', 'paper_results_includes']
         )
 
 def paper_results(ctx):

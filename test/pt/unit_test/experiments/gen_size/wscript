@@ -8,7 +8,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
+        use = ['pt_includes', 'gtest', 'gtest_main']
         )
     bld(features='cxx cxxprogram',
         source='calculator_gd_test.cpp',
@@ -16,7 +16,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
+        use = ['pt_includes', 'gtest', 'gtest_main']
         )
 
 def test(ctx):

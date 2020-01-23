@@ -3,12 +3,12 @@ def build(bld):
                 target='single_experiment',
                 lib=['gmp'],
                 includes=['include/'],
-                use=['aloha_includes', 'pt_includes']
+                use=['pt_includes']
     )
     bld.objects(source='range_experiment.cpp',
                 target='range_experiment',
                 lib=['gmp'],
                 includes=['include/'],
-                use=['aloha_includes', 'pt_includes']
+                use=['pt_includes']
     )
     bld.recurse('gen_size')

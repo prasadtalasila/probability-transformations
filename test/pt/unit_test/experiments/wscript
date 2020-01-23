@@ -8,7 +8,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
+        use = ['pt_includes', 'gtest', 'gtest_main']
         )
     bld(features='cxx cxxprogram',
         source='range_experiment_test.cpp',
@@ -16,7 +16,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
+        use = ['pt_includes', 'gtest', 'gtest_main']
         )
     bld(features='cxx cxxprogram',
         source='util_test.cpp',
@@ -24,7 +24,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
+        use = ['pt_includes', 'gtest', 'gtest_main']
         )
     bld.recurse('gen_size')
 

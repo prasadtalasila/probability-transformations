@@ -8,7 +8,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
+        use = ['pt_includes', 'gtest', 'gtest_main']
         )
     bld(features='cxx cxxprogram',
         source='const_test.cpp',
@@ -16,7 +16,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
+        use = ['pt_includes', 'gtest', 'gtest_main']
         )
     bld(features='cxx cxxprogram',
         source='geomTest.cpp',
@@ -24,7 +24,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
+        use = ['pt_includes', 'gtest', 'gtest_main']
         )
     bld(features='cxx cxxprogram',
         source='increment_test.cpp',
@@ -32,7 +32,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
+        use = ['pt_includes', 'gtest', 'gtest_main']
         )
     bld(features='cxx cxxprogram',
         source='log_test.cpp',
@@ -40,7 +40,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
+        use = ['pt_includes', 'gtest', 'gtest_main']
         )
     bld(features='cxx cxxprogram',
         source='poissonTest.cpp',
@@ -48,7 +48,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
+        use = ['pt_includes', 'gtest', 'gtest_main']
         )
     bld(features='cxx cxxprogram',
         source='uniformTest.cpp',
@@ -56,7 +56,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'gtest', 'gtest_main']
+        use = ['pt_includes', 'gtest', 'gtest_main']
         )
 
 def test(ctx):

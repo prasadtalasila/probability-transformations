@@ -3,5 +3,5 @@ def build(bld):
                 target='prbg',
                 lib=['gmp'],
                 includes=['include/'],
-                use=['aloha_includes', 'pt_includes']
+                use=['pt_includes']
     )

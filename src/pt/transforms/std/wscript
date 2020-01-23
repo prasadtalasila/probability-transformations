@@ -2,5 +2,5 @@ def build(bld):
     bld.objects(source='golomb_rice.cpp',
                 target='golomb_rice',
                 includes=['include/'],
-                use=['aloha_includes', 'pt_includes']
+                use=['pt_includes']
     )

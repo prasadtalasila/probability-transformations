@@ -2,5 +2,5 @@ def build(bld):
     bld.objects(source='table.cpp',
                 target='table',
                 includes=['include/'],
-                use=['aloha_includes', 'pt_includes']
+                use=['pt_includes']
     )
