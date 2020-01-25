@@ -1,5 +1,6 @@
 #include <cmath>
 #include <functional>
+# include <list>
 #include <tuple>
 #include <utility>
 
@@ -193,6 +194,72 @@ TEST(range_experiment, run_many_thread_many_blocks) {
     ASSERT_EQ(freq_actual, Nblocks);
     itr2++;
   }
+}
+
+TEST(range_experiment, invalid_thread_request) {
+  std::vector<std::reference_wrapper<pt::generators::std::Distribution>> gen;
+  pt::generators::std::increment_distribution increment_dist {1};
+  unsigned int thread_count = 10;
+  unsigned long long int Nblocks = 1;
+  for (unsigned int i = 1; i <= thread_count; i++) {
+    increment_dist = pt::generators::std::increment_distribution {i};
+    gen.push_back(increment_dist);
+  }
+
+  pt::experiments::range_experiment range_experiment {gen};
+
+  unsigned int req_threads = 0;
+  ASSERT_DEATH(range_experiment.run(req_threads, Nblocks),
+    "Not even one thread run was requested for range_experiment object");
+
+  req_threads = thread_count + 1;
+  ASSERT_DEATH(range_experiment.run(req_threads, Nblocks),
+    "Not enough threads in the present range_experiment object");
+}
+
+TEST(range_experiment, run_few_threads_one_block) {
+  std::list<pt::generators::std::const_distribution> dist_list ;
+  unsigned int thread_count = 6;
+  for (unsigned int i = 1; i <= thread_count; i++) {
+    dist_list.push_back(pt::generators::std::const_distribution {i});
+  }
+  std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
+    gen(dist_list.begin(), dist_list.end());
+  pt::experiments::range_experiment range_experiment {gen};
+
+  unsigned long long int Nblocks = 1;
+  unsigned int req_threads = 4;
+  auto deduptables = range_experiment.run(req_threads, Nblocks);
+  ASSERT_EQ(deduptables.size(), thread_count);
+
+  pt::dedup::Table base_table, merged_table;
+  std::tie(merged_table, std::ignore) =
+    range_experiment.merge_tables(base_table);
+
+  ASSERT_EQ((unsigned int) merged_table.entries(), (unsigned int)4);
+}
+
+TEST(range_experiment, run_few_threads_many_blocks) {
+  std::list<pt::generators::std::const_distribution> dist_list ;
+  unsigned int thread_count = 6;
+  for (unsigned int i = 1; i <= thread_count; i++) {
+    dist_list.push_back(pt::generators::std::const_distribution {i});
+  }
+  std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
+    gen(dist_list.begin(), dist_list.end());
+
+  pt::experiments::range_experiment range_experiment {gen};
+
+  unsigned long long int Nblocks = 100;
+  unsigned int req_threads = 5;
+  auto deduptables = range_experiment.run(req_threads, Nblocks);
+  ASSERT_EQ(deduptables.size(), thread_count);
+
+  pt::dedup::Table base_table, merged_table;
+  std::tie(merged_table, std::ignore) =
+    range_experiment.merge_tables(base_table);
+
+  ASSERT_EQ((unsigned int) merged_table.entries(), (unsigned int)5);
 }
 
 TEST(range_experiment, merge_tables) {

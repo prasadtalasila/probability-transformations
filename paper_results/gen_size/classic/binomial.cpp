@@ -7,7 +7,7 @@
 
 int main() {
 
-  auto binomial_params = binomial_parameters();
+  auto binomial_params = paper_results::binomial_parameters();
 
   std::cout << "execution_mode,distribution,N,p,\
 generation_size" << std::endl;

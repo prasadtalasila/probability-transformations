@@ -5,16 +5,8 @@
 #include "pt/generators/std/uniform.cpp"
 
 int main() {
+  auto Maxv = paper_results::uniform_parameters();
 
-  std::vector<unsigned int> Maxv;
-  Maxv.push_back(std::pow(10,6));
-  for (auto scale = 5; scale >= 1; scale = scale - 1) {
-    for (unsigned int max = std::pow(10, scale); max < std::pow(10, scale+1);
-      max += std::pow(10, scale)) {
-      Maxv.push_back(max);
-    }
-  }
-  std::reverse(Maxv.begin(), Maxv.end());
   std::cout << "execution_mode,distribution,min,max,\
 generation_size" << std::endl;
 

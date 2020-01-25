@@ -47,6 +47,12 @@ namespace pt {
       //number of threads is equal to the number of generators
       std::vector<pt::dedup::Table> run(
         const unsigned long long int Nblocks = 0);
+        //multi-threaded implementation of run() method
+        //number of threads (to use should satisfy the inequality:
+        // 1 <= req_threads <= gen.size()
+        std::vector<pt::dedup::Table> run(
+          unsigned int req_threads,
+          const unsigned long long int Nblocks);
       /*
       first part of the pair consists of the merged table and
       the second part of the pair consists of the delta tables

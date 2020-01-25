@@ -5,7 +5,7 @@
 #include "pt/generators/std/poisson.cpp"
 
 int main() {
-  auto pv = poisson_parameters();
+  auto pv = paper_results::poisson_parameters();
 
   std::cout << "execution_mode,distribution,lambda,\
 generation_size" << std::endl;

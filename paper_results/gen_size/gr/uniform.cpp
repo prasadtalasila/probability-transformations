@@ -6,7 +6,7 @@
 #include "pt/generators/std/uniform.cpp"
 
 int main() {
-  auto Maxv = uniform_parameters();
+  auto Maxv = paper_results::uniform_parameters();
 
   std::cout << "execution_mode,distribution,min,max,\
 generation_size" << std::endl;

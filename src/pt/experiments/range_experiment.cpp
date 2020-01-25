@@ -1,4 +1,5 @@
 #include <cassert>
+#include <iostream>
 #include <tuple>
 #include <thread>
 #include <utility>
@@ -57,12 +58,26 @@ pt::experiments::range_experiment::range_experiment(const
 
 std::vector<pt::dedup::Table> pt::experiments::range_experiment::run(
   const unsigned long long int Nblocks) {
-  std::vector<pt::dedup::Table> deduptables;
+  return run(experiments.size(), Nblocks);
+}
 
+
+std::vector<pt::dedup::Table> pt::experiments::range_experiment::run(
+  const unsigned int req_threads,
+  const unsigned long long int Nblocks) {
+  assert(req_threads > 0 &&
+    "Not even one thread run was requested for range_experiment object");
+
+  assert(req_threads <= experiments.size() &&
+    "Not enough threads in the present range_experiment object");
+
+  std::vector<pt::dedup::Table> deduptables;
+  unsigned int thread_count = 0;
   if (Nblocks > 0) {
     std::vector<std::thread> thread_vec;
+
     auto exp_itr = experiments.begin();
-    while (exp_itr != experiments.end()) {
+    while (exp_itr != experiments.end() && thread_count++ < req_threads) {
       thread_vec.emplace_back(std::thread(
         &pt::experiments::range_experiment::concurrent_run, this,
         std::reference_wrapper(*exp_itr), Nblocks));

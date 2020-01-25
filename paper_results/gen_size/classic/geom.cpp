@@ -5,7 +5,7 @@
 #include "pt/generators/std/geom.cpp"
 
 int main() {
-  auto pv = geom_parameters();
+  auto pv = paper_results::geom_parameters();
 
   std::cout << "execution_mode,distribution,p,\
 generation_size" << std::endl;
