@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <cmath>
 #include <iostream>
-#include <list>
 #include <tuple>
 #include <vector>
 
@@ -20,14 +19,26 @@ namespace paper_results {
   std::vector<std::pair<unsigned int, float>> binomial_parameters();
   std::vector<float> geom_parameters();
   std::vector<unsigned int> poisson_parameters();
-  std::vector<unsigned long long int> uniform_parameters();
+  std::vector<unsigned int> uniform_parameters();
   std::vector<unsigned long long int> Nblocks_vector();
 
+  unsigned int trials = 5;
   // next two parameters must be powers of 10
   unsigned long long int Nblocks_limit = std::pow(10,2);
   unsigned long long int max_Nincrement = std::pow(10,4);
+
+  // increase to a larger number only on servers with
+  //more than twenty virtual processors
   unsigned int threads = 10;
   unsigned int max_pdf_entries = 300;
+
+  //distribution-specific limits
+  unsigned long long int binomial_maxN = std::pow(10,2);
+  float geom_minP = std::pow(10,-2);
+  unsigned int max_lambda = std::pow(10,2);
+  //min(Nblocks_limit, max_limit) given below will be taken as
+  //the max_limit
+  unsigned int max_limit = std::pow(10,3);
 
   //experiment parameters
   /*
@@ -52,6 +63,8 @@ std::vector<std::pair<unsigned int, float>>
   std::vector<std::pair<unsigned int, float>> binomial_params;
 
   for (auto Nblocks : Nblocks_vec) {
+    if (Nblocks > binomial_maxN)
+      break;
     for (float prob = 0.1; prob < 1; prob += 0.1) {
       binomial_params.push_back(
         std::pair<unsigned int, float>(Nblocks,prob));
@@ -65,7 +78,8 @@ std::vector<float> paper_results::geom_parameters() {
   for (auto scale = 5; scale > 0; scale--) {
     for (auto prob = std::pow(10, -scale); prob < std::pow(10, 1-scale);
       prob += std::pow(10, -scale)) {
-      pv.push_back(prob);
+      if (prob >= geom_minP)
+        pv.push_back(prob);
     }
   }
   std::reverse(pv.begin(), pv.end());
@@ -74,14 +88,23 @@ std::vector<float> paper_results::geom_parameters() {
 
 std::vector<unsigned int> paper_results::poisson_parameters() {
   std::vector<unsigned int> pv;
-  for (unsigned int lambda = 1; lambda <= 10; lambda++) {
+  for (unsigned int lambda = 1; lambda <= max_lambda; lambda++) {
     pv.push_back(lambda);
   }
   return pv;
 }
 
-std::vector<unsigned long long int> paper_results::uniform_parameters() {
-  return Nblocks_vector();
+std::vector<unsigned int> paper_results::uniform_parameters() {
+  auto Nblocks_vec = Nblocks_vector();
+  std::vector<unsigned int> Maxv, Maxv_temp;
+
+  for (auto max : Nblocks_vector()) {
+    if (max <= max_limit) {
+      Maxv.push_back(max);
+    }
+  }
+
+  return Maxv;
 }
 
 std::vector<unsigned long long int> paper_results::Nblocks_vector() {
