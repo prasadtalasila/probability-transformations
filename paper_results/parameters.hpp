@@ -20,34 +20,45 @@ namespace paper_results {
   std::vector<std::pair<unsigned int, float>> binomial_parameters();
   std::vector<float> geom_parameters();
   std::vector<unsigned int> poisson_parameters();
-  std::vector<unsigned int> uniform_parameters();
+  std::vector<unsigned long long int> uniform_parameters();
   std::vector<unsigned long long int> Nblocks_vector();
 
   // next two parameters must be powers of 10
-  unsigned long long int Nblocks_limit = std::pow(10,8);
+  unsigned long long int Nblocks_limit = std::pow(10,2);
   unsigned long long int max_Nincrement = std::pow(10,4);
   unsigned int threads = 10;
+  unsigned int max_pdf_entries = 300;
+
+  //experiment parameters
+  /*
+  m = block size in bytes
+  Smd = meta data of a file in bytes
+  Si = size of index (a positive integer)
+  Sdt = size of deduplication table (a positive integer)
+  f = number of files
+  CGd = compression gain of the classic deduplication
+  prob = probability of binomial distribution
+  */
+  int m = 1024;
+  int Smd = 40;
+  int Si = 2;
+  int f=1;
 }
 
 
 std::vector<std::pair<unsigned int, float>>
   paper_results::binomial_parameters() {
+  auto Nblocks_vec = paper_results::Nblocks_vector();
   std::vector<std::pair<unsigned int, float>> binomial_params;
-  for (float prob = 0.1; prob < 1; prob += 0.1) {
-    binomial_params.push_back(
-      std::pair<unsigned int, float>(std::pow(10,6),prob));
-  }
-  for (auto scale = 5; scale >= 1; scale = scale - 1) {
-    for (unsigned int N = std::pow(10, scale); N < std::pow(10, scale+1);
-           N += std::pow(10, scale)) {
-        for (float prob = 0.1; prob < 1; prob += 0.1) {
-          binomial_params.push_back(std::pair<unsigned int, float>(N,prob));
-        }
+
+  for (auto Nblocks : Nblocks_vec) {
+    for (float prob = 0.1; prob < 1; prob += 0.1) {
+      binomial_params.push_back(
+        std::pair<unsigned int, float>(Nblocks,prob));
     }
   }
-  std::reverse(binomial_params.begin(), binomial_params.end());
   return binomial_params;
-  }
+}
 
 std::vector<float> paper_results::geom_parameters() {
   std::vector<float> pv;
@@ -69,17 +80,8 @@ std::vector<unsigned int> paper_results::poisson_parameters() {
   return pv;
 }
 
-std::vector<unsigned int> paper_results::uniform_parameters() {
-  std::vector<unsigned int> Maxv;
-  Maxv.push_back(std::pow(10,6));
-  for (auto scale = 5; scale >= 1; scale = scale - 1) {
-    for (unsigned int max = std::pow(10, scale); max < std::pow(10, scale+1);
-      max += std::pow(10, scale)) {
-      Maxv.push_back(max);
-    }
-  }
-  std::reverse(Maxv.begin(), Maxv.end());
-  return Maxv;
+std::vector<unsigned long long int> paper_results::uniform_parameters() {
+  return Nblocks_vector();
 }
 
 std::vector<unsigned long long int> paper_results::Nblocks_vector() {

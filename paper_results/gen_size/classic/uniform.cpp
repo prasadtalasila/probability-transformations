@@ -34,7 +34,7 @@ generation_size" << std::endl;
       std::list<pt::generators::std::UniformDist> dist_list;
       for (unsigned int i = 1; i <= threads; i++) {
         dist_list.push_back(pt::generators::std::UniformDist
-          {0, min, *Maxv_itr});
+          {0, min, static_cast<unsigned int>(*Maxv_itr)});
       }
 
       std::vector<std::reference_wrapper<pt::generators::std::Distribution>>

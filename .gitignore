@@ -44,7 +44,7 @@ resolve_symlinks/
 resolved_dependencies/
 
 # Logs from fresh experiments
-experiments/logs/*.log
+paper_results/logs/*.log
 
 # Waf build directory
 build/
