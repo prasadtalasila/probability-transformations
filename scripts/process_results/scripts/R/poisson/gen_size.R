@@ -16,7 +16,7 @@ library(dplyr, warn.conflicts = FALSE)
 library(ggplot2)
 library(scales)
 
-df <- read.csv(file = "gen_size/poisson.csv", 
+df <- read.csv(file = "data/gen_size/poisson.csv", 
                header = TRUE, sep = ",")
 
 

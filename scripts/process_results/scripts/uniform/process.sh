@@ -28,6 +28,11 @@ gawk -v DedupType='GD with GR' -v filename=data/uniform/dedup_table_variations_g
      -f scripts/uniform/dedup_table.gawk logs/uniform_GR_Dedup.log
 
 
+echo -e ">>>Producing data for generation size plot..."
+gawk -v DedupType='CD' -v header="true" -v filename=data/gen_size/uniform -f scripts/uniform/gen_size.gawk logs/gen_size/classic/uniform.out
+gawk -v DedupType='GD with GR' -v header="false" -v filename=data/gen_size/uniform -f scripts/uniform/gen_size.gawk logs/gen_size/gr/uniform.out
+
+
 echo -e ">>>Starting the generation of R plots..."
 cp scripts/R/uniform/config.txt images/uniform/
 echo -e ">>>Producing CG and deduptable plots..."

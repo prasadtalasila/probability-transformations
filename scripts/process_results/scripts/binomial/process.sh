@@ -31,6 +31,11 @@ gawk -v DedupType='GD with GR' -v filename=data/binomial/dedup_table_variations_
      -f scripts/binomial/dedup_table.gawk logs/binomial_GR_Dedup.log
 
 
+echo -e ">>>Producing data for generation size plots..."
+gawk -v DedupType='CD' -v header="true" -v filename=data/gen_size/binomial -f scripts/binomial/gen_size.gawk logs/gen_size/classic/binomial.out
+gawk -v DedupType='GD with GR' -v header="false" -v filename=data/gen_size/binomial      -f scripts/binomial/gen_size.gawk logs/gen_size/gr/binomial.out
+
+
 echo -e ">>>Starting the generation of R plots..."
 cp scripts/R/binomial/config.txt images/binomial/
 echo -e ">>>Producing CG and deduptable plots..."

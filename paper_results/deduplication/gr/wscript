@@ -5,8 +5,32 @@ def build(bld):
     bld.recurse('geom')
     bld.recurse('poisson')
     bld.recurse('uniform')
+    bld.objects(source='binomial.cpp',
+      target='binomial',
+      includes=['include/'],
+      use=['aloha_includes', 'pt_includes', 'paper_results_includes']
+    )
+    bld.objects(source='geom.cpp',
+      target='geom',
+      includes=['include/'],
+      use=['aloha_includes', 'pt_includes', 'paper_results_includes']
+    )
+    bld.objects(source='poisson.cpp',
+      target='poisson',
+      includes=['include/'],
+      use=['aloha_includes', 'pt_includes', 'paper_results_includes']
+    )
+    bld(features='cxx cxxprogram',
+        source='gr_driver.cpp',
+        target='gr_driver',
+        includes=['include/', '../'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['aloha_includes', 'pt_includes', 'paper_results_includes']
+        )
 
 def paper_results(ctx):
+    utils.exec_command(ctx, './build/paper_results/deduplication/gr/gr_driver')
     utils.exec_command(ctx, './build/paper_results/deduplication/gr/' +
                             'binomial/binomial_GR_Dedup')
     utils.exec_command(ctx, './build/paper_results/deduplication/gr/' +

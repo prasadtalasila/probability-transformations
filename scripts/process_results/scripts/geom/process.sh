@@ -32,6 +32,11 @@ gawk -v DedupType='GD with GR' -v filename=data/geom/dedup_table_variations_gr.c
      -f scripts/geom/dedup_table.gawk logs/geom_GR_Dedup.log
 
 
+echo -e ">>>Producing data for generation size plot..."
+gawk -v DedupType='CD' -v header="true" -v filename=data/gen_size/geom -f scripts/geom/gen_size.gawk logs/gen_size/classic/geom.out
+gawk -v DedupType='GD with GR' -v header="false" -v filename=data/gen_size/geom -f scripts/geom/gen_size.gawk logs/gen_size/gr/geom.out
+
+
 echo -e ">>>Starting the generation of R plots..."
 cp scripts/R/geom/config.txt images/geom/
 echo -e ">>>Producing CG and deduptable plots..."

@@ -1,24 +1,26 @@
-#ifndef DEDUPLICATION
-#define DEDUPLICATION
-#include "deduplication/deduplication.cpp"
+#ifndef CD_DEDUPLICATION
+#define CD_DEDUPLICATION
+#include "deduplication/classic/cd_deduplication.cpp"
 #endif
 
 #include "pt/generators/std/uniform.cpp"
 
 namespace paper_results {
   namespace dedup {
-    class uniform_dedup : public deduplication {
-      public:
-        uniform_dedup();
-        ~uniform_dedup();
+    namespace cd {
+      class uniform_dedup : public cd_deduplication {
+        public:
+          uniform_dedup();
+          ~uniform_dedup();
 
-      protected:
-        virtual void run_once() override;
-    };
+        protected:
+          virtual void run_once() override;
+      };
+    }
   }
 }
 
-paper_results::dedup::uniform_dedup::uniform_dedup() {
+paper_results::dedup::cd::uniform_dedup::uniform_dedup() {
   gain_logger = new paper_results::logger {"uniform_classic_dedup.log",
      "seed,min,max,N,Sdt,CGd"};
 
@@ -30,13 +32,13 @@ paper_results::dedup::uniform_dedup::uniform_dedup() {
 
 }
 
-paper_results::dedup::uniform_dedup::~uniform_dedup() {
+paper_results::dedup::cd::uniform_dedup::~uniform_dedup() {
   delete gain_logger;
   delete pdf_logger;
   delete native_pdf_logger;
 }
 
-void paper_results::dedup::uniform_dedup::run_once() {
+void paper_results::dedup::cd::uniform_dedup::run_once() {
   auto Maxv = paper_results::uniform_parameters();
   unsigned int min = 0;
   for (auto max : Maxv) {

@@ -26,7 +26,7 @@ dedup_table_plot <- dedup_table_plot +
   geom_smooth(se=FALSE, colour="black") +
   scale_x_log10(name = "Probability (p)", 
                 breaks = trans_breaks("log10", function(x) 10^x),
-                labels = trans_format("log10", math_format(10^.x)), limits = c(1e-6,1))  +
+                labels = trans_format("log10", math_format(10^.x)), limits = c(1e-6,0.1))  +
   scale_y_log10(name = "Deduplication table size (S)", 
                 breaks = c(1,10,10e2,10e3,10e4,10e5),
                 labels = c(expression(10^0),expression(10^1),expression(10^2),expression(10^3),

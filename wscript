@@ -56,6 +56,15 @@ def build(bld):
     bld.recurse('src')
     bld.recurse('test')
 
+    #if everything builds correctly, build a static library for the project
+    bld.stlib(name = 'pt',
+        features = 'cxx cxxstlib',
+        target='pt',
+        includes='../src',
+        source=bld.path.ant_glob('src/pt/**/*.cpp'),
+        use=['pt_includes']
+    )
+
 def test(ctx):
     """
     Runs all the tests.

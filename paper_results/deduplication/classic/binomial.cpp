@@ -1,24 +1,26 @@
-#ifndef DEDUPLICATION
-#define DEDUPLICATION
-#include "deduplication/deduplication.cpp"
+#ifndef CD_DEDUPLICATION
+#define CD_DEDUPLICATION
+#include "deduplication/classic/cd_deduplication.cpp"
 #endif
 
 #include "pt/generators/std/binomial.cpp"
 
 namespace paper_results {
   namespace dedup {
-    class binomial_dedup : public deduplication {
-      public:
-        binomial_dedup();
-        ~binomial_dedup();
+    namespace cd {
+      class binomial_dedup : public cd_deduplication {
+        public:
+          binomial_dedup();
+          ~binomial_dedup();
 
-      protected:
-        virtual void run_once() override;
-    };
+        protected:
+          virtual void run_once() override;
+      };
+    }
   }
 }
 
-paper_results::dedup::binomial_dedup::binomial_dedup() {
+paper_results::dedup::cd::binomial_dedup::binomial_dedup() {
   gain_logger = new paper_results::logger {"binomial_classic_dedup.log",
      "seed,N,prob,Nblocks,Sdt,CGd"};
 
@@ -30,13 +32,13 @@ paper_results::dedup::binomial_dedup::binomial_dedup() {
 
 }
 
-paper_results::dedup::binomial_dedup::~binomial_dedup() {
+paper_results::dedup::cd::binomial_dedup::~binomial_dedup() {
   delete gain_logger;
   delete pdf_logger;
   delete native_pdf_logger;
 }
 
-void paper_results::dedup::binomial_dedup::run_once() {
+void paper_results::dedup::cd::binomial_dedup::run_once() {
   auto binomial_params = paper_results::binomial_parameters();
   for (auto bp_itr : binomial_params) {
     //setup the experiment

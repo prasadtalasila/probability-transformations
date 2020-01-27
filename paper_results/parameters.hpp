@@ -30,7 +30,7 @@ namespace paper_results {
   // increase to a larger number only on servers with
   //more than twenty virtual processors
   unsigned int threads = 10;
-  unsigned int max_pdf_entries = 300;
+  unsigned int max_pdf_entries = 500;
 
   //distribution-specific limits
   unsigned long long int binomial_maxN = std::pow(10,2);
@@ -42,20 +42,29 @@ namespace paper_results {
 
   //experiment parameters
   /*
+  Common parameters
   m = block size in bytes
   Smd = meta data of a file in bytes
   Si = size of index (a positive integer)
-  Sdt = size of deduplication table (a positive integer)
+  Nblocks = number of blocks per file
   f = number of files
+  Sdt = size of deduplication table (a positive integer)
   CGd = compression gain of the classic deduplication
-  prob = probability of binomial distribution
+
+  //parameters specific to generalized deduplication
+  Spi = size of pivot index (a positive integer)
+  Sp =  size of pivot (a positive integer)
+  Sd =  size of deviation (a positive integer)
   */
   int m = 1024;
   int Smd = 40;
   int Si = 2;
   int f=1;
-}
 
+  int Spi = 2;
+  int Sp = 1022;
+  int Sd = 1;
+}
 
 std::vector<std::pair<unsigned int, float>>
   paper_results::binomial_parameters() {

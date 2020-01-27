@@ -1,6 +1,7 @@
 
 #create necessary directories
 mkdir data images
+mkdir -p data/gen_size
 
 #process logs from binomial distribution
 bash scripts/binomial/process.sh

@@ -80,7 +80,8 @@ dedup_table_plot <- ggplot(df, aes(x = Probability, y = Sdt, group = curves,
 dedup_table_plot <- dedup_table_plot + 
   theme_bw(base_size = 12) +
   geom_point(size = 1.2, color="red") + 
-  geom_smooth(se = FALSE, colour = "black") +
+#  geom_smooth(se = FALSE, colour = "black") +
+  geom_line(size = 1) + 
   scale_x_log10(name = "Binomial p with n = 1000", limits = c(0.05, 0.95))  +
   scale_y_log10(name = "Deduplication table size (S)", 
     breaks = c(1, 10, 100, 200),

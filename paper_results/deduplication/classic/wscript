@@ -26,8 +26,8 @@ def build(bld):
       use=['aloha_includes', 'pt_includes', 'paper_results_includes']
     )
     bld(features='cxx cxxprogram',
-        source='driver.cpp',
-        target='driver',
+        source='classic_driver.cpp',
+        target='classic_driver',
         includes=['include/', '../'],
         libpath=['lib'],
         linkflags=['-pthread'],
@@ -36,7 +36,7 @@ def build(bld):
 
 def paper_results(ctx):
     utils.exec_command(ctx, './build/paper_results/deduplication/classic/' +
-                            'driver')
+                            'classic_driver')
     utils.exec_command(ctx, './build/paper_results/deduplication/classic/' +
                             'binomial/binomialDedup')
     utils.exec_command(ctx, './build/paper_results/deduplication/classic/' +

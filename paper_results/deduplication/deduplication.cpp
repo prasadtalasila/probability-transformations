@@ -1,3 +1,8 @@
+#ifndef DEDUPLICATION
+#define DEDUPLICATION
+#include "deduplication/deduplication.cpp"
+#endif
+
 #include <list>
 #include <string>
 
@@ -16,6 +21,9 @@ namespace paper_results {
 
       protected:
         virtual void run_once() = 0;
+        //different for cd and gd
+        virtual float compression_gain(unsigned long long int Nblocks,
+          int Sdt) = 0;
         void run_for_all_blocks(
           pt::experiments::range_experiment& range_experiment);
         void log_to_files(pt::dedup::Table merged_table,
@@ -100,9 +108,7 @@ void paper_results::dedup::deduplication::log_to_files(
   (*pdf_logger)(pdf_string);
 
   auto Sdt = merged_table.entries();
-  auto CGd = pt::experiments::calculators::compression_gain(
-    paper_results::m, paper_results::Smd, Nblocks, paper_results::Si,
-    Sdt, paper_results::f);
+  auto CGd = compression_gain(Nblocks, Sdt);
   auto gain_string = prefix_string +  "," + std::to_string(Sdt)
     +  "," + std::to_string(CGd);
   (*gain_logger)(gain_string);

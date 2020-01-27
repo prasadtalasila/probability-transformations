@@ -17,7 +17,7 @@ library(dplyr, warn.conflicts = FALSE)
 library(ggplot2)
 library(scales)
 
-df <- read.csv(file = "gen_size/uniform.csv", 
+df <- read.csv(file = "data/gen_size/uniform.csv", 
                header = TRUE, sep = ",")
 # convert max into probability (p)
 p <- 1/df$max

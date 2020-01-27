@@ -67,8 +67,8 @@ df <- melt(df, id.vars = "Block", value.name = "Probability",
 # remove entries with zero probability to avoid warnings later
 df <- df %>% filter(df$Probability != 0)	
 
-labels_legend = c(bquote("Native, Binomial with (n,p) = (1000, 0.5)"), 
-  bquote("Native, Binomial with (n,p) = (10000, 0.1)"))
+labels_legend = c(bquote("Native, Binomial with (n,p) = ("~10^3~", 0.5)"), 
+  bquote("Native, Binomial with (n,p) = ("~10^4~", 0.1)"))
 line_types = c("dotted", "solid")
 
 pdf_plot <- ggplot(df, aes(x = Block, y = Probability, group = DedupType, 
@@ -102,19 +102,19 @@ df <- data.frame(Block = seq(1:max),
   res$Probability_CD[1:max,1], res$Probability_CD[1:max,2], 
   res$Probability_base[1:max,1], res$Probability_base[1:max,2])
 colnames(df) <- c("Block", 
-  "CD, binomial with n = 1000 and p = 0.5", 
-  "CD, binomial with n = 10000 and p = 0.1", 
-  "GD with GR, binomial with n = 1000 and p = 0.5", 
-  "GD with GR, binomial with n = 10000 and p = 0.1")
+  "CD, binomial with n = "~10^3~" and p = 0.5", 
+  "CD, binomial with n = "~10^4~" and p = 0.1", 
+  "GD with GR, binomial with n = "~10^3~" and p = 0.5", 
+  "GD with GR, binomial with n = "~10^4~" and p = 0.1")
 
 df <- melt(df, id.vars = "Block", value.name = "Probability", 
   variable.name = 'DedupType')
 df <- df %>% filter(df$Probability != 0)
 
-labels_legend = c(bquote("CD, binomial with (n,p) = (1000, 0.5)"), 
-  bquote("CD, binomial with (n,p) = (10000, 0.1)"), 
-  bquote("GD with GR, binomial with (n,p) = (1000, 0.5)"),
-  bquote("GD with GR, binomial with (n,p) = (10000, 0.1)"))
+labels_legend = c(bquote("CD, binomial with (n,p) = ("~10^3~", 0.5)"), 
+  bquote("CD, binomial with (n,p) = ("~10^4~", 0.1)"), 
+  bquote("GD with GR, binomial with (n,p) = ("~10^3~", 0.5)"),
+  bquote("GD with GR, binomial with (n,p) = ("~10^4~", 0.1)"))
 line_types = c("dotted", "dotted", "solid", "solid")
 point_shapes = c(1, 2, 1, 2)
 

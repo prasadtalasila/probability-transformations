@@ -1,24 +1,26 @@
-#ifndef DEDUPLICATION
-#define DEDUPLICATION
-#include "deduplication/deduplication.cpp"
+#ifndef CD_DEDUPLICATION
+#define CD_DEDUPLICATION
+#include "deduplication/classic/cd_deduplication.cpp"
 #endif
 
 #include "pt/generators/std/poisson.cpp"
 
 namespace paper_results {
   namespace dedup {
-    class poisson_dedup : public deduplication {
-      public:
-        poisson_dedup();
-        ~poisson_dedup();
+    namespace cd {
+      class poisson_dedup : public cd_deduplication {
+        public:
+          poisson_dedup();
+          ~poisson_dedup();
 
-      protected:
-        virtual void run_once() override;
-    };
+        protected:
+          virtual void run_once() override;
+      };
+    }
   }
 }
 
-paper_results::dedup::poisson_dedup::poisson_dedup() {
+paper_results::dedup::cd::poisson_dedup::poisson_dedup() {
   gain_logger = new paper_results::logger {"poisson_classic_dedup.log",
      "seed,lambda,Nblocks,Sdt,CGd"};
 
@@ -30,13 +32,13 @@ paper_results::dedup::poisson_dedup::poisson_dedup() {
 
 }
 
-paper_results::dedup::poisson_dedup::~poisson_dedup() {
+paper_results::dedup::cd::poisson_dedup::~poisson_dedup() {
   delete gain_logger;
   delete pdf_logger;
   delete native_pdf_logger;
 }
 
-void paper_results::dedup::poisson_dedup::run_once() {
+void paper_results::dedup::cd::poisson_dedup::run_once() {
   auto pv = paper_results::poisson_parameters();
   for (auto lambda : pv) {
     std::list<pt::generators::std::PoissonDist> dist_list;

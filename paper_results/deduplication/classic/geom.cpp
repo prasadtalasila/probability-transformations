@@ -1,24 +1,26 @@
-#ifndef DEDUPLICATION
-#define DEDUPLICATION
-#include "deduplication/deduplication.cpp"
+#ifndef CD_DEDUPLICATION
+#define CD_DEDUPLICATION
+#include "deduplication/classic/cd_deduplication.cpp"
 #endif
 
 #include "pt/generators/std/geom.cpp"
 
 namespace paper_results {
   namespace dedup {
-    class geom_dedup : public deduplication {
-      public:
-        geom_dedup();
-        ~geom_dedup();
+    namespace cd {
+      class geom_dedup : public cd_deduplication {
+        public:
+          geom_dedup();
+          ~geom_dedup();
 
-      protected:
-        virtual void run_once() override;
-    };
+        protected:
+          virtual void run_once() override;
+      };
+    }
   }
 }
 
-paper_results::dedup::geom_dedup::geom_dedup() {
+paper_results::dedup::cd::geom_dedup::geom_dedup() {
   gain_logger = new paper_results::logger {"geom_classic_dedup.log",
      "seed,probability,Nblocks,Sdt,CGd"};
 
@@ -30,13 +32,13 @@ paper_results::dedup::geom_dedup::geom_dedup() {
 
 }
 
-paper_results::dedup::geom_dedup::~geom_dedup() {
+paper_results::dedup::cd::geom_dedup::~geom_dedup() {
   delete gain_logger;
   delete pdf_logger;
   delete native_pdf_logger;
 }
 
-void paper_results::dedup::geom_dedup::run_once() {
+void paper_results::dedup::cd::geom_dedup::run_once() {
   auto pv = paper_results::geom_parameters();
   for (auto prob : pv) {
     std::list<pt::generators::std::GeometricDist> dist_list;

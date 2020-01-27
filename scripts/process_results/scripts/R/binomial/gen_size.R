@@ -17,7 +17,7 @@ library(dplyr, warn.conflicts = FALSE)
 library(ggplot2)
 library(scales)
 
-df <- read.csv(file = "gen_size/binomial.csv", 
+df <- read.csv(file = "data/gen_size/binomial.csv", 
                header = TRUE, sep = ",")
 
 ########################
