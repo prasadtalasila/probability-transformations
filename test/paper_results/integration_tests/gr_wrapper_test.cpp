@@ -33,7 +33,7 @@ TEST(gr_wrapper, binomial_large_run) {
   ASSERT_EQ(result, (unsigned int) 0);
 }
 
-TEST(gr_wrapper, uniform_large_run) {
+TEST(gr_wrapper, const_large_run) {
   pt::generators::std::const_distribution const_dist {1000};
   pt::transforms::std::golomb_rice gr {1};
   paper_results::gr_wrapper gr_wrapper {const_dist, gr};

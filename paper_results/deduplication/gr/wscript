@@ -1,10 +1,6 @@
 from scripts.waf import utils
 
 def build(bld):
-    bld.recurse('binomial')
-    bld.recurse('geom')
-    bld.recurse('poisson')
-    bld.recurse('uniform')
     bld.objects(source='binomial.cpp',
       target='binomial',
       includes=['include/'],
@@ -31,11 +27,3 @@ def build(bld):
 
 def paper_results(ctx):
     utils.exec_command(ctx, './build/paper_results/deduplication/gr/gr_driver')
-    utils.exec_command(ctx, './build/paper_results/deduplication/gr/' +
-                            'binomial/binomial_GR_Dedup')
-    utils.exec_command(ctx, './build/paper_results/deduplication/gr/' +
-                            'geom/geom_GR_Dedup')
-    utils.exec_command(ctx, './build/paper_results/deduplication/gr/' +
-                            'poisson/poisson_GR_Dedup')
-    utils.exec_command(ctx, './build/paper_results/deduplication/gr/' +
-                            'uniform/uniform_GR_Dedup')

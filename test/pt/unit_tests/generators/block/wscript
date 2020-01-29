@@ -1,0 +1,18 @@
+import os
+from scripts.waf import utils
+
+def build(bld):
+    bld(features='cxx cxxprogram',
+        source='prbg.cpp',
+        target='prbg',
+        includes=['include/'],
+        lib=['gmp'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['pt_includes', 'gtest', 'gtest_main']
+        )
+
+def test(ctx):
+    print(os.getcwd())
+    utils.exec_command(ctx, './build/test/pt/unit_tests/' +
+      'generators/block/prbg')

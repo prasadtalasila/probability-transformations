@@ -1,0 +1,77 @@
+import os
+from scripts.waf import utils
+
+def build(bld):
+    bld(features='cxx cxxprogram',
+        source='binomial.cpp',
+        target='binomial',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['pt_includes', 'gtest', 'gtest_main']
+        )
+    bld(features='cxx cxxprogram',
+        source='const.cpp',
+        target='const',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['pt_includes', 'gtest', 'gtest_main']
+        )
+    bld(features='cxx cxxprogram',
+        source='geom.cpp',
+        target='geom',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['pt_includes', 'gtest', 'gtest_main']
+        )
+    bld(features='cxx cxxprogram',
+        source='increment.cpp',
+        target='increment',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['pt_includes', 'gtest', 'gtest_main']
+        )
+    bld(features='cxx cxxprogram',
+        source='log.cpp',
+        target='log',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['pt_includes', 'gtest', 'gtest_main']
+        )
+    bld(features='cxx cxxprogram',
+        source='poisson.cpp',
+        target='poisson',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['pt_includes', 'gtest', 'gtest_main']
+        )
+    bld(features='cxx cxxprogram',
+        source='uniform.cpp',
+        target='uniform',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['pt_includes', 'gtest', 'gtest_main']
+        )
+
+def test(ctx):
+    print(os.getcwd())
+    utils.exec_command(ctx,
+      './build/test/pt/unit_tests/generators/std/binomial')
+    utils.exec_command(ctx,
+      './build/test/pt/unit_tests/generators/std/const')
+    utils.exec_command(ctx,
+      './build/test/pt/unit_tests/generators/std/geom')
+    utils.exec_command(ctx,
+      './build/test/pt/unit_tests/generators/std/increment')
+    utils.exec_command(ctx,
+      './build/test/pt/unit_tests/generators/std/log')
+    utils.exec_command(ctx,
+      './build/test/pt/unit_tests/generators/std/poisson')
+    utils.exec_command(ctx,
+      './build/test/pt/unit_tests/generators/std/uniform')

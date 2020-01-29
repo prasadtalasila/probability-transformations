@@ -1,0 +1,29 @@
+import os
+from scripts.waf import utils
+
+def build(bld):
+    bld(features='cxx cxxprogram',
+        source='single_experiment.cpp',
+        target='single_experiment',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['pt_includes', 'gtest', 'gtest_main']
+        )
+    bld(features='cxx cxxprogram',
+        source='range_experiment.cpp',
+        target='range_experiment',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['pt_includes', 'gtest', 'gtest_main']
+        )
+    bld.recurse('calculators')
+
+def test(ctx):
+    print(os.getcwd())
+    utils.exec_command(ctx,
+      './build/test/pt/integration_tests/experiments/single_experiment')
+    utils.exec_command(ctx,
+      './build/test/pt/integration_tests/experiments/range_experiment')
+    ctx.recurse('calculators')
