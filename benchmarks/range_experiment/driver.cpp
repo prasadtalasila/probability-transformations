@@ -1,4 +1,4 @@
-#include "range_experiment.cpp"
+#include "range_experiment.hpp"
 
 int main() {
   std::cout << "Run-1:" << std::endl;

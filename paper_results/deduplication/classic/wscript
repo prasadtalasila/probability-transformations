@@ -4,22 +4,27 @@ def build(bld):
     bld.objects(source='binomial.cpp',
       target='binomial',
       includes=['include/'],
-      use=['aloha_includes', 'pt_includes', 'paper_results_includes']
+      use=['aloha_includes', 'pt_stlib', 'paper_results_includes']
+    )
+    bld.objects(source='cd_deduplication.cpp',
+      target='cd_deduplication',
+      includes=['include/'],
+      use=['aloha_includes', 'pt_stlib', 'paper_results_includes']
     )
     bld.objects(source='geom.cpp',
       target='geom',
       includes=['include/'],
-      use=['aloha_includes', 'pt_includes', 'paper_results_includes']
+      use=['aloha_includes', 'pt_stlib', 'paper_results_includes']
     )
     bld.objects(source='poisson.cpp',
       target='poisson',
       includes=['include/'],
-      use=['aloha_includes', 'pt_includes', 'paper_results_includes']
+      use=['aloha_includes', 'pt_stlib', 'paper_results_includes']
     )
     bld.objects(source='uniform.cpp',
       target='uniform',
       includes=['include/'],
-      use=['aloha_includes', 'pt_includes', 'paper_results_includes']
+      use=['aloha_includes', 'pt_stlib', 'paper_results_includes']
     )
     bld(features='cxx cxxprogram',
         source='classic_driver.cpp',
@@ -27,7 +32,8 @@ def build(bld):
         includes=['include/', '../'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'paper_results_includes']
+        use = ['aloha_includes', 'pt_stlib', 'paper_results_includes',
+               'binomial cd_deduplication ../deduplication geom poisson uniform']
         )
 
 def paper_results(ctx):

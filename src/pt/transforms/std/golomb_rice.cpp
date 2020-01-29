@@ -3,24 +3,7 @@ Golomb Rice transformation function
 */
 #include <utility>
 
-#include "pt/transforms/transformer.hpp"
-
-namespace pt {
-  namespace transforms {
-    namespace std {
-      class golomb_rice : public transformer {
-      public:
-        golomb_rice(unsigned int bytes); //number of bytes in deviation
-        ::std::pair<unsigned int, unsigned int> decode(unsigned int dataword);
-        unsigned int encode(::std::pair<unsigned int, unsigned int> pair);
-
-      private:
-        unsigned int base_mask;       //base mask
-        unsigned int dev_mask;        //deviation mask
-      };
-    }
-  }
-}
+#include "pt/transforms/std/transforms.hpp"
 
 pt::transforms::std::golomb_rice::golomb_rice(unsigned int bytes) {
     base_mask = (~0) << (8*bytes);

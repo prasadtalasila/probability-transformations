@@ -1,4 +1,6 @@
-#pragma once
+#ifndef EXPERIMENTS
+ #define EXPERIMENTS
+
 #include <cassert>
 #include <cmath>
 #include <vector>
@@ -70,3 +72,5 @@ namespace pt {
     };
   }
 }
+
+#endif

@@ -1,9 +1,7 @@
 #include <gtest/gtest.h>
 
-#include "pt/experiments/calculators/calculator_cd.cpp"
-#include "pt/generators/std/binomial.cpp"
-#include "pt/generators/std/geom.cpp"
-#include "pt/generators/std/increment.cpp"
+#include "pt/experiments/calculators/calculator.hpp"
+#include "pt/generators/std/distribution.hpp"
 
 TEST(calculator_cd, create) {
   std::vector<std::reference_wrapper<pt::generators::std::distribution>> gen;

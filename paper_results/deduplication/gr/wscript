@@ -4,17 +4,22 @@ def build(bld):
     bld.objects(source='binomial.cpp',
       target='binomial',
       includes=['include/'],
-      use=['aloha_includes', 'pt_includes', 'paper_results_includes']
+      use=['aloha_includes', 'pt_stlib', 'paper_results_includes']
+    )
+    bld.objects(source='gd_deduplication.cpp',
+      target='gd_deduplication',
+      includes=['include/'],
+      use=['aloha_includes', 'pt_stlib', 'paper_results_includes']
     )
     bld.objects(source='geom.cpp',
       target='geom',
       includes=['include/'],
-      use=['aloha_includes', 'pt_includes', 'paper_results_includes']
+      use=['aloha_includes', 'pt_stlib', 'paper_results_includes']
     )
     bld.objects(source='poisson.cpp',
       target='poisson',
       includes=['include/'],
-      use=['aloha_includes', 'pt_includes', 'paper_results_includes']
+      use=['aloha_includes', 'pt_stlib', 'paper_results_includes']
     )
     bld(features='cxx cxxprogram',
         source='gr_driver.cpp',
@@ -22,7 +27,8 @@ def build(bld):
         includes=['include/', '../'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['aloha_includes', 'pt_includes', 'paper_results_includes']
+        use = ['aloha_includes', 'pt_stlib', 'paper_results_includes',
+               'binomial ../deduplication gd_deduplication geom poisson uniform']
         )
 
 def paper_results(ctx):

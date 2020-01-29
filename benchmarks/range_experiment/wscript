@@ -1,9 +1,13 @@
 def build(bld):
+    bld.objects(source='range_experiment.cpp',
+                target='range_experiment',
+                use=['pt_stlib']
+    )
     bld(features='cxx cxxprogram',
-        source='driver.cpp',
+        source='range_experiment.cpp driver.cpp',
         target='driver',
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['pt_includes']
+        use = ['pt_stlib']
         )

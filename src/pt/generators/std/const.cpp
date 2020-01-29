@@ -7,24 +7,6 @@ any number of times.
 
 #include "pt/generators/std/distribution.hpp"
 
-namespace pt {
-  namespace generators {
-    namespace std {
-      class const_dist : public distribution {
-      public:
-        const_dist(unsigned int seed);
-        virtual ~const_dist();
-        void reset();
-        bool operator==(pt::generators::std::const_dist &other);
-        virtual unsigned int operator()() override;
-        virtual unsigned int operator()(unsigned int steps) override;
-      private:
-        unsigned int seed;
-      };
-    }
-  }
-}
-
 pt::generators::std::const_dist::const_dist(unsigned int seed)
  : seed(seed) { }
 

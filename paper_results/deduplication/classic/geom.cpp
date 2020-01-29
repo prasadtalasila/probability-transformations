@@ -1,24 +1,9 @@
-#ifndef CD_DEDUPLICATION
-#define CD_DEDUPLICATION
-#include "deduplication/classic/cd_deduplication.cpp"
-#endif
+#include <functional>
+#include <string>
+#include <vector>
 
-#include "pt/generators/std/geom.cpp"
-
-namespace paper_results {
-  namespace dedup {
-    namespace cd {
-      class geom_dedup : public cd_deduplication {
-        public:
-          geom_dedup();
-          ~geom_dedup();
-
-        protected:
-          virtual void run_once() override;
-      };
-    }
-  }
-}
+#include "cd_deduplication.hpp"
+#include "parameters.hpp"
 
 paper_results::dedup::cd::geom_dedup::geom_dedup() {
   gain_logger = new paper_results::logger {"geom_classic_dedup.log",

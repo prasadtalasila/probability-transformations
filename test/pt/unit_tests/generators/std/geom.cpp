@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "pt/generators/std/geom.cpp"
+#include "pt/generators/std/distribution.hpp"
 
 TEST(geometric_dist, create) {
   pt::generators::std::geometric_dist geom {0, 0.5};

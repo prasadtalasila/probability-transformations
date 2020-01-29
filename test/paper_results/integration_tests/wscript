@@ -8,7 +8,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['paper_results_includes', 'pt_includes', 'gtest', 'gtest_main']
+        use = ['paper_results_includes', 'pt_stlib', 'gtest', 'gtest_main']
         )
 
 def test(ctx):

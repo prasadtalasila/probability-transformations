@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "pt/generators/std/binomial.cpp"
+#include "pt/generators/std/distribution.hpp"
 
 TEST(binomial_dist, create) {
   pt::generators::std::binomial_dist binomial {0, 100, 0.5};

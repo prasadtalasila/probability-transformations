@@ -2,7 +2,7 @@
 #include <gtest/gtest.h>
 #include <stdexcept>
 
-#include "pt/table/table.cpp"
+#include "pt/table/table.hpp"
 #include "pt/util.hpp"
 
 TEST(table, empty_table) {

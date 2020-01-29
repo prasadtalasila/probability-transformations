@@ -2,33 +2,9 @@
 integer generator from uniform distribution.
 */
 
-#include <random>
 #include <tuple>
 
 #include "pt/generators/std/distribution.hpp"
-
-namespace pt {
-  namespace generators {
-    namespace std {
-      class uniform_dist : public distribution {
-      public:
-        //seed for MT64 generator and min,max are the range of numbers for uniform distribution
-        uniform_dist(unsigned int seed, unsigned int min, unsigned int max);
-        virtual ~uniform_dist();
-        void reset();
-        bool operator==(pt::generators::std::uniform_dist &other);
-        virtual unsigned int operator()() override;
-        unsigned int operator()(unsigned int steps) override;
-      private:
-        unsigned int seed;
-        unsigned int min;
-        unsigned int max;
-        ::std::mt19937_64 gen;
-        ::std::uniform_int_distribution<> uniform;
-      };
-    }
-  }
-}
 
 pt::generators::std::uniform_dist::uniform_dist(unsigned int seed,
     unsigned int min, unsigned int max) :

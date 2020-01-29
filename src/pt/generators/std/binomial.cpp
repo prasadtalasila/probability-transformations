@@ -2,33 +2,9 @@
 integer generator from binomial distribution.
 */
 
-#include <random>
 #include <tuple>
 
 #include "pt/generators/std/distribution.hpp"
-
-namespace pt {
-  namespace generators {
-    namespace std {
-      class binomial_dist : public distribution {
-      public:
-        //seed for MT64 generator and min,max are the range of numbers for binomial distribution
-        binomial_dist(unsigned int seed, unsigned int N, float prob);
-        virtual ~binomial_dist();
-        void reset();
-        bool operator==(pt::generators::std::binomial_dist &other);
-        virtual unsigned int operator()() override;
-        virtual unsigned int operator()(unsigned int steps) override;
-      private:
-        unsigned int seed;
-        unsigned int N;
-        float prob;
-        ::std::mt19937_64 gen;
-        ::std::binomial_distribution<> binomial;
-      };
-    }
-  }
-}
 
 pt::generators::std::binomial_dist::binomial_dist(unsigned int seed,
       unsigned int N, float prob) : seed(seed), N(N), prob(prob),

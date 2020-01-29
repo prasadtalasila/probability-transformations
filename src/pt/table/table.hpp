@@ -1,4 +1,5 @@
-#pragma once
+#ifndef TABLE
+ #define TABLE
 
 #include <map>
 #include <vector>
@@ -24,4 +25,9 @@ namespace pt {
     std::map<unsigned int, unsigned int> deduptable;
     unsigned int hash(unsigned int block);
   };
+
+  bool compare_tables(std::vector<pt::table>& lhs,
+    std::vector<pt::table>& rhs);
 }
+
+#endif

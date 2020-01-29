@@ -1,19 +1,6 @@
-#ifndef DEDUPLICATION
-#define DEDUPLICATION
-#include "deduplication/deduplication.cpp"
-#endif
-
-namespace paper_results {
-  namespace dedup {
-    namespace gd {
-      class gd_deduplication : public deduplication {
-        protected:
-          virtual float compression_gain(unsigned long long int Nblocks,
-            int Sdt) override;
-      };
-    }
-  }
-}
+#include "deduplication/gr/gd_deduplication.hpp"
+#include "parameters.hpp"
+#include "pt/experiments/calculators/calculator.hpp"
 
 float paper_results::dedup::gd::gd_deduplication::compression_gain(
   unsigned long long int Nblocks, int Sdt) {

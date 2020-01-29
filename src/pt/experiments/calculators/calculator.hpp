@@ -1,8 +1,9 @@
-#pragma once
+#ifndef CALCULATOR
+ #define CALCULATOR
 
-#include "pt/table/table.cpp"
-#include "pt/experiments/range_experiment.cpp"
+#include "pt/table/table.hpp"
 #include "pt/util.hpp"
+#include "pt/experiments/experiments.hpp"
 
 namespace pt {
   namespace experiments {
@@ -52,6 +53,46 @@ namespace pt {
 
           int m, Smd, Spi, Sp, Sd, f;
       };
+
+      /*
+      Common symbols used for the functions are:
+      m = block size in bytes
+      Smd = meta data of a file in bytes
+      N = number of blocks per file
+      Si = size of index (a positive integer)
+      Sdt = size of deduplication table (a positive integer)
+      f = number of files
+      CG = compression gain of classic deduplication
+
+      Spi = size of pivot index (a positive integer)
+      Sp =  size of pivot (a positive integer)
+      Sd =  size of deviation (a positive integer)
+      Sgdt = size of generalized deduplication table (a positive integer)
+      CGgd = compression gain of generalized deduplication
+
+      gd suffix = functions to be used for generalized deduplication
+      */
+
+      //Compression gain of the classic block matching deduplication schemes
+      double compression_gain(int m, int Smd, unsigned long long N, int Si,
+        int Sdt, int f=1);
+
+      //Compression gain of the generalized block matching deduplication schemes
+      double compression_gain_gd(int m, int Smd, unsigned long long N, int Spi,
+        int Sp, int Sd, int Sgdt, int f=1);
+
+      //deduplication table size of the classic block matching
+      //deduplication schemes for a given compression gain
+      int table_size(int m, int Smd, unsigned long long N, int Si,
+        double CG, int f=1);
+
+      //deduplication table size of the generalized block matching deduplication
+      //schemes for a given compression gain
+      unsigned int table_size_gd(int m, int Smd, unsigned long long int N,
+        int Spi, int Sp, int Sd, double CGgd, int f=1);
+
     }
   }
 }
+
+#endif

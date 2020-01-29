@@ -1,0 +1,14 @@
+from scripts.waf import utils
+
+def build(bld):
+    bld.objects(source='deduplication.cpp',
+                target='deduplication',
+                includes=['include/'],
+                use=['aloha_includes', 'pt_stlib', 'paper_results_includes']
+    )
+    bld.recurse('classic')
+    bld.recurse('gr')
+
+def paper_results(ctx):
+    ctx.recurse('classic')
+    ctx.recurse('gr')

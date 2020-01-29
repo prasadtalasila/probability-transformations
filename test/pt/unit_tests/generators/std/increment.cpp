@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "pt/generators/std/increment.cpp"
+#include "pt/generators/std/distribution.hpp"
 
 TEST(increment_dist, create) {
   pt::generators::std::increment_dist increment_dist1 {0, 1};

@@ -1,9 +1,11 @@
+#include <functional>
 #include <iostream>
+#include <list>
 
-#include "gr_wrapper.cpp"
+#include "gr_wrapper.hpp"
 #include "parameters.hpp"
-#include "pt/experiments/calculators/calculator_gd.cpp"
-#include "pt/generators/std/poisson.cpp"
+#include "pt/experiments/calculators/calculator.hpp"
+#include "pt/generators/std/distribution.hpp"
 
 int main() {
   auto pv = paper_results::poisson_parameters();

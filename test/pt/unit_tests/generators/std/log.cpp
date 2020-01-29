@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "pt/generators/std/log.cpp"
+#include "pt/generators/std/distribution.hpp"
 
 TEST(log_dist, create) {
   pt::generators::std::log_dist log_dist1 {5};

@@ -7,26 +7,6 @@ increment generator produces an arithmetic sequence
 
 #include "pt/generators/std/distribution.hpp"
 
-namespace pt {
-  namespace generators {
-    namespace std {
-      class log_dist : public distribution {
-      public:
-        log_dist(unsigned int base);
-        virtual ~log_dist();
-        void reset();
-        bool operator==(pt::generators::std::log_dist &other);
-        virtual unsigned int operator()() override;
-        virtual unsigned int operator()(unsigned int steps) override;
-      private:
-        unsigned int power = 0;
-        unsigned int base;
-        unsigned long long int multiplier = 1;
-      };
-    }
-  }
-}
-
 pt::generators::std::log_dist::log_dist(unsigned int base)
  : base(base) {
    assert(base > 0 &&

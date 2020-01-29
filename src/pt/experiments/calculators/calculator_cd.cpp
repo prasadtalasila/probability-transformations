@@ -1,5 +1,4 @@
-#include "calculator.cpp"
-#include "pt/experiments/calculators/util.hpp"
+#include "calculator.hpp"
 
 pt::experiments::calculators::calculator_cd::calculator_cd (
   pt::experiments::range_experiment& range_experiment,

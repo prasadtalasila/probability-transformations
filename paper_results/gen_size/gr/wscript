@@ -2,36 +2,40 @@ from scripts.waf import utils
 
 def build(bld):
     bld(features='cxx cxxprogram',
-        source='binomial.cpp',
+        source='../../parameters.cpp ' + '../../gr_wrapper.cpp ' +
+          'binomial.cpp',
         target='binomial',
         includes=['include/', '../'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['pt_includes', 'paper_results_includes']
+        use = ['pt_stlib', 'paper_results_includes']
         )
     bld(features='cxx cxxprogram',
-        source='geom.cpp',
+        source='../../parameters.cpp ' + '../../gr_wrapper.cpp ' +
+          'geom.cpp',
         target='geom',
         includes=['include/', '../'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['pt_includes', 'paper_results_includes']
+        use = ['pt_stlib', 'paper_results_includes']
         )
     bld(features='cxx cxxprogram',
-        source='poisson.cpp',
+        source='../../parameters.cpp ' + '../../gr_wrapper.cpp ' +
+          'poisson.cpp',
         target='poisson',
         includes=['include/', '../'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['pt_includes', 'paper_results_includes']
+        use = ['pt_stlib', 'paper_results_includes']
         )
     bld(features='cxx cxxprogram',
-        source='uniform.cpp',
+        source='../../parameters.cpp ' + '../../gr_wrapper.cpp ' +
+          'uniform.cpp',
         target='uniform',
         includes=['include/', '../'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['pt_includes', 'paper_results_includes']
+        use = ['pt_stlib', 'paper_results_includes']
         )
 
 def paper_results(ctx):

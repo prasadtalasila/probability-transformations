@@ -1,10 +1,9 @@
 #include <cmath>
 #include <gtest/gtest.h>
 
-#include "pt/table/table.cpp"
-#include "pt/experiments/single_experiment.cpp"
-#include "pt/generators/std/binomial.cpp"
-#include "pt/generators/std/geom.cpp"
+#include "pt/table/table.hpp"
+#include "pt/experiments/experiments.hpp"
+#include "pt/generators/std/distribution.hpp"
 
 TEST(single_experiment, create) {
   pt::generators::std::binomial_dist binomial {0, 100, 0.5};

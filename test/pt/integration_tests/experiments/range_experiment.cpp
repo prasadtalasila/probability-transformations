@@ -6,12 +6,7 @@
 
 #include <gtest/gtest.h>
 
-#include "pt/table/table.cpp"
-#include "pt/experiments/range_experiment.cpp"
-#include "pt/generators/std/binomial.cpp"
-#include "pt/generators/std/const.cpp"
-#include "pt/generators/std/geom.cpp"
-#include "pt/generators/std/increment.cpp"
+#include "pt/experiments/experiments.hpp"
 
 TEST(range_experiment, create_without_table) {
   std::vector<std::reference_wrapper<pt::generators::std::distribution>> gen;
@@ -95,8 +90,9 @@ TEST(range_experiment, fetch_tables) {
   auto deduptables = range_experiment.run();
   auto deduptables_common = range_experiment_single_table.run();
 
-  ASSERT_TRUE(compare_tables(deduptables, deduptables_exp));
-  ASSERT_TRUE(compare_tables(deduptables_common, deduptables_common_exp));
+  ASSERT_TRUE(pt::compare_tables(deduptables, deduptables_exp));
+  ASSERT_TRUE(pt::compare_tables(deduptables_common,
+    deduptables_common_exp));
 }
 
 TEST(range_experiment, fetch_table_after_creation_without_table) {
@@ -294,8 +290,8 @@ TEST(range_experiment, merge_tables) {
   auto merged_tables = range_experiment.run();
 
   ASSERT_TRUE(merged_table == merged_table_exp);
-  ASSERT_TRUE(compare_tables(delta_tables, delta_tables_exp));
-  ASSERT_TRUE(compare_tables(merged_tables, merged_tables_exp));
+  ASSERT_TRUE(pt::compare_tables(delta_tables, delta_tables_exp));
+  ASSERT_TRUE(pt::compare_tables(merged_tables, merged_tables_exp));
 }
 
 TEST(range_experiment, set_table) {
@@ -344,5 +340,5 @@ TEST(range_experiment, set_tables) {
   range_experiment.set_tables(tables_exp);
   auto tables = range_experiment.run();
 
-  ASSERT_TRUE(compare_tables(tables, tables_exp));
+  ASSERT_TRUE(pt::compare_tables(tables, tables_exp));
 }

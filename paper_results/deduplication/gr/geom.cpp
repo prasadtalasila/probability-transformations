@@ -1,34 +1,10 @@
-#ifndef DEDUPLICATION
-#define DEDUPLICATION
-#include "deduplication/deduplication.cpp"
-#endif
+#include <functional>
+#include <string>
+#include <vector>
 
-#ifndef GD_DEDUPLICATION
-#define GD_DEDUPLICATION
-#include "deduplication/gr/gd_deduplication.cpp"
-#endif
-
-#ifndef GR_WRAPPER
-#define GR_WRAPPER
-#include "gr_wrapper.cpp"
-#endif
-
-#include "pt/generators/std/geom.cpp"
-
-namespace paper_results {
-  namespace dedup {
-    namespace gd {
-      class geom_dedup : public gd_deduplication {
-        public:
-          geom_dedup();
-          ~geom_dedup();
-
-        protected:
-          virtual void run_once() override;
-      };
-    }
-  }
-}
+#include "deduplication/gr/gd_deduplication.hpp"
+#include "gr_wrapper.hpp"
+#include "parameters.hpp"
 
 paper_results::dedup::gd::geom_dedup::geom_dedup() {
   gain_logger = new paper_results::logger {"geom_GR_Dedup.log",
