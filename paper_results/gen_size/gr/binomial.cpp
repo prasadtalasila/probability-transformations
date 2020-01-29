@@ -1,10 +1,11 @@
+#include <functional>
 #include <iostream>
 #include <list>
 
-#include "gr_wrapper.cpp"
+#include "gr_wrapper.hpp"
 #include "parameters.hpp"
-#include "pt/experiments/calculators/calculator_gd.cpp"
-#include "pt/generators/std/binomial.cpp"
+#include "pt/experiments/calculators/calculator.hpp"
+#include "pt/generators/std/distribution.hpp"
 
 int main() {
   auto binomial_params = paper_results::binomial_parameters();

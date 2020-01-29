@@ -1,10 +1,7 @@
 #include <functional>
 #include <thread>
 
-#include "deduplication/gr/binomial.cpp"
-#include "deduplication/gr/geom.cpp"
-#include "deduplication/gr/poisson.cpp"
-#include "deduplication/gr/uniform.cpp"
+#include "deduplication/gr/gd_deduplication.hpp"
 
 int main() {
   std::vector<std::thread> thread_vec;

@@ -1,4 +1,5 @@
-#pragma once
+#ifndef LOGGER
+ #define LOGGER
 
 #include <string>
 
@@ -18,11 +19,4 @@ namespace paper_results {
   };
 }
 
-paper_results::logger::logger(std::string file_name, std::string header) {
-  aloha = aloha::aloha {path + file_name};
-  aloha.data(header);
-}
-
-void paper_results::logger::operator()(std::string string) {
-  aloha.data(string);
-}
+#endif

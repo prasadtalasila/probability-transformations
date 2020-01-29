@@ -6,26 +6,6 @@ increment generator produces an arithmetic sequence
 
 #include "pt/generators/std/distribution.hpp"
 
-namespace pt {
-  namespace generators {
-    namespace std {
-      class increment_dist : public distribution {
-      public:
-        increment_dist(unsigned int seed, unsigned int increment = 1);
-        virtual ~increment_dist();
-        void reset();
-        bool operator==(pt::generators::std::increment_dist &other);
-        virtual unsigned int operator()() override;
-        virtual unsigned int operator()(unsigned int steps) override;
-      private:
-        unsigned int seed;
-        unsigned int increment;
-        unsigned int current_value;
-      };
-    }
-  }
-}
-
 pt::generators::std::increment_dist::increment_dist(
   unsigned int seed, unsigned int increment)
  : seed(seed), increment(increment), current_value(seed) { }

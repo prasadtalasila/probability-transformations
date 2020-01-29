@@ -1,9 +1,10 @@
+#include <functional>
 #include <iostream>
 #include <list>
 
 #include "parameters.hpp"
-#include "pt/experiments/calculators/calculator_cd.cpp"
-#include "pt/generators/std/binomial.cpp"
+#include "pt/experiments/calculators/calculator.hpp"
+#include "pt/generators/std/distribution.hpp"
 
 int main() {
 

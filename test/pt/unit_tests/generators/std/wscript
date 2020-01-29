@@ -8,7 +8,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['pt_includes', 'gtest', 'gtest_main']
+        use = ['pt_stlib', 'gtest', 'gtest_main']
         )
     bld(features='cxx cxxprogram',
         source='const.cpp',
@@ -16,7 +16,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['pt_includes', 'gtest', 'gtest_main']
+        use = ['pt_stlib', 'gtest', 'gtest_main']
         )
     bld(features='cxx cxxprogram',
         source='geom.cpp',
@@ -24,7 +24,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['pt_includes', 'gtest', 'gtest_main']
+        use = ['pt_stlib', 'gtest', 'gtest_main']
         )
     bld(features='cxx cxxprogram',
         source='increment.cpp',
@@ -32,7 +32,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['pt_includes', 'gtest', 'gtest_main']
+        use = ['pt_stlib', 'gtest', 'gtest_main']
         )
     bld(features='cxx cxxprogram',
         source='log.cpp',
@@ -40,7 +40,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['pt_includes', 'gtest', 'gtest_main']
+        use = ['pt_stlib', 'gtest', 'gtest_main']
         )
     bld(features='cxx cxxprogram',
         source='poisson.cpp',
@@ -48,7 +48,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['pt_includes', 'gtest', 'gtest_main']
+        use = ['pt_stlib', 'gtest', 'gtest_main']
         )
     bld(features='cxx cxxprogram',
         source='uniform.cpp',
@@ -56,7 +56,7 @@ def build(bld):
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['pt_includes', 'gtest', 'gtest_main']
+        use = ['pt_stlib', 'gtest', 'gtest_main']
         )
 
 def test(ctx):

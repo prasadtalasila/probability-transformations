@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BLOCK_DISTRIBUTION
+ #define BLOCK_DISTRIBUTION
 
 #include <string>
 #include <vector>
@@ -34,3 +35,5 @@ namespace pt {
     }
   }
 }
+
+#endif

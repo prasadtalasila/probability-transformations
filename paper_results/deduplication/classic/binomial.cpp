@@ -1,24 +1,9 @@
-#ifndef CD_DEDUPLICATION
-#define CD_DEDUPLICATION
-#include "deduplication/classic/cd_deduplication.cpp"
-#endif
+#include <functional>
+#include <string>
+#include <vector>
 
-#include "pt/generators/std/binomial.cpp"
-
-namespace paper_results {
-  namespace dedup {
-    namespace cd {
-      class binomial_dedup : public cd_deduplication {
-        public:
-          binomial_dedup();
-          ~binomial_dedup();
-
-        protected:
-          virtual void run_once() override;
-      };
-    }
-  }
-}
+#include "deduplication/classic/cd_deduplication.hpp"
+#include "parameters.hpp"
 
 paper_results::dedup::cd::binomial_dedup::binomial_dedup() {
   gain_logger = new paper_results::logger {"binomial_classic_dedup.log",

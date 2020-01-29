@@ -1,12 +1,8 @@
 #include <gtest/gtest.h>
 
-#include "pt/experiments/calculators/calculator_gd.cpp"
-
 //TODO: change the generators to those of generalized deduplication
-
-#include "pt/generators/std/binomial.cpp"
-#include "pt/generators/std/geom.cpp"
-#include "pt/generators/std/increment.cpp"
+#include "pt/experiments/calculators/calculator.hpp"
+#include "pt/generators/std/distribution.hpp"
 
 TEST(calculator_gd, create) {
   std::vector<std::reference_wrapper<pt::generators::std::distribution>> gen;

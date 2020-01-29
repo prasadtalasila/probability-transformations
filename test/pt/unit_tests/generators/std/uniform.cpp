@@ -1,7 +1,7 @@
 #include <limits>
 #include <gtest/gtest.h>
 
-#include "pt/generators/std/uniform.cpp"
+#include "pt/generators/std/distribution.hpp"
 
 TEST(uniform_dist, create) {
   pt::generators::std::uniform_dist uniform {0, 0, 100};

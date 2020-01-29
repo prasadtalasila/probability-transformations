@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "pt/generators/std/const.cpp"
+#include "pt/generators/std/distribution.hpp"
 
 TEST(const_dist, create) {
   pt::generators::std::const_dist const_dist {0};

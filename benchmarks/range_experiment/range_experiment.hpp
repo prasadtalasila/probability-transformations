@@ -4,14 +4,7 @@
 #include <iostream>
 #include <list>
 
-#include "pt/generators/std/binomial.cpp"
-#include "pt/generators/std/const.cpp"
-#include "pt/generators/std/geom.cpp"
-#include "pt/generators/std/increment.cpp"
-#include "pt/generators/std/poisson.cpp"
-#include "pt/experiments/range_experiment.cpp"
-#include "pt/table/table.cpp"
-#include "pt/generators/std/uniform.cpp"
+#include "pt/experiments/experiments.hpp"
 
 class range_experiment {
   public:

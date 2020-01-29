@@ -2,7 +2,7 @@
 
 #include <gtest/gtest.h>
 
-#include "pt/transforms/std/golomb_rice.cpp"
+#include "pt/transforms/std/transforms.hpp"
 
 TEST(golomb_rice, create) {
   pt::transforms::std::golomb_rice gr {1};

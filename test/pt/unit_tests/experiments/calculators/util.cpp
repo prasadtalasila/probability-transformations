@@ -1,7 +1,7 @@
 #include <math.h>
 #include <gtest/gtest.h>
 
-#include "pt/experiments/calculators/util.hpp"
+#include "pt/experiments/calculators/calculator.hpp"
 
 TEST(util, compression_gain) {
   int m = 1024;

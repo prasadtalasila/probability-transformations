@@ -1,24 +1,9 @@
-#ifndef CD_DEDUPLICATION
-#define CD_DEDUPLICATION
-#include "deduplication/classic/cd_deduplication.cpp"
-#endif
+#include <functional>
+#include <string>
+#include <vector>
 
-#include "pt/generators/std/uniform.cpp"
-
-namespace paper_results {
-  namespace dedup {
-    namespace cd {
-      class uniform_dedup : public cd_deduplication {
-        public:
-          uniform_dedup();
-          ~uniform_dedup();
-
-        protected:
-          virtual void run_once() override;
-      };
-    }
-  }
-}
+#include "cd_deduplication.hpp"
+#include "parameters.hpp"
 
 paper_results::dedup::cd::uniform_dedup::uniform_dedup() {
   gain_logger = new paper_results::logger {"uniform_classic_dedup.log",

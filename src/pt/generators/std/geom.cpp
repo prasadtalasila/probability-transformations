@@ -2,32 +2,9 @@
 integer generator from geometric distribution.
 */
 
-#include <random>
 #include <tuple>
 
 #include "pt/generators/std/distribution.hpp"
-
-namespace pt {
-  namespace generators {
-    namespace std {
-      class geometric_dist : public distribution {
-      public:
-        //seed for MT64 generator and prob is the probability for geometric distribution
-        geometric_dist(unsigned int seed, float prob);
-        virtual ~geometric_dist();
-        void reset();
-        bool operator==(pt::generators::std::geometric_dist &other);
-        virtual unsigned int operator()() override;
-        virtual unsigned int operator()(unsigned int steps) override;
-      private:
-        unsigned int seed;
-        float prob;
-        ::std::mt19937_64 gen;
-        ::std::geometric_distribution<> gd;
-      };
-    }
-  }
-}
 
 pt::generators::std::geometric_dist::geometric_dist(unsigned int seed, float prob) :
     seed(seed), prob(prob), gen(seed), gd(prob) { }

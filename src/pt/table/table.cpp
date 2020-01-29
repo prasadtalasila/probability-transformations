@@ -151,7 +151,7 @@ bool pt::table::operator==(table const other) {
                     other.begin());
 }
 
-bool compare_tables(std::vector<pt::table>& lhs,
+bool pt::compare_tables(std::vector<pt::table>& lhs,
   std::vector<pt::table>& rhs) {
   if (lhs.size() != rhs.size())
     return false;

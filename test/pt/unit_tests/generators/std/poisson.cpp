@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "pt/generators/std/poisson.cpp"
+#include "pt/generators/std/distribution.hpp"
 
 TEST(poisson_dist, create) {
   pt::generators::std::poisson_dist poisson {0, 1};
