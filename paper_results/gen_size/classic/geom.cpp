@@ -14,8 +14,8 @@ generation_size" << std::endl;
     /*
     //run in sequential mode
     {
-      pt::generators::std::GeometricDist geom {0, *pv_itr};
-      std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
+      pt::generators::std::geometric_dist geom {0, *pv_itr};
+      std::vector<std::reference_wrapper<pt::generators::std::distribution>>
           gen;
       gen.push_back(geom);
       pt::experiments::range_experiment range_experiment {gen};
@@ -28,12 +28,12 @@ generation_size" << std::endl;
     //run in concurrent mode
     {
       unsigned int threads = 10;
-      std::list<pt::generators::std::GeometricDist> dist_list;
+      std::list<pt::generators::std::geometric_dist> dist_list;
       for (unsigned int i = 1; i <= threads; i++) {
-        dist_list.push_back(pt::generators::std::GeometricDist {i, *pv_itr});
+        dist_list.push_back(pt::generators::std::geometric_dist {i, *pv_itr});
       }
 
-      std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
+      std::vector<std::reference_wrapper<pt::generators::std::distribution>>
         gen(dist_list.begin(), dist_list.end());
       pt::experiments::range_experiment range_experiment {gen};
       pt::experiments::calculators::calculator_cd calc_cd {range_experiment};

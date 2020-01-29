@@ -15,11 +15,11 @@ void range_experiment::binomial_dist() {
 }
 
 void range_experiment::const_dist() {
-  std::list<pt::generators::std::const_distribution> dist_list ;
+  std::list<pt::generators::std::const_dist> dist_list ;
   for (unsigned int i = 1; i <= threads; i++) {
-    dist_list.push_back(pt::generators::std::const_distribution(1));
+    dist_list.push_back(pt::generators::std::const_dist(1));
   }
-  std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
+  std::vector<std::reference_wrapper<pt::generators::std::distribution>>
     gen(dist_list.begin(), dist_list.end());
 
   range_experiment_ptr = new pt::experiments::range_experiment {gen};
@@ -33,11 +33,11 @@ void range_experiment::geom_dist() {
 }
 
 void range_experiment::increment_dist() {
-  std::list<pt::generators::std::increment_distribution> dist_list ;
+  std::list<pt::generators::std::increment_dist> dist_list ;
   for (unsigned int i = 1; i <= threads; i++) {
-    dist_list.push_back(pt::generators::std::increment_distribution(i));
+    dist_list.push_back(pt::generators::std::increment_dist(i));
   }
-  std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
+  std::vector<std::reference_wrapper<pt::generators::std::distribution>>
     gen(dist_list.begin(), dist_list.end());
 
   range_experiment_ptr = new pt::experiments::range_experiment {gen};
@@ -68,11 +68,11 @@ void range_experiment::run_all() {
 //private methods
 
 void range_experiment::binomial_dist(unsigned int N, std::string s) {
-  std::list<pt::generators::std::BinomialDist> dist_list ;
+  std::list<pt::generators::std::binomial_dist> dist_list ;
   for (unsigned int i = 1; i <= threads; i++) {
-    dist_list.push_back(pt::generators::std::BinomialDist(i, N, 0.5));
+    dist_list.push_back(pt::generators::std::binomial_dist(i, N, 0.5));
   }
-  std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
+  std::vector<std::reference_wrapper<pt::generators::std::distribution>>
     gen(dist_list.begin(), dist_list.end());
 
   range_experiment_ptr = new pt::experiments::range_experiment {gen};
@@ -81,11 +81,11 @@ void range_experiment::binomial_dist(unsigned int N, std::string s) {
 }
 
 void range_experiment::geom_dist(double p, std::string s) {
-  std::list<pt::generators::std::GeometricDist> dist_list ;
+  std::list<pt::generators::std::geometric_dist> dist_list ;
   for (unsigned int i = 1; i <= threads; i++) {
-    dist_list.push_back(pt::generators::std::GeometricDist(i, p));
+    dist_list.push_back(pt::generators::std::geometric_dist(i, p));
   }
-  std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
+  std::vector<std::reference_wrapper<pt::generators::std::distribution>>
     gen(dist_list.begin(), dist_list.end());
 
   range_experiment_ptr = new pt::experiments::range_experiment {gen};
@@ -94,11 +94,11 @@ void range_experiment::geom_dist(double p, std::string s) {
 }
 
 void range_experiment::poisson_dist(unsigned int lambda, std::string s) {
-  std::list<pt::generators::std::PoissonDist> dist_list ;
+  std::list<pt::generators::std::poisson_dist> dist_list ;
   for (unsigned int i = 1; i <= threads; i++) {
-    dist_list.push_back(pt::generators::std::PoissonDist(i, lambda));
+    dist_list.push_back(pt::generators::std::poisson_dist(i, lambda));
   }
-  std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
+  std::vector<std::reference_wrapper<pt::generators::std::distribution>>
     gen(dist_list.begin(), dist_list.end());
 
   range_experiment_ptr = new pt::experiments::range_experiment {gen};
@@ -107,7 +107,7 @@ void range_experiment::poisson_dist(unsigned int lambda, std::string s) {
 }
 
 unsigned int range_experiment::run() {
-  pt::dedup::Table merged_table;
+  pt::table merged_table;
   for (unsigned long long int steps = 1; steps <= max_steps; steps++) {
     range_experiment_ptr->run(Nincrement);
     std::tie(merged_table, std::ignore) = range_experiment_ptr->
@@ -128,11 +128,11 @@ void range_experiment::time_experiment(std::string dist_name) {
 }
 
 void range_experiment::uniform_dist(unsigned long int max, std::string s) {
-  std::list<pt::generators::std::UniformDist> dist_list ;
+  std::list<pt::generators::std::uniform_dist> dist_list ;
   for (unsigned int i = 1; i <= threads; i++) {
-    dist_list.push_back(pt::generators::std::UniformDist(i, 0, max));
+    dist_list.push_back(pt::generators::std::uniform_dist(i, 0, max));
   }
-  std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
+  std::vector<std::reference_wrapper<pt::generators::std::distribution>>
     gen(dist_list.begin(), dist_list.end());
 
   range_experiment_ptr = new pt::experiments::range_experiment {gen};

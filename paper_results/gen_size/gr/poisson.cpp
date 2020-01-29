@@ -15,10 +15,10 @@ generation_size" << std::endl;
 
     //run in sequential mode
     {
-      pt::generators::std::PoissonDist poisson {0, *pv_itr};
+      pt::generators::std::poisson_dist poisson {0, *pv_itr};
       pt::transforms::std::golomb_rice gr {1};
       paper_results::gr_wrapper gr_wrapper {poisson, gr};
-      std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
+      std::vector<std::reference_wrapper<pt::generators::std::distribution>>
           gen;
       gen.push_back(gr_wrapper);
       pt::experiments::range_experiment range_experiment {gen};

@@ -10,7 +10,7 @@
 #include "pt/generators/std/increment.cpp"
 #include "pt/generators/std/poisson.cpp"
 #include "pt/experiments/range_experiment.cpp"
-#include "pt/dedup/table.cpp"
+#include "pt/table/table.cpp"
 #include "pt/generators/std/uniform.cpp"
 
 class range_experiment {

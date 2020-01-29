@@ -1,6 +1,6 @@
 #!/bin/bash
 
-echo -e "Processing the logs of Uniform Distribution..."
+echo -e "Processing the logs of Uniform distribution..."
 #create necessary directories
 mkdir -p data/uniform images/uniform
 

@@ -9,8 +9,8 @@
 #include "pt/generators/std/increment.cpp"
 
 TEST(calculator_gd, create) {
-  std::vector<std::reference_wrapper<pt::generators::std::Distribution>> gen;
-  pt::generators::std::BinomialDist binomial {0, 100, 0.5};
+  std::vector<std::reference_wrapper<pt::generators::std::distribution>> gen;
+  pt::generators::std::binomial_dist binomial {0, 100, 0.5};
   gen.push_back(binomial);
   pt::experiments::range_experiment range_experiment {gen};
 
@@ -20,8 +20,8 @@ TEST(calculator_gd, create) {
 }
 
 TEST(calculator_gd, compression_gain_binomial) {
-  std::vector<std::reference_wrapper<pt::generators::std::Distribution>> gen;
-  pt::generators::std::BinomialDist binomial {0, 100, 0.5};
+  std::vector<std::reference_wrapper<pt::generators::std::distribution>> gen;
+  pt::generators::std::binomial_dist binomial {0, 100, 0.5};
   gen.push_back(binomial);
   pt::experiments::range_experiment range_experiment {gen};
 
@@ -32,8 +32,8 @@ TEST(calculator_gd, compression_gain_binomial) {
 
 TEST(calculator_gd, compression_gain_geometric) {
   std::vector<std::reference_wrapper<
-  pt::generators::std::Distribution>> gen;
-  pt::generators::std::GeometricDist geom {0, (float) std::pow(10,-1)};
+  pt::generators::std::distribution>> gen;
+  pt::generators::std::geometric_dist geom {0, (float) std::pow(10,-1)};
   gen.push_back(geom);
 
   pt::experiments::range_experiment range_experiment {gen};
@@ -44,8 +44,8 @@ TEST(calculator_gd, compression_gain_geometric) {
 
 TEST(calculator_gd, compression_gain_increment) {
   std::vector<std::reference_wrapper<
-  pt::generators::std::Distribution>> gen;
-  pt::generators::std::increment_distribution increment_dist {1,5};
+  pt::generators::std::distribution>> gen;
+  pt::generators::std::increment_dist increment_dist {1,5};
   gen.push_back(increment_dist);
 
   pt::experiments::range_experiment range_experiment {gen};

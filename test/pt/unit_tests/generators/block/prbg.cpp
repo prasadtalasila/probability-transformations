@@ -6,19 +6,19 @@ void _print_vector_uint8(std::vector<uint8_t> v);
 
 TEST(prbg, initialize) {
   pt::generators::block::config cf {1024, 0, "mt"};
-  pt::generators::block::PRBG prbg {cf};
+  pt::generators::block::prbg prbg {cf};
   SUCCEED();
 }
 
 TEST(prbg, read_config) {
   pt::generators::block::config cf {1024, 0, "mt"};
-  pt::generators::block::PRBG prbg {cf};
+  pt::generators::block::prbg prbg {cf};
   ASSERT_TRUE(cf == prbg.read_config());
 }
 
 TEST(prbg, generate_random_bytes) {
   pt::generators::block::config cf {1024, 0, "mt"};
-  pt::generators::block::PRBG prbg {cf};
+  pt::generators::block::prbg prbg {cf};
   std::vector<uint8_t> rdata = prbg.next_bytes();
   ASSERT_TRUE(rdata.size() == 128);
 }
@@ -29,7 +29,7 @@ TEST(prbg, verify_generated_random_bytes) {
           {149,92,128,71,215,199,99,55};
   std::vector<uint8_t> rdata;
 
-  pt::generators::block::PRBG prbg {cf};
+  pt::generators::block::prbg prbg {cf};
   rdata = prbg.next_bytes();
 
   ASSERT_TRUE(rdata.size() == 8);
@@ -42,7 +42,7 @@ TEST(prbg, verify_with_zero_seed) {
           {190,118,38,91,73,236,74,41};
   std::vector<uint8_t> rdata;
 
-  pt::generators::block::PRBG prbg {cf};
+  pt::generators::block::prbg prbg {cf};
   rdata = prbg.next_bytes();
 
   //_print_vector_uint8(rdata);
@@ -71,7 +71,7 @@ TEST(prbg, verify_1024_random_bits) {
            139,167,150,155, 77,240, 25,220};
   std::vector<uint8_t> rdata;
 
-  pt::generators::block::PRBG prbg {cf};
+  pt::generators::block::prbg prbg {cf};
   rdata = prbg.next_bytes();
 
   ASSERT_TRUE(rdata.size() == 128);

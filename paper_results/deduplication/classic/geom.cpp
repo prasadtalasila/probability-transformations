@@ -41,12 +41,12 @@ paper_results::dedup::cd::geom_dedup::~geom_dedup() {
 void paper_results::dedup::cd::geom_dedup::run_once() {
   auto pv = paper_results::geom_parameters();
   for (auto prob : pv) {
-    std::list<pt::generators::std::GeometricDist> dist_list;
+    std::list<pt::generators::std::geometric_dist> dist_list;
     for (unsigned int i = 1; i <= paper_results::threads; i++) {
-      dist_list.push_back(pt::generators::std::GeometricDist {i, prob});
+      dist_list.push_back(pt::generators::std::geometric_dist {i, prob});
     }
 
-    std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
+    std::vector<std::reference_wrapper<pt::generators::std::distribution>>
       gen(dist_list.begin(), dist_list.end());
     pt::experiments::range_experiment range_experiment {gen};
     params_string = std::to_string(prob);

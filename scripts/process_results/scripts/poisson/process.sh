@@ -1,6 +1,6 @@
 #!/bin/bash
 
-echo -e "Processing the logs of Poisson Distribution..."
+echo -e "Processing the logs of Poisson distribution..."
 #create necessary directories
 mkdir -p data/poisson images/poisson
 

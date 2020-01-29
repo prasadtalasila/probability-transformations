@@ -41,12 +41,12 @@ paper_results::dedup::cd::poisson_dedup::~poisson_dedup() {
 void paper_results::dedup::cd::poisson_dedup::run_once() {
   auto pv = paper_results::poisson_parameters();
   for (auto lambda : pv) {
-    std::list<pt::generators::std::PoissonDist> dist_list;
+    std::list<pt::generators::std::poisson_dist> dist_list;
     for (unsigned int i = 1; i <= paper_results::threads; i++) {
-      dist_list.push_back(pt::generators::std::PoissonDist {i, lambda});
+      dist_list.push_back(pt::generators::std::poisson_dist {i, lambda});
     }
 
-    std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
+    std::vector<std::reference_wrapper<pt::generators::std::distribution>>
       gen(dist_list.begin(), dist_list.end());
     pt::experiments::range_experiment range_experiment {gen};
     params_string = std::to_string(lambda);

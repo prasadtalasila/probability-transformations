@@ -6,8 +6,8 @@
 #include "pt/generators/std/increment.cpp"
 
 TEST(calculator_cd, create) {
-  std::vector<std::reference_wrapper<pt::generators::std::Distribution>> gen;
-  pt::generators::std::BinomialDist binomial {0, 100, 0.5};
+  std::vector<std::reference_wrapper<pt::generators::std::distribution>> gen;
+  pt::generators::std::binomial_dist binomial {0, 100, 0.5};
   gen.push_back(binomial);
   pt::experiments::range_experiment range_experiment {gen};
 
@@ -18,8 +18,8 @@ TEST(calculator_cd, create) {
 
 TEST(calculator_table_size, insufficient_Nblocks_limit) {
   std::vector<std::reference_wrapper<
-  pt::generators::std::Distribution>> gen;
-  pt::generators::std::BinomialDist binomial {0, 100, 0.5};
+  pt::generators::std::distribution>> gen;
+  pt::generators::std::binomial_dist binomial {0, 100, 0.5};
   gen.push_back(binomial);
 
   pt::experiments::range_experiment range_experiment {gen};
@@ -34,8 +34,8 @@ the given Nblocks_limit");
 
 TEST(calculator_table_size, small_table_with_incremental) {
   std::vector<std::reference_wrapper<
-  pt::generators::std::Distribution>> gen;
-  pt::generators::std::increment_distribution increment_dist {1,5};
+  pt::generators::std::distribution>> gen;
+  pt::generators::std::increment_dist increment_dist {1,5};
   gen.push_back(increment_dist);
 
   pt::experiments::range_experiment range_experiment {gen};
@@ -47,8 +47,8 @@ TEST(calculator_table_size, small_table_with_incremental) {
 
 TEST(calculator_table_size, small_table_with_binomial) {
   std::vector<std::reference_wrapper<
-  pt::generators::std::Distribution>> gen;
-  pt::generators::std::BinomialDist binomial {0, 100, 0.5};
+  pt::generators::std::distribution>> gen;
+  pt::generators::std::binomial_dist binomial {0, 100, 0.5};
   gen.push_back(binomial);
 
   pt::experiments::range_experiment range_experiment {gen};
@@ -60,8 +60,8 @@ TEST(calculator_table_size, small_table_with_binomial) {
 
 TEST(calculator_table_size, large_table_with_incremental) {
   std::vector<std::reference_wrapper<
-  pt::generators::std::Distribution>> gen;
-  pt::generators::std::increment_distribution increment_dist {1,5};
+  pt::generators::std::distribution>> gen;
+  pt::generators::std::increment_dist increment_dist {1,5};
   gen.push_back(increment_dist);
 
   pt::experiments::range_experiment range_experiment {gen};
@@ -74,8 +74,8 @@ TEST(calculator_table_size, large_table_with_incremental) {
 
 TEST(calculator_table_size, large_table_with_binomial) {
   std::vector<std::reference_wrapper<
-  pt::generators::std::Distribution>> gen;
-  pt::generators::std::BinomialDist binomial {0, 1000, 0.5};
+  pt::generators::std::distribution>> gen;
+  pt::generators::std::binomial_dist binomial {0, 1000, 0.5};
   gen.push_back(binomial);
 
   pt::experiments::range_experiment range_experiment {gen};
@@ -87,8 +87,8 @@ TEST(calculator_table_size, large_table_with_binomial) {
 }
 
 TEST(calculator_cd, compression_gain_binomial) {
-  std::vector<std::reference_wrapper<pt::generators::std::Distribution>> gen;
-  pt::generators::std::BinomialDist binomial {0, 100, 0.5};
+  std::vector<std::reference_wrapper<pt::generators::std::distribution>> gen;
+  pt::generators::std::binomial_dist binomial {0, 100, 0.5};
   gen.push_back(binomial);
   pt::experiments::range_experiment range_experiment {gen};
 
@@ -99,8 +99,8 @@ TEST(calculator_cd, compression_gain_binomial) {
 
 TEST(calculator_cd, compression_gain_geometric) {
   std::vector<std::reference_wrapper<
-  pt::generators::std::Distribution>> gen;
-  pt::generators::std::GeometricDist geom {0, (float) std::pow(10,-1)};
+  pt::generators::std::distribution>> gen;
+  pt::generators::std::geometric_dist geom {0, (float) std::pow(10,-1)};
   gen.push_back(geom);
 
   pt::experiments::range_experiment range_experiment {gen};
@@ -111,8 +111,8 @@ TEST(calculator_cd, compression_gain_geometric) {
 
 TEST(calculator_cd, compression_gain_increment) {
   std::vector<std::reference_wrapper<
-  pt::generators::std::Distribution>> gen;
-  pt::generators::std::increment_distribution increment_dist {1,5};
+  pt::generators::std::distribution>> gen;
+  pt::generators::std::increment_dist increment_dist {1,5};
   gen.push_back(increment_dist);
 
   pt::experiments::range_experiment range_experiment {gen};

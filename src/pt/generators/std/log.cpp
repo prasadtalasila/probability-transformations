@@ -10,12 +10,12 @@ increment generator produces an arithmetic sequence
 namespace pt {
   namespace generators {
     namespace std {
-      class log_distribution : public Distribution {
+      class log_dist : public distribution {
       public:
-        log_distribution(unsigned int base);
-        virtual ~log_distribution();
+        log_dist(unsigned int base);
+        virtual ~log_dist();
         void reset();
-        bool operator==(pt::generators::std::log_distribution &other);
+        bool operator==(pt::generators::std::log_dist &other);
         virtual unsigned int operator()() override;
         virtual unsigned int operator()(unsigned int steps) override;
       private:
@@ -27,23 +27,23 @@ namespace pt {
   }
 }
 
-pt::generators::std::log_distribution::log_distribution(unsigned int base)
+pt::generators::std::log_dist::log_dist(unsigned int base)
  : base(base) {
    assert(base > 0 &&
      "Invalid base value for log generator");
  }
 
-pt::generators::std::log_distribution::~log_distribution() { }
+pt::generators::std::log_dist::~log_dist() { }
 
-void pt::generators::std::log_distribution::reset() { }
+void pt::generators::std::log_dist::reset() { }
 
-bool pt::generators::std::log_distribution::operator==(
-  pt::generators::std::log_distribution &other) {
+bool pt::generators::std::log_dist::operator==(
+  pt::generators::std::log_dist &other) {
     return ::std::tie(base, power, multiplier) ==
            ::std::tie(other.base, other.power, other.multiplier) ;
 }
 
-unsigned int pt::generators::std::log_distribution::operator()() {
+unsigned int pt::generators::std::log_dist::operator()() {
   auto value = multiplier*(::std::pow(base,power));
   multiplier++;
   if (multiplier % base == 0) {
@@ -53,7 +53,7 @@ unsigned int pt::generators::std::log_distribution::operator()() {
   return value;
 }
 
-unsigned int pt::generators::std::log_distribution::operator()(
+unsigned int pt::generators::std::log_dist::operator()(
   unsigned int steps) {
   auto i = steps;
   while (i-- > 1)

@@ -10,7 +10,7 @@ def build(bld):
         linkflags=['-pthread'],
         use = ['pt_includes', 'gtest', 'gtest_main']
     )
-    bld.recurse('dedup')
+    bld.recurse('table')
     bld.recurse('experiments')
     bld.recurse('generators/block')
     bld.recurse('generators/std')
@@ -19,7 +19,7 @@ def build(bld):
 def test(ctx):
     print(os.getcwd())
     utils.exec_command(ctx, './build/test/pt/unit_tests/util')
-    ctx.recurse('dedup')
+    ctx.recurse('table')
     ctx.recurse('experiments')
     ctx.recurse('generators/block')
     ctx.recurse('generators/std')

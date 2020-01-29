@@ -18,7 +18,7 @@ relationship between compression gain and Nblocks.
 unsigned long long int pt::experiments::calculators::calculator::blocks (
   float CG) {
   //empty tables of range experiment
-  range_experiment.set_tables(pt::dedup::Table {});
+  range_experiment.set_tables(pt::table {});
   auto table_vec = range_experiment.run();
   unsigned int threads = table_vec.size();
 
@@ -37,7 +37,7 @@ unsigned int pt::experiments::calculators::calculator::table_size(
   unsigned long long int Nblocks_limit) {
 
   //empty tables of range experiment
-  range_experiment.set_tables(pt::dedup::Table {});
+  range_experiment.set_tables(pt::table {});
   auto table_vec = range_experiment.run();
   unsigned int threads = table_vec.size();
 
@@ -64,7 +64,7 @@ unsigned long long int pt::experiments::calculators::calculator::iterate_blocks(
   unsigned int Nincrement = std::pow(10,3);
   int Sdt = 0;
   float CG_est;
-  pt::dedup::Table low_table, high_table;
+  pt::table low_table, high_table;
 
   Nblocks_est = 0;
   while (Nincrement > 0) {
@@ -96,7 +96,7 @@ std::pair<unsigned long long int, unsigned int>
 
   unsigned long long int Nblocks_est = 0;
   unsigned int Nincrement = std::pow(10,3);
-  pt::dedup::Table low_table, high_table;
+  pt::table low_table, high_table;
 
   while (Nincrement > 0) {
     range_experiment.set_tables(low_table);

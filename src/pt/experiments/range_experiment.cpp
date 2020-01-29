@@ -9,7 +9,7 @@
 
 //start all experiments with empty deduptable
 pt::experiments::range_experiment::range_experiment(const
-  std::vector<std::reference_wrapper<pt::generators::std::Distribution>> gen) {
+  std::vector<std::reference_wrapper<pt::generators::std::distribution>> gen) {
   assert(gen.size() > 0 &&
     "Not even one generator provided for RangeExperiment");
 
@@ -21,8 +21,8 @@ pt::experiments::range_experiment::range_experiment(const
 }
 
 pt::experiments::range_experiment::range_experiment(const
-  std::vector<std::reference_wrapper<pt::generators::std::Distribution>> gen,
-  std::vector<pt::dedup::Table> deduptables) {
+  std::vector<std::reference_wrapper<pt::generators::std::distribution>> gen,
+  std::vector<pt::table> deduptables) {
   assert(gen.size() == deduptables.size() &&
     "Unequal number of generators and deduptables \
      provided for RangeExperiment");
@@ -38,10 +38,10 @@ pt::experiments::range_experiment::range_experiment(const
 }
 
 pt::experiments::range_experiment::range_experiment(const
-  std::vector<std::reference_wrapper<pt::generators::std::Distribution>> gen,
-  pt::dedup::Table deduptable) {
+  std::vector<std::reference_wrapper<pt::generators::std::distribution>> gen,
+  pt::table deduptable) {
   //copy the same base deduptable to all experiments
-  std::vector<pt::dedup::Table> deduptables;
+  std::vector<pt::table> deduptables;
   for (auto itr = gen.begin(); itr != gen.end(); itr++) {
     deduptables.push_back(deduptable);
   }
@@ -56,13 +56,13 @@ pt::experiments::range_experiment::range_experiment(const
   }
 }
 
-std::vector<pt::dedup::Table> pt::experiments::range_experiment::run(
+std::vector<pt::table> pt::experiments::range_experiment::run(
   const unsigned long long int Nblocks) {
   return run(experiments.size(), Nblocks);
 }
 
 
-std::vector<pt::dedup::Table> pt::experiments::range_experiment::run(
+std::vector<pt::table> pt::experiments::range_experiment::run(
   const unsigned int req_threads,
   const unsigned long long int Nblocks) {
   assert(req_threads > 0 &&
@@ -71,7 +71,7 @@ std::vector<pt::dedup::Table> pt::experiments::range_experiment::run(
   assert(req_threads <= experiments.size() &&
     "Not enough threads in the present range_experiment object");
 
-  std::vector<pt::dedup::Table> deduptables;
+  std::vector<pt::table> deduptables;
   unsigned int thread_count = 0;
   if (Nblocks > 0) {
     std::vector<std::thread> thread_vec;
@@ -97,11 +97,11 @@ std::vector<pt::dedup::Table> pt::experiments::range_experiment::run(
   return deduptables;
 }
 
-std::pair<pt::dedup::Table, std::vector<pt::dedup::Table>>
+std::pair<pt::table, std::vector<pt::table>>
   pt::experiments::range_experiment::merge_tables(
-  pt::dedup::Table base_table) {
-  pt::dedup::Table merged_table;
-  std::vector<pt::dedup::Table> delta_tables;
+  pt::table base_table) {
+  pt::table merged_table;
+  std::vector<pt::table> delta_tables;
   //take deduptables from experiments and prepare delta_tables vector
   auto exp_itr = experiments.begin();
   while (exp_itr != experiments.end()) {
@@ -126,12 +126,12 @@ std::pair<pt::dedup::Table, std::vector<pt::dedup::Table>>
     exp_itr++;
   }
 
-  return std::pair<pt::dedup::Table, std::vector<pt::dedup::Table>>(
+  return std::pair<pt::table, std::vector<pt::table>>(
     merged_table, delta_tables);
 }
 
 void pt::experiments::range_experiment::set_tables(
-  std::vector<pt::dedup::Table> deduptables) {
+  std::vector<pt::table> deduptables) {
   assert(experiments.size() == deduptables.size() &&
     "Unequal number of generators and deduptables \
      provided for RangeExperiment");
@@ -146,7 +146,7 @@ void pt::experiments::range_experiment::set_tables(
 }
 
 void pt::experiments::range_experiment::set_tables(
-  pt::dedup::Table common_table) {
+  pt::table common_table) {
   auto exp_itr = experiments.begin();
   common_table.entries();
   while (exp_itr != experiments.end()) {

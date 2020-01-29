@@ -54,14 +54,14 @@ void paper_results::dedup::gd::binomial_dedup::run_once() {
     //setup the experiment
     std::list<paper_results::gr_wrapper> dist_list;
     for (unsigned int i = 1; i <= paper_results::threads; i++) {
-      pt::generators::std::BinomialDist binomial
+      pt::generators::std::binomial_dist binomial
         {0, bp_itr.first, bp_itr.second};
       pt::transforms::std::golomb_rice gr {1};
       paper_results::gr_wrapper gr_wrapper {binomial, gr};
       dist_list.push_back(gr_wrapper);
     }
 
-    std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
+    std::vector<std::reference_wrapper<pt::generators::std::distribution>>
       gen(dist_list.begin(), dist_list.end());
     pt::experiments::range_experiment range_experiment {gen};
     params_string = std::to_string(bp_itr.first) + ","

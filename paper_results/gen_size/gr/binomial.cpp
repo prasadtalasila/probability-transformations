@@ -15,11 +15,11 @@ generation_size" << std::endl;
 
     //run in sequential mode
     {
-      pt::generators::std::BinomialDist binomial
+      pt::generators::std::binomial_dist binomial
         {0, bp_itr.first, bp_itr.second};
       pt::transforms::std::golomb_rice gr {1};
       paper_results::gr_wrapper gr_wrapper {binomial, gr};
-      std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
+      std::vector<std::reference_wrapper<pt::generators::std::distribution>>
           gen;
       gen.push_back(gr_wrapper);
       pt::experiments::range_experiment range_experiment {gen};

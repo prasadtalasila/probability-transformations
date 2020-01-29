@@ -42,12 +42,12 @@ void paper_results::dedup::cd::uniform_dedup::run_once() {
   auto Maxv = paper_results::uniform_parameters();
   unsigned int min = 0;
   for (auto max : Maxv) {
-    std::list<pt::generators::std::UniformDist> dist_list;
+    std::list<pt::generators::std::uniform_dist> dist_list;
     for (unsigned int i = 1; i <= paper_results::threads; i++) {
-      dist_list.push_back(pt::generators::std::UniformDist {i, min, max});
+      dist_list.push_back(pt::generators::std::uniform_dist {i, min, max});
     }
 
-    std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
+    std::vector<std::reference_wrapper<pt::generators::std::distribution>>
       gen(dist_list.begin(), dist_list.end());
     pt::experiments::range_experiment range_experiment {gen};
     params_string = std::to_string(min) + "," + std::to_string(max);

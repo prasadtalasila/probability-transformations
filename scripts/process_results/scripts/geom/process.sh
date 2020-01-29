@@ -1,6 +1,6 @@
 #!/bin/bash
 
-echo -e "Processing the logs of Geometric Distribution..."
+echo -e "Processing the logs of Geometric distribution..."
 #create necessary directories
 mkdir -p data/geom images/geom
 

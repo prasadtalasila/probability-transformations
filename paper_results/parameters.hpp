@@ -117,7 +117,7 @@ std::vector<unsigned int> paper_results::uniform_parameters() {
 }
 
 std::vector<unsigned long long int> paper_results::Nblocks_vector() {
-  pt::generators::std::log_distribution log {10};
+  pt::generators::std::log_dist log {10};
   std::vector<unsigned long long int> Nblocks_vec;
   unsigned long long int number;
 

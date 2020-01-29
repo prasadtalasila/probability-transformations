@@ -5,7 +5,7 @@
 #include "pt/generators/std/const.cpp"
 
 TEST(gr_wrapper, create) {
-  pt::generators::std::BinomialDist binomial {0, 100, 0.5};
+  pt::generators::std::binomial_dist binomial {0, 100, 0.5};
   pt::transforms::std::golomb_rice gr {1};
 
   paper_results::gr_wrapper gr_wrapper {binomial, gr};
@@ -14,7 +14,7 @@ TEST(gr_wrapper, create) {
 }
 
 TEST(gr_wrapper, binomial_single_run) {
-  pt::generators::std::BinomialDist binomial {0, 100, 0.5};
+  pt::generators::std::binomial_dist binomial {0, 100, 0.5};
   pt::transforms::std::golomb_rice gr {1};
   paper_results::gr_wrapper gr_wrapper {binomial, gr};
 
@@ -24,7 +24,7 @@ TEST(gr_wrapper, binomial_single_run) {
 }
 
 TEST(gr_wrapper, binomial_large_run) {
-  pt::generators::std::BinomialDist binomial {100, 100, 0.5};
+  pt::generators::std::binomial_dist binomial {100, 100, 0.5};
   pt::transforms::std::golomb_rice gr {1};
   paper_results::gr_wrapper gr_wrapper {binomial, gr};
 
@@ -34,7 +34,7 @@ TEST(gr_wrapper, binomial_large_run) {
 }
 
 TEST(gr_wrapper, const_large_run) {
-  pt::generators::std::const_distribution const_dist {1000};
+  pt::generators::std::const_dist const_dist {1000};
   pt::transforms::std::golomb_rice gr {1};
   paper_results::gr_wrapper gr_wrapper {const_dist, gr};
   auto result = gr_wrapper();

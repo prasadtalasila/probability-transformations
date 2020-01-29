@@ -1,6 +1,6 @@
 #!/bin/bash
 
-echo -e ">>>Processing the logs of Binomial Distribution..."
+echo -e ">>>Processing the logs of Binomial distribution..."
 #create necessary directories
 mkdir -p data/binomial images/binomial
 

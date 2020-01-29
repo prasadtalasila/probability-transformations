@@ -16,11 +16,11 @@ namespace pt {
         bool operator==(const config &other);
       };
 
-      //pseudo random block generator (PRBG) based on GNU's GMP library
-      class PRBG {
+      //pseudo random block generator (prbg) based on GNU's GMP library
+      class prbg {
         public:
-          PRBG(config cf);
-          ~PRBG();
+          prbg(config cf);
+          ~prbg();
           std::vector<uint8_t> next_bytes();
           config read_config();
 

@@ -53,13 +53,13 @@ void paper_results::dedup::gd::geom_dedup::run_once() {
   for (auto prob : pv) {
     std::list<paper_results::gr_wrapper> dist_list;
     for (unsigned int i = 1; i <= paper_results::threads; i++) {
-      pt::generators::std::GeometricDist geom {i, prob};
+      pt::generators::std::geometric_dist geom {i, prob};
       pt::transforms::std::golomb_rice gr {1};
       paper_results::gr_wrapper gr_wrapper {geom, gr};
       dist_list.push_back(gr_wrapper);
     }
 
-    std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
+    std::vector<std::reference_wrapper<pt::generators::std::distribution>>
       gen(dist_list.begin(), dist_list.end());
     pt::experiments::range_experiment range_experiment {gen};
     params_string = std::to_string(prob);

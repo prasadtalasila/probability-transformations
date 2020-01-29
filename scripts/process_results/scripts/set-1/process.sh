@@ -1,6 +1,6 @@
 #!/bin/bash
 
-echo -e "Processing the logs of Four Distributions to create combined plots..."
+echo -e "Processing the logs of Four distributions to create combined plots..."
 #create necessary directories
 mkdir -p data/set-1 images/set-1
 

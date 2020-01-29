@@ -42,13 +42,13 @@ void paper_results::dedup::cd::binomial_dedup::run_once() {
   auto binomial_params = paper_results::binomial_parameters();
   for (auto bp_itr : binomial_params) {
     //setup the experiment
-    std::list<pt::generators::std::BinomialDist> dist_list;
+    std::list<pt::generators::std::binomial_dist> dist_list;
     for (unsigned int i = 1; i <= paper_results::threads; i++) {
-      dist_list.push_back(pt::generators::std::BinomialDist
+      dist_list.push_back(pt::generators::std::binomial_dist
         {i, bp_itr.first, bp_itr.second});
     }
 
-    std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
+    std::vector<std::reference_wrapper<pt::generators::std::distribution>>
       gen(dist_list.begin(), dist_list.end());
     pt::experiments::range_experiment range_experiment {gen};
     params_string = std::to_string(bp_itr.first) + ","

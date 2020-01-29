@@ -17,11 +17,11 @@ generation_size" << std::endl;
 
     //run in sequential mode
     {
-      pt::generators::std::UniformDist uniform {0, min,
+      pt::generators::std::uniform_dist uniform {0, min,
         static_cast<unsigned int>(*Maxv_itr)};
       pt::transforms::std::golomb_rice gr {1};
       paper_results::gr_wrapper gr_wrapper {uniform, gr};
-      std::vector<std::reference_wrapper<pt::generators::std::Distribution>>
+      std::vector<std::reference_wrapper<pt::generators::std::distribution>>
           gen;
       gen.push_back(gr_wrapper);
       pt::experiments::range_experiment range_experiment {gen};

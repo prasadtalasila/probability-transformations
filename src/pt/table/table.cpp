@@ -2,18 +2,18 @@
 #include <iostream>
 #include <utility>
 
-#include "dedup.hpp"
+#include "table.hpp"
 #include "pt/util.hpp"
 
-pt::dedup::Table::Table() { }
+pt::table::table() { }
 
-unsigned int pt::dedup::Table::entries() const {
+unsigned int pt::table::entries() const {
   return deduptable.size();
 }
 
-std::vector<float> pt::dedup::Table::pdf() {
+std::vector<float> pt::table::pdf() {
   std::vector<float> pdf_vector;
-  auto freq_vector = pt::dedup::Table::frequencies();
+  auto freq_vector = pt::table::frequencies();
   unsigned int total_blocks = 0;
 
   for (auto i : freq_vector)
@@ -27,7 +27,7 @@ std::vector<float> pt::dedup::Table::pdf() {
   return pdf_vector;
 }
 
-std::vector<float> pt::dedup::Table::originalPdf() {
+std::vector<float> pt::table::originalPdf() {
   std::map<unsigned int, unsigned int> newtable(deduptable);
   int frequency = 0;
   unsigned int total_blocks = 0;
@@ -59,7 +59,7 @@ std::vector<float> pt::dedup::Table::originalPdf() {
   return pdf_vector;
 }
 
-std::vector<unsigned int> pt::dedup::Table::frequencies() {
+std::vector<unsigned int> pt::table::frequencies() {
   std::vector<unsigned int> freq_vector;
   for(std::map<unsigned int, unsigned int>::iterator itr = deduptable.begin();
     itr != deduptable.end(); ++itr) {
@@ -71,7 +71,7 @@ std::vector<unsigned int> pt::dedup::Table::frequencies() {
   return freq_vector;
 }
 
-bool pt::dedup::Table::insert(unsigned int block) {
+bool pt::table::insert(unsigned int block) {
   auto index = hash(block);
   bool status;
   unsigned int frequency = 1;
@@ -86,7 +86,7 @@ bool pt::dedup::Table::insert(unsigned int block) {
   return status;
 }
 
-bool pt::dedup::Table::insert(unsigned int block, unsigned int frequency) {
+bool pt::table::insert(unsigned int block, unsigned int frequency) {
   //compute index later using a hash function
   auto index = hash(block);
   bool status = false;
@@ -96,19 +96,19 @@ bool pt::dedup::Table::insert(unsigned int block, unsigned int frequency) {
 }
 
 std::map<unsigned int, unsigned int>::iterator
- pt::dedup::Table::find(unsigned int block) {
+ pt::table::find(unsigned int block) {
   return deduptable.find(block);
 }
 
-std::map<unsigned int, unsigned int>::const_iterator pt::dedup::Table::begin() const {
+std::map<unsigned int, unsigned int>::const_iterator pt::table::begin() const {
   return deduptable.begin();
 }
 
-std::map<unsigned int, unsigned int>::const_iterator pt::dedup::Table::end() const {
+std::map<unsigned int, unsigned int>::const_iterator pt::table::end() const {
   return deduptable.end();
 }
 
-void pt::dedup::Table::merge(pt::dedup::Table otable) {
+void pt::table::merge(pt::table otable) {
   auto itr = otable.begin();
   while (itr != otable.end()) {
     auto base_itr = deduptable.find(itr->first);
@@ -120,7 +120,7 @@ void pt::dedup::Table::merge(pt::dedup::Table otable) {
   }
 }
 
-bool pt::dedup::Table::demerge(pt::dedup::Table otable) {
+bool pt::table::demerge(pt::table otable) {
   int base_freq, ofreq;
   auto itr = otable.begin();
   while (itr != otable.end()) {
@@ -138,21 +138,21 @@ bool pt::dedup::Table::demerge(pt::dedup::Table otable) {
 }
 
 
-unsigned int pt::dedup::Table::hash(unsigned int block) {
+unsigned int pt::table::hash(unsigned int block) {
   //compute index later using a hash function
   return block;
 }
 
 //Ref: https://stackoverflow.com/questions/8473009/how-to-efficiently-compare-two-maps-of-strings-in-c-only-for-a-subset-of-the-k
-bool pt::dedup::Table::operator==(Table const other) {
+bool pt::table::operator==(table const other) {
   // No predicate needed because there is operator== for pairs already.
   return entries() == other.entries()
       && std::equal(begin(), end(),
                     other.begin());
 }
 
-bool compare_tables(std::vector<pt::dedup::Table>& lhs,
-  std::vector<pt::dedup::Table>& rhs) {
+bool compare_tables(std::vector<pt::table>& lhs,
+  std::vector<pt::table>& rhs) {
   if (lhs.size() != rhs.size())
     return false;
 

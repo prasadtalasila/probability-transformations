@@ -8,7 +8,7 @@
 
 #include "logger.hpp"
 #include "parameters.hpp"
-#include "pt/dedup/table.cpp"
+#include "pt/table/table.cpp"
 #include "pt/experiments/calculators/util.hpp"
 #include "pt/experiments/range_experiment.cpp"
 #include "pt/util.hpp"
@@ -26,7 +26,7 @@ namespace paper_results {
           int Sdt) = 0;
         void run_for_all_blocks(
           pt::experiments::range_experiment& range_experiment);
-        void log_to_files(pt::dedup::Table merged_table,
+        void log_to_files(pt::table merged_table,
           unsigned long long int Nblocks);
 
         //paper_results::logger* gain_logger, pdf_logger, native_pdf_logger;
@@ -67,11 +67,11 @@ void paper_results::dedup::deduplication::run_for_all_blocks(
     }
 
     //run the experiment
-    pt::dedup::Table merged_table;
+    pt::table merged_table;
     auto max_steps = Nblocks_diff / (req_threads*Nincrement);
     for (unsigned long long int steps = 1; steps <= max_steps; steps++) {
       auto table_vec = range_experiment.run(req_threads, Nincrement);
-      pt::dedup::Table new_table;
+      pt::table new_table;
       for (auto table : table_vec) {
         new_table.merge(table);
       }
@@ -85,7 +85,7 @@ void paper_results::dedup::deduplication::run_for_all_blocks(
 }
 
 void paper_results::dedup::deduplication::log_to_files(
-  pt::dedup::Table merged_table, unsigned long long int Nblocks) {
+  pt::table merged_table, unsigned long long int Nblocks) {
 
   //dummy seed created for backward compatibility with log file format
   unsigned int seed = 0;

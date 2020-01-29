@@ -6,7 +6,7 @@
 #include <tuple>
 #include "gmp.h"
 
-pt::generators::block::PRBG::PRBG(config cf) : cf(cf) {
+pt::generators::block::prbg::prbg(config cf) : cf(cf) {
   double DISCARD_COUNT = 700000;
 
   gmp_randinit_default (r_state); //initialize r_state with MT algo choices
@@ -19,23 +19,23 @@ pt::generators::block::PRBG::PRBG(config cf) : cf(cf) {
      mpz_urandomb(rand_Num,r_state,cf.block_size);
 }
 
-pt::generators::block::PRBG::~PRBG() {
+pt::generators::block::prbg::~prbg() {
   gmp_randclear(r_state);
   mpz_clear(rand_Num);
 }
 
-std::vector<uint8_t> pt::generators::block::PRBG::next_bytes() {
+std::vector<uint8_t> pt::generators::block::prbg::next_bytes() {
   mpz_urandomb(rand_Num,r_state,cf.block_size);
 
   return _mpz_to_vector();
 }
 
-pt::generators::block::config pt::generators::block::PRBG::read_config() {
+pt::generators::block::config pt::generators::block::prbg::read_config() {
   return cf;
 }
 
 
-std::vector<uint8_t> pt::generators::block::PRBG::_mpz_to_vector() {
+std::vector<uint8_t> pt::generators::block::prbg::_mpz_to_vector() {
   size_t size = (mpz_sizeinbase (rand_Num, 2) + CHAR_BIT-1) / CHAR_BIT;
   std::vector<uint8_t> rdata(size);
 

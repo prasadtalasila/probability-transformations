@@ -2,48 +2,48 @@
 #include <gtest/gtest.h>
 #include <stdexcept>
 
-#include "pt/dedup/table.cpp"
+#include "pt/table/table.cpp"
 #include "pt/util.hpp"
 
 TEST(table, empty_table) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   ASSERT_TRUE(dedupTable.entries() == 0);
 }
 
 TEST(table, non_empty_table) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   dedupTable.insert(10);
   ASSERT_TRUE(dedupTable.entries() == 1);
 }
 
 TEST(table, big_table) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   for (auto i = 0; i < 1000; i++)
     dedupTable.insert(i);
   ASSERT_TRUE(dedupTable.entries() == 1000);
 }
 
 TEST(table, insert_element) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   bool status = dedupTable.insert(10);
   ASSERT_TRUE(status);
 }
 
 TEST(table, insert_existing_element_again) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   dedupTable.insert(10);
   bool status = dedupTable.insert(10);
   ASSERT_FALSE(status);
 }
 
 TEST(table, empty_table_frequencies) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   auto freq_vector = dedupTable.frequencies();
   ASSERT_TRUE(freq_vector.size() == 0);
 }
 
 TEST(table, non_empty_table_frequencies) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   dedupTable.insert(10);
   dedupTable.insert(10);
   auto freq_vector = dedupTable.frequencies();
@@ -52,7 +52,7 @@ TEST(table, non_empty_table_frequencies) {
 }
 
 TEST(table, small_table_frequencies) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   for (auto i = 0; i < 10; i++)
     dedupTable.insert(i);
   auto freq_vector = dedupTable.frequencies();
@@ -62,7 +62,7 @@ TEST(table, small_table_frequencies) {
 }
 
 TEST(table, repeat_frequencies) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   for (auto i = 0; i < 10; i++)
     dedupTable.insert(1000);
   auto freq_vector = dedupTable.frequencies();
@@ -71,7 +71,7 @@ TEST(table, repeat_frequencies) {
 }
 
 TEST(table, big_table_frequencies) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   for (auto i = 0; i < 1000; i++)
     dedupTable.insert(i);
   auto freq_vector = dedupTable.frequencies();
@@ -79,13 +79,13 @@ TEST(table, big_table_frequencies) {
 }
 
 TEST(table, empty_table_pdf) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   auto pdf_vector = dedupTable.pdf();
   ASSERT_TRUE(pdf_vector.size() == 0);
 }
 
 TEST(table, non_empty_table_pdf) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   dedupTable.insert(10);
   auto pdf_vector = dedupTable.pdf();
   ASSERT_TRUE(pdf_vector.size() == 1);
@@ -93,7 +93,7 @@ TEST(table, non_empty_table_pdf) {
 }
 
 TEST(table, uniform_pdf) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   for (auto i = 0; i < 10; i++) {
     dedupTable.insert(1000);
     dedupTable.insert(2000);
@@ -106,7 +106,7 @@ TEST(table, uniform_pdf) {
 }
 
 TEST(table, non_niform_pdf) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   for (auto i = 0; i < 40; i++)
     dedupTable.insert(10);
   for (auto i = 0; i < 60; i++)
@@ -119,13 +119,13 @@ TEST(table, non_niform_pdf) {
 }
 
 TEST(table, empty_able_original_pdf) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   auto pdf_vector = dedupTable.originalPdf();
   ASSERT_TRUE(pdf_vector.size() == 0);
 }
 
 TEST(table, non_uniform_original_pdf) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   for (auto i = 0; i < 40; i++)
     dedupTable.insert(1);
   for (auto i = 0; i < 60; i++)
@@ -138,7 +138,7 @@ TEST(table, non_uniform_original_pdf) {
 }
 
 TEST(table, find) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   for (auto i = 0; i < 40; i++)
     dedupTable.insert(1);
   for (auto i = 0; i < 60; i++)
@@ -154,7 +154,7 @@ TEST(table, find) {
 }
 
 TEST(table, iterator_single_element) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   const unsigned int value = 10;
   dedupTable.insert(value);
   auto itr = dedupTable.begin();
@@ -164,7 +164,7 @@ TEST(table, iterator_single_element) {
 }
 
 TEST(table, iterator_single_element_repeat) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   const unsigned int value = 10;
   for (auto i = 0; i < 40; i++)
     dedupTable.insert(value);
@@ -175,7 +175,7 @@ TEST(table, iterator_single_element_repeat) {
 }
 
 TEST(table, iterator_multiple_element_repeat) {
-  pt::dedup::Table dedupTable;
+  pt::table dedupTable;
   for (auto i = 0; i < 40; i++) {
     dedupTable.insert(1);
     dedupTable.insert(2);
@@ -189,8 +189,8 @@ TEST(table, iterator_multiple_element_repeat) {
 }
 
 TEST(table, merge_table) {
-  pt::dedup::Table base_table;
-  pt::dedup::Table otable;
+  pt::table base_table;
+  pt::table otable;
   for (auto i = 0; i < 40; i++) {
     base_table.insert(1);
     base_table.insert(2);
@@ -210,8 +210,8 @@ TEST(table, merge_table) {
 }
 
 TEST(table, demerge_table) {
-  pt::dedup::Table base_table;
-  pt::dedup::Table otable;
+  pt::table base_table;
+  pt::table otable;
   for (auto i = 0; i < 40; i++) {
     base_table.insert((unsigned int)1);
     base_table.insert((unsigned int)2);
@@ -226,8 +226,8 @@ TEST(table, demerge_table) {
 }
 
 TEST(table, demerge_table_exception) {
-  pt::dedup::Table base_table;
-  pt::dedup::Table otable;
+  pt::table base_table;
+  pt::table otable;
   for (auto i = 0; i < 40; i++) {
     base_table.insert((unsigned int)1);
     base_table.insert((unsigned int)2);
@@ -239,7 +239,7 @@ TEST(table, demerge_table_exception) {
 }
 
 TEST(table, equality) {
-  pt::dedup::Table table1, table2;
+  pt::table table1, table2;
 
   table1.insert(1);
   table1.insert(5);
