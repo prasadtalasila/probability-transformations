@@ -56,7 +56,7 @@ def build(bld):
     bld.recurse('src')
     bld.recurse('test')
 
-    #if everything builds correctly, build a static library for source
+    #build static libraries
     bld.stlib(name = 'pt_stlib',
         features = 'cxx cxxstlib',
         target='pt_stlib',
@@ -64,6 +64,15 @@ def build(bld):
         source=bld.path.ant_glob('src/pt/**/*.cpp'),
         use=['pt_includes']
     )
+    bld.stlib(name = 'pr_stlib',
+        features = 'cxx cxxstlib',
+        target='pr_stlib',
+        includes='../paper_results',
+        source=bld.path.ant_glob(['paper_results/**/*.cpp'],
+        excl=['paper_results/**/*driver*.cpp']),
+        use=['pt_stlib', 'paper_results_includes', 'aloha_includes']
+    )
+
 
 
 def test(ctx):

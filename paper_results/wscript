@@ -22,7 +22,7 @@ def build(bld):
                 linkflags=['-pthread'],
                 use = ['aloha_includes', 'pt_stlib', 'paper_results_includes']
     )
-    #bld.recurse('deduplication')
+    bld.recurse('deduplication')
     bld.recurse('gen_size')
 
 def paper_results(ctx):

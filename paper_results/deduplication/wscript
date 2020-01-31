@@ -4,7 +4,7 @@ def build(bld):
     bld.objects(source='deduplication.cpp',
                 target='deduplication',
                 includes=['include/'],
-                use=['aloha_includes', 'pt_stlib', 'paper_results_includes']
+                use = ['pt_stlib', 'pr_stlib']
     )
     bld.recurse('classic')
     bld.recurse('gr')
