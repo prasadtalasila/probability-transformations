@@ -49,6 +49,7 @@ paper_results/logs/*.log
 # Waf build directory
 build/
 build_current
+coverage
 
 #source: https://github.com/github/gitignore/blob/master/C%2B%2B.gitignore
 

@@ -3,15 +3,25 @@ from scripts.waf import utils
 
 def build(bld):
     bld(features='cxx cxxprogram',
+        source='dummy.cpp',
+        target='dummy',
+        includes=['include/'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['gtest', 'gtest_main', 'pt_stlib', 'pr_stlib', 'TEST']
+        )
+    bld(features='cxx cxxprogram',
         source='gr_wrapper_test.cpp',
         target='gr_wrapper_test',
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['paper_results_includes', 'pt_stlib', 'gtest', 'gtest_main']
+        use = ['gtest', 'gtest_main', 'pt_stlib', 'pr_stlib', 'TEST']
         )
 
 def test(ctx):
     print(os.getcwd())
-    utils.exec_command(ctx,
+    utils.exec_with_prof(ctx,
+      './build/test/paper_results/integration_tests/dummy')
+    utils.exec_with_prof(ctx,
       './build/test/paper_results/integration_tests/gr_wrapper_test')

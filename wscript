@@ -26,8 +26,11 @@ def configure(ctx):
     ctx.load('compiler_cxx')
     ctx.env.append_value('CXXFLAGS',
                          ['-std=c++17', '-Wall', '-Werror', '-Wextra',
-                          '-pthread', '-fno-omit-frame-pointer'])
-#                          '-pthread'])
+                          '-pthread', '-fno-omit-frame-pointer',
+			              '-fprofile-instr-generate',
+                          '-fcoverage-mapping'])
+    ctx.env.LINKFLAGS_TEST = ['-fprofile-instr-generate',
+                              '-fcoverage-mapping']
 
 def build(bld):
     """
@@ -72,6 +75,15 @@ def build(bld):
         excl=['paper_results/**/*driver*.cpp']),
         use=['pt_stlib', 'paper_results_includes', 'aloha_includes']
     )
+    bld(features='cxx cxxprogram',
+        source=bld.path.ant_glob(['test/**/*.cpp']),
+        target='all_tests',
+        includes=['include/'],
+        lib=['gmp'],
+        libpath=['lib'],
+        linkflags=['-pthread'],
+        use = ['pt_stlib', 'pr_stlib', 'gtest', 'gtest_main', 'TEST']
+    )
 
 
 
@@ -81,6 +93,7 @@ def test(ctx):
     """
 
     ctx.recurse('test')
+    utils.exec_command(ctx, './scripts/coverage.sh')
 
 def paper_results(ctx):
     """
@@ -111,6 +124,7 @@ def distclean(ctx):
 
     utils.delete(ctx, 'build')
     utils.delete(ctx, 'build_current')
+    utils.delete(ctx, 'coverage')
     utils.delete(ctx, 'resolve_symlinks')
     utils.delete(ctx, 'resolved_dependencies')
     utils.delete(ctx, 'probability-transformations-0.2.tar.bz2')

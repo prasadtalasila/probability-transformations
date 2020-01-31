@@ -2,8 +2,7 @@ from scripts.waf import utils
 
 def build(bld):
     bld(features='cxx cxxprogram',
-        source='../../parameters.cpp ' + '../../gr_wrapper.cpp ' +
-          'binomial.cpp',
+        source='binomial.cpp',
         target='binomial',
         includes=['include/', '../'],
         libpath=['lib'],
@@ -11,8 +10,7 @@ def build(bld):
         use = ['pt_stlib', 'pr_stlib']
         )
     bld(features='cxx cxxprogram',
-        source='../../parameters.cpp ' + '../../gr_wrapper.cpp ' +
-          'geom.cpp',
+        source='geom.cpp',
         target='geom',
         includes=['include/', '../'],
         libpath=['lib'],
@@ -20,8 +18,7 @@ def build(bld):
         use = ['pt_stlib', 'pr_stlib']
         )
     bld(features='cxx cxxprogram',
-        source='../../parameters.cpp ' + '../../gr_wrapper.cpp ' +
-          'poisson.cpp',
+        source='poisson.cpp',
         target='poisson',
         includes=['include/', '../'],
         libpath=['lib'],
@@ -29,8 +26,7 @@ def build(bld):
         use = ['pt_stlib', 'pr_stlib']
         )
     bld(features='cxx cxxprogram',
-        source='../../parameters.cpp ' + '../../gr_wrapper.cpp ' +
-          'uniform.cpp',
+        source='uniform.cpp',
         target='uniform',
         includes=['include/', '../'],
         libpath=['lib'],
