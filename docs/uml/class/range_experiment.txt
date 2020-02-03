@@ -1,0 +1,72 @@
+@startuml
+/'class diagram overview for range_experiment class'/
+
+range_experiment "1" *-- "many" single_experiment
+single_experiment "1" o-- "1" table
+single_experiment "1" o-- "1" distribution
+range_experiment "1" --> "many" std::thread
+table "1" o-- "1" std::map
+
+class single_experiment {
+  {method} + single_experiment(distribution*)
+  {method} + single_experiment(distribution*, table)
+  {method} + table run(unsigned long Nblocks)
+  {method} + void set_table(table)
+
+  {method} - coldrun()
+}
+
+class range_experiment {
+  {method} + range_experiment(distribution[]*)
+  {method} + range_experiment(distribution[]*, table)
+  {method} + range_experiment(distribution[]*, table[])
+  {method} + table run(unsigned long Nblocks)
+  {method} + table run(int req_threads, unsigned long Nblocks)
+  {method} + void merge_tables(table basetable)
+  {method} + void set_tables(table)
+  {method} + void set_tables(table[])
+
+  {method} - concurrent_run(experiment*, Nblocks)
+}
+
+class table {
+  {method} + table()
+  {method} + entries()
+  {method} + pdf()
+  {method} + originalPdf()
+  {method} + frequencies()
+  {method} + insert(block)
+  {method} + insert(block, frequency)
+  {method} + map::iterator find(block)
+  {method} + map::const_iterator begin()
+  {method} + map::const_iterator end()
+  {method} + merge(table)
+  {method} + demerge(table)
+  {method} + operator==(table)
+
+  {method} - hash()
+}
+
+interface distribution {
+  {method} + operator()()
+  {method} + operator()(int steps)
+}
+
+class binomial_dist {
+  {method} + binomial_dist(int seed, int N, float prob)
+
+  {field} - int seed
+  {field} - int N
+  {field} - float prob
+}
+note right: similar classes exist for\n geometric, constant, increment,\n log, poisson and uniform distributions.
+
+distribution <|-- binomial_dist
+binomial_dist --> std::mt19937_64
+binomial_dist --> std::binomial_distribution
+
+
+legend bottom
+  All dependencies are on interfaces. The actual objects are injected via dependency injection.
+endlegend
+@enduml

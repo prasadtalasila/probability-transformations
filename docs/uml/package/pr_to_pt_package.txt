@@ -1,0 +1,34 @@
+@startuml
+/'package diagram showing relationships between classes of paper_results
+and pt packages.'/
+
+namespace pt {
+  interface table
+}
+
+namespace pt.experiments {
+  interface range_experiment
+}
+
+namespace paper_results {
+  interface logger
+}
+
+namespace paper_results.dedup {
+  abstract class deduplication
+
+  deduplication o-- pt.experiments.range_experiment
+  deduplication --> pt.table
+  deduplication "1" *-- "3" paper_results.logger
+}
+
+namespace paper_results.dedup.gd {
+  abstract class gd_deduplication
+  paper_results.dedup.deduplication <|-- gd_deduplication
+}
+
+namespace paper_results.dedup.cd {
+  abstract class cd_deduplication
+  paper_results.dedup.deduplication <|-- cd_deduplication
+}
+@enduml

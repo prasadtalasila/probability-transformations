@@ -1,0 +1,65 @@
+@startuml
+/'complete class diagram of gen_size with class inheritance shown.'/
+
+namespace pt_impl {
+}
+namespace pt_impl.generators {
+}
+namespace pt_impl.generators.std {
+}
+namespace pt_impl.experiments {
+}
+namespace pt_impl.experiments.calculators {
+}
+
+namespace paper_results_impl {
+}
+namespace paper_results_impl.gen_size {
+}
+note left of paper_results_impl.gen_size: similar classes exist\n for geom, poisson and uniform distributions
+
+class paper_results_impl.parameters
+paper_results_impl.parameters <-- paper_results_impl.gen_size
+class paper_results_impl.aloha_logger
+paper_results_impl.aloha_logger <-- paper_results_impl.gen_size
+
+namespace paper_results_impl.gen_size.classic {
+}
+namespace paper_results_impl.gen_size.gr {
+}
+
+
+class pt_impl.experiments.calculators.calculator_cd {
+  {method} + blocks(float CG)
+}
+
+interface paper_results.gen_size {
+  {abstract} + vector<string> run()
+}
+
+class paper_results_impl.gen_size.classic.binomial {
+  {method} + vector<string> run()
+}
+
+paper_results_impl.gen_size.classic.binomial --|> paper_results.gen_size
+paper_results_impl.gen_size.classic.binomial --> pt_impl.generators.std.binomial
+
+paper_results_impl.gen_size.classic.binomial --> pt_impl.experiments.calculators.calculator_cd
+
+
+/'structure for gen_size.gr'/
+class paper_results_impl.gen_size.gr.binomial {
+  {method} + vector<string> run()
+}
+
+paper_results_impl.gen_size.gr.binomial --|> paper_results.gen_size
+paper_results_impl.gen_size.gr.binomial --> pt_impl.generators.std.binomial
+
+paper_results_impl.gen_size.gr.binomial --> pt_impl.experiments.calculators.calculator_gd
+
+
+
+legend
+Here binomial class mostly depends on interface; the only dependence on concrete class is that of calculator_cd, but moving that dependence to interfaces create too many thin interfaces and more code.
+endlegend
+@enduml

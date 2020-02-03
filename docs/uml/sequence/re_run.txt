@@ -1,0 +1,91 @@
+@startuml
+actor user
+collections distribution
+control range_experiment
+collections single_experiment
+collections tables
+entity table
+entity table2
+
+== Create ==
+
+autonumber
+create distribution
+user -> distribution : seed,dist_params
+activate distribution
+
+create range_experiment
+user -> range_experiment : vector<distribution>
+activate range_experiment
+
+create single_experiment
+loop vector<distribution>.size()
+  range_experiment -> single_experiment : distribution
+  activate single_experiment
+  create table
+  single_experiment -> table
+  note right: one unique table per each single_experiment
+  activate table
+end
+
+== concurrent run of all experiments  ==
+
+user -> range_experiment : run(Nblocks)
+range_experiment -> range_experiment : run(all single_experiments, Nblocks)
+activate range_experiment
+range_experiment ->> single_experiment : run(Nblocks)
+note right: one unique thread per each single_experiment
+group collect tables
+  create tables
+  range_experiment -> tables
+  activate tables
+  note right: single_experiments are accessed sequentially\n to collect the table and add it to tables collection.
+  loop single_experiment.size()
+    range_experiment -> single_experiment : run()
+    create table2
+    single_experiment -> table2
+    activate table2
+    note right: each single_experiment creates a copy of\n its' table into a unique table object
+    single_experiment -> range_experiment : table2
+    range_experiment -> tables : add(table2)
+  end
+range_experiment -> user : tables
+deactivate range_experiment
+user ->x tables
+tables ->x table2
+deactivate table2
+deactivate tables
+end
+
+
+== concurrent run of few of the available experiments ==
+
+user -> range_experiment : run(threads, Nblocks)
+note left: range_Experiment runs one experiment\n for each thread. For n threads, the first \n n experiments of all the available experiments\n will be run.
+loop threads
+  range_experiment ->> single_experiment : run(Nblocks)
+  note right: one unique thread per each single_experiment
+end
+
+note over range_experiment, single_experiment: collect tables
+range_experiment -> user : tables
+
+
+
+== Fetch tables ==
+
+user -> range_experiment : run()
+note left: fetch the existing tables of all single_experiments
+
+note over range_experiment, single_experiment: collect tables
+range_experiment -> user : tables
+
+== Destroy range_experiment ==
+
+user ->x range_experiment
+range_experiment ->x single_experiment
+single_experiment ->x table
+deactivate table
+deactivate single_experiment
+deactivate range_experiment
+@enduml

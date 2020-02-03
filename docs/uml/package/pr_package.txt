@@ -1,0 +1,66 @@
+@startuml
+/'package diagram of paper_results and paper_results_impl namespace'/
+
+/'paper_results'/
+namespace paper_results {
+  interface logger
+}
+
+namespace paper_results.dedup {
+  abstract class deduplication
+}
+
+namespace paper_results.dedup.cd {
+  abstract class cd_deduplication
+}
+
+namespace paper_results.dedup.gd {
+  abstract class gd_deduplication
+}
+
+namespace paper_results.gen_size {
+  interface gen_size
+}
+
+/'paper_results_impl'/
+namespace paper_results_impl {
+  class aloha_logger
+  class gr_wrapper
+}
+
+class paper_results_impl.parameters {
+  {method} + vector<pair<unsigned int, float>> binomial_parameters()
+  {method} + vector<float> geom_parameters()
+  {method} + vector<unsigned int> poisson_parameters()
+  {method} + vector<unsigned long long int> Nblocks_vector()
+}
+note top of paper_results_impl.parameters: contains constants and static functions\n used by dedup and gen_size packages.
+
+namespace paper_results_impl.dedup {
+}
+
+namespace paper_results_impl.dedup.cd {
+  class binomial
+  note right: similar classes exist\n for geom, poisson and uniform.
+}
+
+namespace paper_results_impl.dedup.gd {
+  class binomial
+  note right: similar classes exist\n for geom, poisson and uniform.
+}
+
+namespace paper_results_impl.gen_size {
+}
+
+namespace paper_results_impl.gen_size.classic {
+  class binomial
+  note right: similar classes exist\nfor geom, poisson and uniform.
+  binomial --|> paper_results.gen_size.gen_size
+}
+
+namespace paper_results_impl.gen_size.gd {
+  class binomial
+  note right: similar classes exist\nfor geom, poisson and uniform.
+  binomial --|> paper_results.gen_size.gen_size
+}
+@enduml

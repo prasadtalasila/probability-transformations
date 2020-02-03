@@ -1,6 +1,9 @@
 #!/bin/bash
 #collect the profile data of all the tests and merge them
 #to produce a single coverage report
+
+export PATH="$PATH:/usr/lib/llvm-6.0/bin/"
+
 rm -rf coverage
 mkdir -p coverage
 find build/test -name \*.profraw -exec cp {} coverage \;

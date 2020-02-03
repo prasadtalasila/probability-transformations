@@ -1,0 +1,30 @@
+@startuml
+/'inheritance class diagram overview for calculator class'/
+
+abstract class pt.experiments.calculators.calculator {
+  {method} + calculator(range_experiment*)
+  {method} + unsigned long blocks(CG : float)
+  {method} + unsigned int table_size(table_size_limit : unsigned int,
+    Nblocks_limit : unsigned long)
+
+  {abstract} # float compression_gain(Nblocks : unsigned int, Sdt : int)
+  {method} - unsigned long iterate_blocks(CG : float, threads : unsigned int)
+    Nblocks_limit : unsigned long)
+  {method} - std::pair<unsigned long, unsigned int> iterate_table(table_size_limit : unsigned int,
+    Nblocks_limit : unsigned long, threads : unsigned int)
+  {field} - range_experiment*
+}
+
+pt.experiments.calculators.calculator <|-- pt_impl.experiments.calculators.calculator_cd
+pt.experiments.calculators.calculator <|-- pt_impl.experiments.calculators.calculator_gd
+
+class pt_impl.experiments.calculators.calculator_cd {
+  {method} + calculator_cd (range_experiment, m : int, Smd : int, Si : int, f : int)
+  {method} # float compression_gain(Nblocks : unsigned int, Sdt : int)
+}
+
+class pt_impl.experiments.calculators.calculator_gd {
+  {method} + calculator_gd (range_experiment, m : int, Smd : int, Spi : int, Sp : int, Sd : int, f : int)
+  {method} # float compression_gain(Nblocks : unsigned int, Sdt : int)
+}
+@enduml

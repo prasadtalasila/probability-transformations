@@ -1,0 +1,21 @@
+@startuml
+/'complete class diagram of gr_wrapper with class inheritance shown.'/
+
+interface distribution {
+  {method} + operator()()
+  {method} + operator()(int steps)
+  {method} + void reset()
+}
+
+class gr_wrapper {
+  {method} + gr_wrapper(distribution*, golomb_rice)
+  {method} + unsigned int operator()()
+  {method} + unsigned int operator()(unsigned int steps)
+
+  {field} - distribution*;
+  {field} - golomb_rice;
+}
+
+gr_wrapper --|> distribution
+
+@enduml

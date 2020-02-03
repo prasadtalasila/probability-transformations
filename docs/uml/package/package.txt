@@ -1,0 +1,131 @@
+@startuml
+/'complete package diagram for the project'/
+
+/'pt'/
+namespace pt {
+  interface table
+}
+
+namespace pt.generators {
+}
+
+namespace pt.generators.std {
+  interface distribution
+}
+
+namespace pt.generators.block {
+  interface block
+}
+
+namespace pt.transforms {
+}
+
+namespace pt.transforms.std {
+  interface transformer
+}
+
+namespace pt.experiments {
+  interface range_experiment
+  interface single_experiment
+}
+
+namespace pt.experiments.calculators {
+  abstract class calculator
+}
+
+/'pt_impl'/
+namespace pt_impl {
+  class table
+}
+
+pt <-- pt_impl
+
+namespace pt_impl.transforms {
+}
+
+namespace pt_impl.transforms.std {
+  class golomb_rice
+}
+
+namespace pt_impl.generators {
+}
+
+namespace pt_impl.generators.std {
+  class binomial
+  note right: similar classes exist for\n const, geom, increment,log,\n poisson and uniform.
+}
+
+namespace pt_impl.generators.block {
+  class prbg
+}
+
+namespace pt_impl.experiments {
+  class single_experiment
+  class range_experiment
+}
+
+namespace pt_impl.experiments.calculators {
+  class calculator_cd
+  class calculator_gd
+}
+
+/'paper_results'/
+namespace paper_results {
+  interface logger
+}
+pt <-- paper_results
+
+namespace paper_results.dedup {
+  abstract class deduplication
+}
+
+namespace paper_results.dedup.gd {
+  abstract class gd_deduplication
+}
+
+namespace paper_results.dedup.cd {
+  abstract class cd_deduplication
+}
+
+namespace paper_results.gen_size {
+  interface gen_size
+}
+
+/'paper_results_impl'/
+namespace paper_results_impl {
+  class aloha_logger
+  class gr_wrapper
+  class parameters
+}
+paper_results <-- paper_results_impl
+
+namespace paper_results_impl.dedup {
+}
+note bottom of paper_results_impl.dedup: "refactor classes classic and gr packages to use one class."
+
+namespace paper_results_impl.dedup.cd {
+  class binomial
+  note right: similar classes exist\nfor geom, poisson and uniform.
+}
+
+namespace paper_results_impl.dedup.gd {
+  class binomial
+  note right: similar classes exist\nfor geom, poisson and uniform.
+}
+
+namespace paper_results_impl.gen_size {
+}
+note bottom of paper_results_impl.gen_size: "refactor classes classic and gr packages to use one class."
+
+namespace paper_results_impl.gen_size.classic {
+  class binomial
+  note right: similar classes exist\nfor geom, poisson and uniform.
+  binomial --|> paper_results.gen_size.gen_size
+}
+
+namespace paper_results_impl.gen_size.gd {
+  class binomial
+  note right: similar classes exist\nfor geom, poisson and uniform.
+  binomial --|> paper_results.gen_size.gen_size
+}
+@enduml

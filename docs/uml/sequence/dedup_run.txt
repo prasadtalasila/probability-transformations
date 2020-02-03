@@ -1,0 +1,115 @@
+@startuml
+/'sequence diagram for producing deduplication results.'/
+actor user
+control binomial
+collections distribution
+entity range_experiment
+collections tables
+entity merged_table
+entity gain_logger
+entity pdf_logger
+entity native_pdf_logger
+entity parameters
+
+autonumber
+create binomial
+user -> binomial : run
+activate parameters
+activate binomial
+
+create gain_logger
+binomial -> gain_logger
+
+create pdf_logger
+binomial -> pdf_logger
+
+create native_pdf_logger
+binomial -> native_pdf_logger
+
+loop trials
+  binomial -> binomial : run_once
+  autonumber
+  activate binomial
+  binomial -> parameters : binomial_parameters
+  parameters -> binomial : vector<N,p>
+
+  loop all binomial parameters, vector<N,p>
+    binomial -> parameters : threads
+    note over binomial, distribution: create vec<binomial_dist>,\n the size of vector is equal to number of threads
+    create distribution
+    binomial -> distribution : create
+    activate distribution
+
+    create range_experiment
+    binomial -> range_experiment : create
+    activate range_experiment
+
+    binomial -> binomial : run_for_all_blocks
+    activate binomial
+    autonumber
+    binomial -> parameters : Nblocks_vector
+    parameters -> binomial : vec<Nblocks>
+
+    loop vec<Nblocks>
+      note over binomial, range_experiment: decide Nblocks_diff, Nincrement, threads_sel, max_steps
+      binomial -> range_experiment : run(thread_sel, Nincrement)
+      range_experiment -> binomial : tables
+      binomial -> tables : create
+      activate tables
+      note over binomial, tables: merge_tables and save into merged_table
+      binomial -> merged_table : create
+      activate merged_table
+      binomial ->x tables
+      deactivate tables
+
+      binomial -> binomial : log_to_files
+      binomial -> merged_table : originalPdf
+      activate native_pdf_logger
+      binomial -> native_pdf_logger : log
+
+      activate pdf_logger
+      binomial -> merged_table : pdf
+      binomial -> pdf_logger : log
+
+      activate gain_logger
+      binomial -> merged_table : entries
+
+      binomial -> binomial : compression_gain(entries)
+      activate binomial
+      deactivate binomial
+      binomial -> gain_logger : log
+
+      binomial ->x merged_table
+      deactivate merged_table
+    end loop /'Nblocks loop'/
+    deactivate distribution
+    binomial ->x distribution
+    deactivate range_experiment
+    autonumber 7
+    binomial ->x range_experiment
+    deactivate binomial
+  end loop /'<N,p> loop'/
+
+  deactivate binomial
+end loop /'trials loop'/
+
+deactivate native_pdf_logger
+deactivate pdf_logger
+deactivate gain_logger
+deactivate binomial
+
+autonumber 6
+user ->x binomial
+binomial ->x native_pdf_logger
+binomial ->x pdf_logger
+binomial ->x gain_logger
+
+deactivate parameters
+binomial ->x parameters
+
+legend
+The sequence diagrams are similar for geometric, poisson and uniform distributions.
+For generalized deduplication, the distributions are wrapped with golomb_rice.
+Rest of the sequence diagram remains the same.
+endlegend
+@enduml

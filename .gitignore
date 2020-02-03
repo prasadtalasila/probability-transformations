@@ -32,7 +32,7 @@
 *.out
 *.app
 *.tar.bz2
-.waf-*
+.waf*
 .lock-waf*
 
 # Compilation databases
@@ -55,3 +55,9 @@ coverage
 
 #scratch pad
 work.txt
+
+#plantuml executables and images
+docs/plantuml.jar
+docs/**/*.png
+docs/**/*.pdf
+docs/**/*.svg
