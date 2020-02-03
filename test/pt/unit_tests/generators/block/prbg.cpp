@@ -1,6 +1,6 @@
-#include "pt/generators/block/prbg.cpp"
-
 #include <gtest/gtest.h>
+
+#include "pt/generators/block/block.hpp"
 
 void _print_vector_uint8(std::vector<uint8_t> v);
 

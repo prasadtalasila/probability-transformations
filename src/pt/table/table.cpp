@@ -1,9 +1,8 @@
 #include <algorithm>
-#include <iostream>
 #include <utility>
 
-#include "table.hpp"
 #include "pt/util.hpp"
+#include "table.hpp"
 
 pt::table::table() { }
 

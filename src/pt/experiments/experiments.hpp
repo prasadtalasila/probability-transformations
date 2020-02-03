@@ -1,8 +1,6 @@
 #ifndef EXPERIMENTS
  #define EXPERIMENTS
 
-#include <cassert>
-#include <cmath>
 #include <vector>
 
 #include "pt/table/table.hpp"
@@ -19,6 +17,7 @@ namespace pt {
       std::vector<pt::table> run(
         std::vector<unsigned long long int> vec_Nblocks);
       void set_table(pt::table table);
+
     private:
       void coldrun();
       pt::generators::std::distribution& gen;
@@ -64,6 +63,7 @@ namespace pt {
         pt::table base_table);
       void set_tables(std::vector<pt::table> deduptables);
       void set_tables(pt::table common_table);
+
     private:
       //wrapper to run an experiment in a thread
       void concurrent_run(pt::experiments::single_experiment& experiment,

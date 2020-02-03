@@ -1,14 +1,8 @@
-#ifndef PT_UTIL
- #define PT_UTIL
-
 #include <iterator>
-#include <iostream>
 #include <cmath>
 #include <sstream>
-#include <string>
-#include <vector>
 
-#include "util.cpp"
+#include "util.hpp"
 
 namespace pt {
   int digits(unsigned int number);
@@ -53,5 +47,3 @@ std::string pt::stringify_vector(std::vector<float> v) {
 
   return oss.str();
 }
-
-#endif

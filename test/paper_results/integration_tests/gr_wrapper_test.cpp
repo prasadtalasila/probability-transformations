@@ -1,8 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "gr_wrapper.cpp"
-#include "pt/generators/std/binomial.cpp"
-#include "pt/generators/std/const.cpp"
+#include "gr_wrapper.hpp"
 
 TEST(gr_wrapper, create) {
   pt::generators::std::binomial_dist binomial {0, 100, 0.5};

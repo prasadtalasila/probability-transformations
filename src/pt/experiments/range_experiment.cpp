@@ -1,8 +1,6 @@
 #include <cassert>
-#include <iostream>
-#include <tuple>
+#include <functional>
 #include <thread>
-#include <utility>
 
 #include "pt/experiments/experiments.hpp"
 #include "pt/experiments/single_experiment.cpp"

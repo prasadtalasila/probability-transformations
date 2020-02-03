@@ -29,7 +29,6 @@ TEST(calculator_table_size, insufficient_Nblocks_limit) {
 the given Nblocks_limit");
 }
 
-
 TEST(calculator_table_size, small_table_with_incremental) {
   std::vector<std::reference_wrapper<
   pt::generators::std::distribution>> gen;

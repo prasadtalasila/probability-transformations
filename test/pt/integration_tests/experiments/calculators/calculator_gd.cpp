@@ -1,6 +1,5 @@
 #include <gtest/gtest.h>
 
-//TODO: change the generators to those of generalized deduplication
 #include "pt/experiments/calculators/calculator.hpp"
 #include "pt/generators/std/distribution.hpp"
 

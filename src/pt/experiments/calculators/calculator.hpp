@@ -1,8 +1,6 @@
 #ifndef CALCULATOR
  #define CALCULATOR
 
-#include "pt/table/table.hpp"
-#include "pt/util.hpp"
 #include "pt/experiments/experiments.hpp"
 
 namespace pt {

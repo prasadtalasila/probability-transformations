@@ -1,8 +1,6 @@
 /*
 Golomb Rice transformation function
 */
-#include <utility>
-
 #include "pt/transforms/std/transforms.hpp"
 
 pt::transforms::std::golomb_rice::golomb_rice(unsigned int bytes) {

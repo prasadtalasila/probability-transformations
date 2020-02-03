@@ -1,7 +1,6 @@
 #include <gtest/gtest.h>
 
-//#include <cstdio>
-#include <stdio.h>
+#include <sstream>
 
 #include "pt/util.hpp"
 

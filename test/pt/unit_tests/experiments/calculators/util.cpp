@@ -1,4 +1,5 @@
-#include <math.h>
+#include <cmath>
+
 #include <gtest/gtest.h>
 
 #include "pt/experiments/calculators/calculator.hpp"
