@@ -25,6 +25,11 @@ gawk -v DedupType='CD' -v filename=data/poisson/dedup_table_variations_classic.c
 gawk -v DedupType='GD with GR' -v filename=data/poisson/dedup_table_variations_gr.csv \
      -f scripts/poisson/dedup_table.gawk logs/poisson_GR_Dedup.log
 
+echo -e ">>>Producing data for generation size plot..."
+gawk -v DedupType='CD' -v header="true" -v filename=data/gen_size/poisson -f scripts/geom/gen_size.gawk logs/gen_size/classic/poisson.out
+gawk -v DedupType='GD with GR' -v header="false" -v filename=data/gen_size/poisson -f scripts/geom/gen_size.gawk logs/gen_size/gr/poisson.out
+
+
 echo -e ">>>Starting the generation of R plots..."
 cp scripts/R/poisson/config.txt images/poisson/
 echo -e ">>>Producing CG and deduptable plots..."
