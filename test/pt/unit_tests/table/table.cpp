@@ -252,3 +252,23 @@ TEST(table, equality) {
   table2.insert(5);
   ASSERT_FALSE(table1 == table2);
 }
+
+TEST(table, compare_tables) {
+  pt::table table1, table2;
+  std::vector<pt::table> vtable1, vtable2;
+  table1.insert(1);
+  table1.insert(5);
+  vtable1.emplace_back(table1);
+  ASSERT_FALSE(pt::compare_tables(vtable1, vtable2));
+
+  vtable2.emplace_back(table1);
+  ASSERT_TRUE(pt::compare_tables(vtable1, vtable2));
+
+  vtable1.emplace_back(table1);
+  vtable2.emplace_back(table1);
+  ASSERT_TRUE(pt::compare_tables(vtable1, vtable2));
+
+  vtable1.emplace_back(table1);
+  vtable2.emplace_back(table2);
+  ASSERT_FALSE(pt::compare_tables(vtable1, vtable2));
+}

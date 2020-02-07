@@ -50,6 +50,7 @@ paper_results/logs/*.log
 build/
 build_current
 coverage
+*.profraw
 
 #source: https://github.com/github/gitignore/blob/master/C%2B%2B.gitignore
 

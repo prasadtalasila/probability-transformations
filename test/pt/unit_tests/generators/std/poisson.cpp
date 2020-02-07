@@ -7,6 +7,17 @@ TEST(poisson_dist, create) {
   ASSERT_NE(&poisson, nullptr);
 }
 
+TEST(poisson_dist, equality) {
+  pt::generators::std::poisson_dist poisson {0, 1};
+  pt::generators::std::poisson_dist poisson2 {1, 1};
+  pt::generators::std::poisson_dist poisson3 {0, 2};
+  pt::generators::std::poisson_dist poisson4 {0, 1};
+
+  ASSERT_FALSE(poisson == poisson2);
+  ASSERT_FALSE(poisson == poisson3);
+  ASSERT_TRUE(poisson == poisson4);
+}
+
 TEST(poisson_dist, single_run) {
   pt::generators::std::poisson_dist poisson {0, 5};
   auto result = poisson();

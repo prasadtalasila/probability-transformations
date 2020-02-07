@@ -1,9 +1,16 @@
 from scripts.waf import utils
 
 def build(bld):
+    bld.objects(source='binomial.cpp',
+                target='binomial',
+                includes=['include/', '../'],
+                libpath=['lib'],
+                linkflags=['-pthread'],
+                use=['pt_stlib', 'pr_stlib']
+    )
     bld(features='cxx cxxprogram',
-        source='binomial.cpp',
-        target='binomial',
+        source='driver.cpp',
+        target='driver',
         includes=['include/', '../'],
         libpath=['lib'],
         linkflags=['-pthread'],

@@ -18,10 +18,15 @@ namespace paper_results_impl.gen_size {
 }
 note left of paper_results_impl.gen_size: similar classes exist\n for geom, poisson and uniform distributions
 
+/'The web version of plantuml supports a package to class dependency.
+But the downloaded version doesn't. If you are parsing the file via
+web application, uncomment the next four lines.'/
+/'
 class paper_results_impl.parameters
 paper_results_impl.parameters <-- paper_results_impl.gen_size
 class paper_results_impl.aloha_logger
 paper_results_impl.aloha_logger <-- paper_results_impl.gen_size
+'/
 
 namespace paper_results_impl.gen_size.classic {
 }

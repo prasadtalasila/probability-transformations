@@ -18,7 +18,8 @@ void pt::generators::std::increment_dist::reset() {
 
 bool pt::generators::std::increment_dist::operator==(
   pt::generators::std::increment_dist &other) {
-    return seed == other.seed;
+    return ::std::tie(seed, increment) ==
+           ::std::tie(other.seed, other.increment);
 }
 
 unsigned int pt::generators::std::increment_dist::operator()() {

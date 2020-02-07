@@ -64,7 +64,7 @@ def build(bld):
         features = 'cxx cxxstlib',
         target='pt_stlib',
         includes='../src',
-        source=bld.path.ant_glob('src/pt/**/*.cpp'),
+        source=bld.path.ant_glob('src/**/*.cpp'),
         use=['pt_includes']
     )
     bld.stlib(name = 'pr_stlib',
@@ -82,10 +82,9 @@ def build(bld):
         lib=['gmp'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['pt_stlib', 'pr_stlib', 'gtest', 'gtest_main', 'TEST']
+        use = ['pt_stlib', 'pr_stlib', 'gtest', 'gtest_main', 'TEST',
+               'pt_test_includes']
     )
-
-
 
 def test(ctx):
     """

@@ -8,6 +8,18 @@ TEST(uniform_dist, create) {
   ASSERT_NE(&uniform, nullptr);
 }
 
+TEST(uniform_dist, equality) {
+  pt::generators::std::uniform_dist uniform {0, 0, 100};
+  pt::generators::std::uniform_dist uniform2 {0, 0, 100};
+  pt::generators::std::uniform_dist uniform3 {0, 1, 100};
+  pt::generators::std::uniform_dist uniform4 {0, 0, 10};
+  pt::generators::std::uniform_dist uniform5 {2, 0, 100};
+  ASSERT_TRUE(uniform == uniform2);
+  ASSERT_FALSE(uniform == uniform3);
+  ASSERT_FALSE(uniform == uniform4);
+  ASSERT_FALSE(uniform == uniform5);
+}
+
 TEST(uniform_dist, single_run) {
   pt::generators::std::uniform_dist uniform {0, 0, 100};
   auto result = uniform();

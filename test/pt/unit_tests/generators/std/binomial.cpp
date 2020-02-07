@@ -24,6 +24,24 @@ TEST(binomial_dist, reset) {
   ASSERT_EQ(second, (unsigned int) 53);
 }
 
+TEST(binomial_dist, equality) {
+  pt::generators::std::binomial_dist binomial {0, 100, 0.5};
+  pt::generators::std::binomial_dist binomial_exp {0, 100, 0.5};
+  pt::generators::std::binomial_dist binomial_exp2 {0, 100, 0.1};
+  pt::generators::std::binomial_dist binomial_exp3 {0, 10, 0.5};
+  ASSERT_TRUE(binomial == binomial_exp);
+  ASSERT_FALSE(binomial == binomial_exp2);
+  ASSERT_FALSE(binomial == binomial_exp3);
+
+  auto initial = binomial(10);
+  auto initial_exp = binomial_exp(10);
+  ASSERT_EQ(initial, initial_exp);
+  ASSERT_TRUE(binomial == binomial_exp);
+
+  binomial(20);
+  ASSERT_TRUE(binomial == binomial_exp);
+}
+
 TEST(binomial_dist, small_run) {
   pt::generators::std::binomial_dist binomial {0, 100, 0.5};
   auto result = binomial(100);

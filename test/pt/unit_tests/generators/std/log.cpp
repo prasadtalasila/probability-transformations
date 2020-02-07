@@ -14,6 +14,26 @@ TEST(log_dist, invalid_base) {
     "Invalid base value for log generator");
 }
 
+TEST(log_dist, equality) {
+  pt::generators::std::log_dist log_dist1 {5};
+  pt::generators::std::log_dist log_dist2 {5};
+  pt::generators::std::log_dist log_dist3 {10};
+  for (int i = 0; i <= 10; i++) {
+    log_dist1();
+  }
+  ASSERT_TRUE(log_dist1 == log_dist2);
+  ASSERT_FALSE(log_dist1 == log_dist3);
+}
+
+TEST(log_dist, reset) {
+  pt::generators::std::log_dist log {5};
+  auto initial = log(10);
+  log.reset();
+  auto second = log(10);
+
+  ASSERT_EQ(initial, second);
+}
+
 TEST(log_dist, base_2) {
   pt::generators::std::log_dist log {2};
 

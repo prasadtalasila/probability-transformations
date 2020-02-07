@@ -5,10 +5,9 @@
 export PATH="$PATH:/usr/lib/llvm-6.0/bin/"
 
 rm -rf coverage
-mkdir -p coverage
-find build/test -name \*.profraw -exec cp {} coverage \;
-llvm-profdata merge -sparse coverage/*.profraw \
-  -o coverage/all_tests.profdata
+find build/test -name '*.profraw' | cpio -pdm coverage
+find coverage/build/test -name \*.profraw | \
+  xargs llvm-profdata merge -sparse -o coverage/all_tests.profdata
 
 {
 echo -e "Core source code coverage (src):\n"

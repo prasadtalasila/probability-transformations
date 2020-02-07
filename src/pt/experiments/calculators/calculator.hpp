@@ -13,10 +13,12 @@ namespace pt {
           unsigned int table_size(unsigned int table_size_limit,
             unsigned long long int Nblocks_limit);
 
-        private:
+        protected:
           //different for cd and gd
           virtual float compression_gain(unsigned long long int Nblocks,
             int Sdt) = 0;
+
+        private:
           unsigned long long int iterate_blocks(float CG, unsigned int threads);
           std::pair<unsigned long long int, unsigned int> iterate_table(
             unsigned int table_size_limit,
@@ -31,10 +33,11 @@ namespace pt {
             pt::experiments::range_experiment& range_experiment,
             int m = 1024, int Smd = 40, int Si = 2, int f = 1);
 
-        private:
-          virtual float compression_gain(
-            unsigned long long int Nblocks, int Sdt) override;
+        protected:
+          virtual float compression_gain(unsigned long long int Nblocks,
+            int Sdt) override;
 
+        private:
           int m, Smd, Si, f;
       };
 
@@ -45,10 +48,11 @@ namespace pt {
             int m = 1024, int Smd = 40, int Spi = 2,
             int Sp = 1023, int Sd = 1, int f = 1);
 
-        private:
-          virtual float compression_gain(
-            unsigned long long int Nblocks, int Sdt) override;
+        protected:
+          virtual float compression_gain(unsigned long long int Nblocks,
+            int Sdt) override;
 
+        private:
           int m, Smd, Spi, Sp, Sd, f;
       };
 

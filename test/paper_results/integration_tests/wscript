@@ -18,6 +18,7 @@ def build(bld):
         linkflags=['-pthread'],
         use = ['gtest', 'gtest_main', 'pt_stlib', 'pr_stlib', 'TEST']
         )
+    bld.recurse('gen_size')
 
 def test(ctx):
     print(os.getcwd())
@@ -25,3 +26,4 @@ def test(ctx):
       './build/test/paper_results/integration_tests/dummy')
     utils.exec_with_prof(ctx,
       './build/test/paper_results/integration_tests/gr_wrapper_test')
+    ctx.recurse('gen_size')

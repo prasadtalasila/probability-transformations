@@ -7,6 +7,14 @@ TEST(geometric_dist, create) {
   ASSERT_NE(&geom, nullptr);
 }
 
+TEST(geometric_dist, equality) {
+  pt::generators::std::geometric_dist geom {0, 0.5};
+  pt::generators::std::geometric_dist geom_exp {0, 0.5};
+  pt::generators::std::geometric_dist geom_exp2 {0, 0.9};
+  ASSERT_TRUE(geom == geom_exp);
+  ASSERT_FALSE(geom == geom_exp2);
+}
+
 TEST(geometric_dist, single_run) {
   pt::generators::std::geometric_dist geom {0, 0.5};
   auto result = geom();

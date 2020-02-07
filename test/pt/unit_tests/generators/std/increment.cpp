@@ -9,6 +9,16 @@ TEST(increment_dist, create) {
   ASSERT_NE(&increment_dist2, nullptr);
 }
 
+TEST(increment_dist, equality) {
+  pt::generators::std::increment_dist increment_dist1 {0, 1};
+  pt::generators::std::increment_dist increment_dist2 {0};
+  pt::generators::std::increment_dist increment_dist3 {1};
+  pt::generators::std::increment_dist increment_dist4 {0,4};
+  ASSERT_TRUE(increment_dist1 == increment_dist2);
+  ASSERT_FALSE(increment_dist1 == increment_dist3);
+  ASSERT_FALSE(increment_dist1 == increment_dist4);
+}
+
 TEST(increment_dist, single_run) {
   pt::generators::std::increment_dist increment_dist1 {1,5};
   auto increment_dist2 = pt::generators::std::increment_dist {1};

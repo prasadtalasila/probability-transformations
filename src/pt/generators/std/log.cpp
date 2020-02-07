@@ -1,5 +1,6 @@
 /*
-increment generator produces an arithmetic sequence
+log generator produces a logarithmic sequence
+with a base value.
 */
 #include <cassert>
 #include <cmath>
@@ -15,12 +16,14 @@ pt::generators::std::log_dist::log_dist(unsigned int base)
 
 pt::generators::std::log_dist::~log_dist() { }
 
-void pt::generators::std::log_dist::reset() { }
+void pt::generators::std::log_dist::reset() {
+  power = 0;
+  multiplier = 1;
+}
 
 bool pt::generators::std::log_dist::operator==(
   pt::generators::std::log_dist &other) {
-    return ::std::tie(base, power, multiplier) ==
-           ::std::tie(other.base, other.power, other.multiplier) ;
+    return base == other.base;
 }
 
 unsigned int pt::generators::std::log_dist::operator()() {

@@ -1,3 +1,6 @@
+#include <cassert>
+#include <fstream>
+#include <iostream>
 #include <iterator>
 #include <cmath>
 #include <sstream>
@@ -46,4 +49,21 @@ std::string pt::stringify_vector(std::vector<float> v) {
   oss << std::endl;
 
   return oss.str();
+}
+
+std::vector<std::string> pt::read_from_file(std::string filename) {
+  std::ifstream infile(filename);
+
+  if(!infile.is_open()) {
+    assert(infile.is_open() && "file does not exist");
+  }
+
+  std::string str;
+  std::vector<std::string> file_contents;
+  while (std::getline(infile, str)) {
+    file_contents.push_back(str);
+  }
+  infile.close();
+  
+  return file_contents;
 }

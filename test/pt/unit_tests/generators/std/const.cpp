@@ -20,6 +20,14 @@ TEST(const_dist, reset) {
   ASSERT_EQ(const_dist(10), (unsigned int) 5);
 }
 
+TEST(const_dist, equality) {
+  pt::generators::std::const_dist const_dist {5};
+  pt::generators::std::const_dist const_dist_exp {5};
+  pt::generators::std::const_dist const_dist_exp2 {10};
+  ASSERT_TRUE(const_dist == const_dist_exp);
+  ASSERT_FALSE(const_dist == const_dist_exp2);
+}
+
 TEST(const_dist, small_run) {
   pt::generators::std::const_dist const_dist {10};
   ASSERT_EQ(const_dist(100), (unsigned int) 10);

@@ -146,7 +146,6 @@ void pt::experiments::range_experiment::set_tables(
 void pt::experiments::range_experiment::set_tables(
   pt::table common_table) {
   auto exp_itr = experiments.begin();
-  common_table.entries();
   while (exp_itr != experiments.end()) {
     exp_itr->set_table(common_table);
     exp_itr++;

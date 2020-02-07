@@ -17,3 +17,9 @@ def build(bld):
                 includes=['include/'],
                 use=['pt_includes']
     )
+    bld.objects(source='util.cpp',
+                target='util',
+                lib=['gmp'],
+                includes=['include/'],
+                use=['pt_includes']
+    )
