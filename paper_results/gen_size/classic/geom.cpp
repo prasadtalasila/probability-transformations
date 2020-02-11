@@ -1,48 +1,42 @@
 #include <functional>
-#include <iostream>
 #include <list>
+#include <sstream>
+#include <tuple>
 
+#include "gs_classic.hpp"
 #include "parameters.hpp"
 #include "pt/experiments/calculators/calculator.hpp"
 #include "pt/generators/std/distribution.hpp"
 
-int main() {
-  auto pv = paper_results::geom_parameters();
+std::vector<std::string> paper_results::gen_size::classic::
+  geom::estimate() {
+    auto pv = paper_results::geom_parameters();
+    std::vector<std::string> str_vec;
 
-  std::cout << "execution_mode,distribution,p,\
-generation_size" << std::endl;
-  auto pv_itr = pv.begin();
-  while (pv_itr != pv.end()) {
-    /*
-    //run in sequential mode
-    {
-      pt::generators::std::geometric_dist geom {0, *pv_itr};
-      std::vector<std::reference_wrapper<pt::generators::std::distribution>>
-          gen;
-      gen.push_back(geom);
-      pt::experiments::range_experiment range_experiment {gen};
-      pt::experiments::calculators::calculator_cd calc_cd {range_experiment};
-      std::cout << "sequential,geom," << *pv_itr << ","
-        << calc_cd.blocks() << std::endl;
-    }
-    */
+    //header line
+    str_vec.emplace_back("execution_mode,distribution,p,\
+generation_size");
+    auto pv_itr = pv.begin();
+    while (pv_itr != pv.end()) {
+      std::stringstream out;
+      //run in concurrent mode
+      {
+        unsigned int threads = paper_results::threads;
+        std::list<pt::generators::std::geometric_dist> dist_list;
+        for (unsigned int i = 1; i <= threads; i++) {
+          dist_list.push_back(pt::generators::std::geometric_dist {i, *pv_itr});
+        }
 
-    //run in concurrent mode
-    {
-      unsigned int threads = 10;
-      std::list<pt::generators::std::geometric_dist> dist_list;
-      for (unsigned int i = 1; i <= threads; i++) {
-        dist_list.push_back(pt::generators::std::geometric_dist {i, *pv_itr});
+        std::vector<std::reference_wrapper<pt::generators::std::distribution>>
+          gen(dist_list.begin(), dist_list.end());
+        pt::experiments::range_experiment range_experiment {gen};
+        pt::experiments::calculators::calculator_cd calc_cd {range_experiment};
+        out << "concurrent,geom," << *pv_itr << ","
+          << calc_cd.blocks();
       }
-
-      std::vector<std::reference_wrapper<pt::generators::std::distribution>>
-        gen(dist_list.begin(), dist_list.end());
-      pt::experiments::range_experiment range_experiment {gen};
-      pt::experiments::calculators::calculator_cd calc_cd {range_experiment};
-      std::cout << "concurrent,geom," << *pv_itr << ","
-        << calc_cd.blocks() << std::endl;
+      str_vec.push_back(out.str());
+      pv_itr++;
     }
-    pv_itr++;
+
+    return str_vec;
   }
-  return 0;
-}

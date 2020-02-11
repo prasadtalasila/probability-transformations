@@ -25,8 +25,9 @@ int main() {
     &paper_results::dedup::gd::uniform_dedup::run,
     &uniform));
 
-  for(auto& t : thread_vec)
+  for(auto& t : thread_vec) {
     t.join();
+  }
 
   return 0;
 }

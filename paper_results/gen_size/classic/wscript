@@ -16,33 +16,27 @@ def build(bld):
         linkflags=['-pthread'],
         use = ['pt_stlib', 'pr_stlib']
         )
-    bld(features='cxx cxxprogram',
-        source='geom.cpp',
-        target='geom',
-        includes=['include/', '../'],
-        libpath=['lib'],
-        linkflags=['-pthread'],
-        use = ['pt_stlib', 'pr_stlib']
-        )
-    bld(features='cxx cxxprogram',
-        source='poisson.cpp',
-        target='poisson',
-        includes=['include/', '../'],
-        libpath=['lib'],
-        linkflags=['-pthread'],
-        use = ['pt_stlib', 'pr_stlib']
-        )
-    bld(features='cxx cxxprogram',
-        source='uniform.cpp',
-        target='uniform',
-        includes=['include/', '../'],
-        libpath=['lib'],
-        linkflags=['-pthread'],
-        use = ['pt_stlib', 'pr_stlib']
-        )
+    bld.objects(source='geom.cpp',
+                target='geom',
+                includes=['include/', '../'],
+                libpath=['lib'],
+                linkflags=['-pthread'],
+                use=['pt_stlib', 'pr_stlib']
+    )
+    bld.objects(source='poisson.cpp',
+                target='poisson',
+                includes=['include/', '../'],
+                libpath=['lib'],
+                linkflags=['-pthread'],
+                use=['pt_stlib', 'pr_stlib']
+    )
+    bld.objects(source='uniform.cpp',
+                target='uniform',
+                includes=['include/', '../'],
+                libpath=['lib'],
+                linkflags=['-pthread'],
+                use=['pt_stlib', 'pr_stlib']
+    )
 
 def paper_results(ctx):
-    utils.exec_command(ctx, './build/paper_results/gen_size/classic/binomial')
-    utils.exec_command(ctx, './build/paper_results/gen_size/classic/geom')
-    utils.exec_command(ctx, './build/paper_results/gen_size/classic/poisson')
-    utils.exec_command(ctx, './build/paper_results/gen_size/classic/uniform')
+    utils.exec_command(ctx, './build/paper_results/gen_size/classic/driver')

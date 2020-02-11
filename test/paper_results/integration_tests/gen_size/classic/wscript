@@ -3,16 +3,15 @@ from scripts.waf import utils
 
 def build(bld):
     bld(features='cxx cxxprogram',
-        source='binomial.cpp',
-        target='binomial',
+        source='all_dist.cpp',
+        target='all_dist',
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['gtest', 'gtest_main', 'pt_stlib', 'pr_stlib', 'TEST',
-               'pt_test_includes']
+        use = ['gtest', 'gtest_main', 'pt_stlib', 'pr_stlib', 'TEST']
         )
 
 def test(ctx):
     print(os.getcwd())
     utils.exec_with_prof(ctx,
-      './build/test/paper_results/integration_tests/gen_size/classic/binomial')
+      './build/test/paper_results/integration_tests/gen_size/classic/all_dist')

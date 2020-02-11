@@ -10,6 +10,21 @@ namespace paper_results {
       public:
         virtual std::vector<std::string> estimate() override;
       };
+
+      class geom : public gs_iface {
+      public:
+        virtual std::vector<std::string> estimate() override;
+      };
+
+      class poisson : public gs_iface {
+      public:
+        virtual std::vector<std::string> estimate() override;
+      };
+
+      class uniform : public gs_iface {
+      public:
+        virtual std::vector<std::string> estimate() override;
+      };
     }
   }
 }

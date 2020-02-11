@@ -1,41 +1,42 @@
 from scripts.waf import utils
 
 def build(bld):
+    bld.objects(source='binomial.cpp',
+                target='binomial',
+                includes=['include/', '../'],
+                libpath=['lib'],
+                linkflags=['-pthread'],
+                use=['pt_stlib', 'pr_stlib']
+    )
     bld(features='cxx cxxprogram',
-        source='binomial.cpp',
-        target='binomial',
+        source='driver.cpp',
+        target='driver',
         includes=['include/', '../'],
         libpath=['lib'],
         linkflags=['-pthread'],
         use = ['pt_stlib', 'pr_stlib']
         )
-    bld(features='cxx cxxprogram',
-        source='geom.cpp',
-        target='geom',
-        includes=['include/', '../'],
-        libpath=['lib'],
-        linkflags=['-pthread'],
-        use = ['pt_stlib', 'pr_stlib']
-        )
-    bld(features='cxx cxxprogram',
-        source='poisson.cpp',
-        target='poisson',
-        includes=['include/', '../'],
-        libpath=['lib'],
-        linkflags=['-pthread'],
-        use = ['pt_stlib', 'pr_stlib']
-        )
-    bld(features='cxx cxxprogram',
-        source='uniform.cpp',
-        target='uniform',
-        includes=['include/', '../'],
-        libpath=['lib'],
-        linkflags=['-pthread'],
-        use = ['pt_stlib', 'pr_stlib']
-        )
+    bld.objects(source='geom.cpp',
+                target='geom',
+                includes=['include/', '../'],
+                libpath=['lib'],
+                linkflags=['-pthread'],
+                use=['pt_stlib', 'pr_stlib']
+    )
+    bld.objects(source='poisson.cpp',
+                target='poisson',
+                includes=['include/', '../'],
+                libpath=['lib'],
+                linkflags=['-pthread'],
+                use=['pt_stlib', 'pr_stlib']
+    )
+    bld.objects(source='uniform.cpp',
+                target='uniform',
+                includes=['include/', '../'],
+                libpath=['lib'],
+                linkflags=['-pthread'],
+                use=['pt_stlib', 'pr_stlib']
+    )
 
 def paper_results(ctx):
-    utils.exec_command(ctx, './build/paper_results/gen_size/gr/binomial')
-    utils.exec_command(ctx, './build/paper_results/gen_size/gr/geom')
-    utils.exec_command(ctx, './build/paper_results/gen_size/gr/poisson')
-    utils.exec_command(ctx, './build/paper_results/gen_size/gr/uniform')
+    utils.exec_command(ctx, './build/paper_results/gen_size/gr/driver')

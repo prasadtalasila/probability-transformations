@@ -1,21 +1,25 @@
 #include <functional>
-#include <iostream>
 #include <list>
+#include <sstream>
+#include <tuple>
 
 #include "gr_wrapper.hpp"
+#include "gs_gr.hpp"
 #include "parameters.hpp"
 #include "pt/experiments/calculators/calculator.hpp"
 #include "pt/generators/std/distribution.hpp"
 
-int main() {
+std::vector<std::string> paper_results::gen_size::gr::
+  uniform::estimate() {
   auto Maxv = paper_results::uniform_parameters();
+  std::vector<std::string> str_vec;
 
-  std::cout << "execution_mode,distribution,min,max,\
-generation_size" << std::endl;
-
+  //header line
+  str_vec.emplace_back("execution_mode,distribution,min,max,generation_size");
   unsigned int min = 0;
   auto Maxv_itr = Maxv.begin();
   while (Maxv_itr != Maxv.end()) {
+    std::stringstream out;
 
     //run in sequential mode
     {
@@ -29,11 +33,11 @@ generation_size" << std::endl;
       pt::experiments::range_experiment range_experiment {gen};
       pt::experiments::calculators::calculator_gd calc_gd {range_experiment};
 
-      std::cout << "sequential,uniform,0," << *Maxv_itr << ","
-        << calc_gd.blocks() << std::endl;
+      out << "sequential,uniform,0," << *Maxv_itr << "," << calc_gd.blocks();
     }
-
+    str_vec.push_back(out.str());
     Maxv_itr++;
   }
-  return 0;
+
+  return str_vec;
 }

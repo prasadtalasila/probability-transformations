@@ -41,3 +41,27 @@ TEST(util, read_large_file) {
 
   ASSERT_TRUE(str_vec == str_vec_exp);
 }
+
+TEST(util, write_small_file) {
+  auto str_vec = pt::read_from_file(
+    "test/pt/integration_tests/data/small.out");
+  std::string filename = "/tmp/util_test_file.out";
+
+  pt::write_to_file(str_vec, filename);
+  auto str_vec_exp = pt::read_from_file(
+    "/tmp/util_test_file.out");
+
+  ASSERT_TRUE(str_vec == str_vec_exp);
+}
+
+TEST(util, write_large_file) {
+  auto str_vec = pt::read_from_file(
+    "test/pt/integration_tests/data/large.out");
+  std::string filename = "/tmp/util_test_file.out";
+
+  pt::write_to_file(str_vec, filename);
+  auto str_vec_exp = pt::read_from_file(
+    "/tmp/util_test_file.out");
+
+  ASSERT_TRUE(str_vec == str_vec_exp);
+}

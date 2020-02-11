@@ -1,18 +1,12 @@
 #include <cassert>
-#include <fstream>
-#include <iostream>
-#include <iterator>
 #include <cmath>
+#include <fstream>
+#include <iterator>
 #include <sstream>
+#include <tuple>
 
 #include "util.hpp"
 
-namespace pt {
-  int digits(unsigned int number);
-  double truncate_n_digits(float x, int digits);
-  std::string stringify_vector(std::vector<float> v);
-
-}
 int pt::digits(unsigned int number) {
   int digits = 0;
   while(number > 0) {
@@ -64,6 +58,31 @@ std::vector<std::string> pt::read_from_file(std::string filename) {
     file_contents.push_back(str);
   }
   infile.close();
-  
+
   return file_contents;
+}
+
+void pt::write_to_file(std::vector<std::string> str_vec,
+  std::string filename) {
+  std::ofstream out(filename);
+  for(auto str : str_vec) {
+    out << str << std::endl;
+  }
+  out.close();
+}
+
+std::vector<std::pair<std::string, unsigned int>> pt::split_string_vector(
+  std::vector<std::string> strv) {
+  std::vector<std::pair<std::string, unsigned int>> vec;
+  auto strv_itr = strv.begin();
+  strv_itr++;
+  while (strv_itr != strv.end()) {
+    auto str = *strv_itr;
+    auto prefix = str.substr(0, str.rfind(","));
+    int gs = (unsigned int) std::stoi(
+      str.substr(str.rfind(",")+1, str.size()));
+    vec.push_back(std::make_pair(prefix, gs));
+    strv_itr++;
+  }
+  return vec;
 }

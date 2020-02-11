@@ -1,19 +1,23 @@
 #include <functional>
-#include <iostream>
 #include <list>
+#include <sstream>
+#include <tuple>
 
 #include "gr_wrapper.hpp"
+#include "gs_gr.hpp"
 #include "parameters.hpp"
 #include "pt/experiments/calculators/calculator.hpp"
 #include "pt/generators/std/distribution.hpp"
 
-int main() {
+std::vector<std::string> paper_results::gen_size::gr::
+  binomial::estimate() {
   auto binomial_params = paper_results::binomial_parameters();
+  std::vector<std::string> str_vec;
 
-  std::cout << "execution_mode,distribution,N,p,\
-generation_size" << std::endl;
+  //header line
+  str_vec.emplace_back("execution_mode,distribution,N,p,generation_size");
   for (auto bp_itr : binomial_params) {
-
+    std::stringstream out;
     //run in sequential mode
     {
       pt::generators::std::binomial_dist binomial
@@ -26,10 +30,11 @@ generation_size" << std::endl;
       pt::experiments::range_experiment range_experiment {gen};
       pt::experiments::calculators::calculator_gd calc_gd {range_experiment};
 
-      std::cout << "sequential,binomial," << bp_itr.first << ","
-        << bp_itr.second << "," << calc_gd.blocks() << std::endl;
+      out << "sequential,binomial," << bp_itr.first << ","
+        << bp_itr.second << "," << calc_gd.blocks();
     }
+    str_vec.push_back(out.str());
   }
 
-  return 0;
+  return str_vec;
 }
