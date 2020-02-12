@@ -7,6 +7,8 @@ paper_results::gr_wrapper::gr_wrapper(
   pt::transforms::std::golomb_rice gr) :
   distribution(distribution), gr(gr) { }
 
+void paper_results::gr_wrapper::reset() { }
+
 unsigned int paper_results::gr_wrapper::operator()() {
   unsigned int base;
   auto dataword = distribution();

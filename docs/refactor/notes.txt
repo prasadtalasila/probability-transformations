@@ -1,0 +1,163 @@
+
+suggestions from refactoring session done on 11-Feb-2020:
+
+
+Questions:
+----------
+1) Design pattern for config reader?
+    template <typename T>
+      T get(std::string parameter_name) {
+        if (parameter_name exists in config file)
+          get<T>(read param from JSON file)
+        else
+          throw error.
+      }
+    We can use a default config file and also allow
+    user to provide a config file as CLI argument.
+    Google seems to think that CLI arguments are
+    bad. How would Google do it? Check abseil docs.
+
+6) split table class into three interfaces:
+  pdf
+		pdf, original_pdf, frequencies
+
+	iterator
+		find, begin, end
+
+	map_arithmetic
+		merge, demerge, ==
+
+7) look for the places to insert generics in
+  Table, single_experiment??
+
+
+
+Observations:
+-------------
+1. change all namespaces to singular. For example, change "experiments" to
+  "experiment". In general, all names (of interfaces, classes, methods, and
+  directories) must be singular.
+  Agreed, must be changed.
+
+  class, inteface and method names must be singular
+  https://stackoverflow.com/questions/338156/table-naming-dilemma-singular-vs-plural-names
+  https://stackoverflow.com/questions/7662/database-table-and-column-naming-conventions
+
+
+  A package consisting of a set of related classes (ex: in thread package,
+  there will be synchronous, asynchronous, futures etc.) must be named
+  "singular".
+  A package consisting of competing classes (may be derived classes of the
+  same base class which are conceptually competing implementations with
+  subtle differences in policy / abstraction) must be named "plural".
+
+  References:
+https://stackoverflow.com/questions/39762520/plural-or-singular-namespace-names-in-c
+  As per Google C++ style guide, avoid using standard namespaces like "std"
+  in nested namespaces.
+  https://google.github.io/styleguide/cppguide.html#Namespace_Names
+
+  C++, Java - singular namespaces
+  https://softwareengineering.stackexchange.com/questions/75919/should-package-names-be-singular-or-plural
+
+  Python, Ruby, C# - plural namespaces
+  https://docs.microsoft.com/en-us/dotnet/standard/design-guidelines/names-of-namespaces
+
+
+2. align "#define HEADER_NAME" to extreme left.
+  Check the convention of protobuf and poco projects.
+  Other styling guidelines seem to suggest this though.
+
+14. Header guards
+    when using namespaces, use
+    #ifndef namespace_filename_h
+
+    when not using namespaces, use
+    #ifndef filename_h
+
+    https://users.ece.cmu.edu/~eno/coding/CppCodingStandard.html
+
+3. change "gmp" to <gmp>
+
+
+4. In some places, you are reassigning the arguments to local variables and
+   using the local variables. This leads to more memory usage. Check.
+
+
+5. For compilation safety, add libraries in the following order:
+    local namespace headers
+
+    other namespace headers from the same project
+
+    namespace headers from dependencies of the project
+
+    standard headers
+
+    each of them are again sorted in the alphabetical order.
+    (even Google C++ style guide recommends this order)
+    https://stackoverflow.com/questions/2762568/c-c-include-header-file-order
+
+
+
+6. reduce the number of directories.
+    The directory structure need not adhere to the namespace structure.
+    Same is with tests.
+    As per Google C++ coding style,
+    https://google.github.io/styleguide/cppguide.html#Namespace_Names
+    the directory hierarchy matches with the namespace hierarchy.
+
+7. don't use the same namespace in different upper namespaces.
+  		x::y
+  		z::y
+  	Now, there is a confusion about "y", unless
+    it's fully referenced. Avoid it.
+
+8. Put each structure and each class declaration on one stand-alone header
+   file.
+
+9. There seems to be a way to call base class constructor from within
+   the derived class constructor after modifying the parameters. If so,
+   find out the way.
+
+10. Move the deviation size of gr module to parameters.hpp.
+    This constant is used in gr/ subdirectories of both deduplication/
+    and gen_size/
+
+11. Convert variables and functions to const where possible.
+
+12. use const before every "auto" declaration.
+   Such a prefix requires the enclosing function to be a const.
+   Use this prefix only when possible.
+
+ 13. prefix class member variables with "m_".
+    Bjarne Stroustrup doesn't require or recommend it.
+    However, Google C++ guide suggests putting an "_" suffix to class
+    variables.
+    https://google.github.io/styleguide/cppguide.html#Variable_Names
+
+
+Completed:
+-------------------
+2. Code compile and link structure for mocks?
+   Build an object for smallest required set of test doubles.
+   Then place these objects first in the use directive of waf
+   build instruction.
+
+3. mocking of I/O operations or standard libraries in C++?
+   possible only by using the wrapper libraries and interfaces.
+
+4. Where ever std::list<> dist_list is used, concrete instances of
+   distributions are used. It may be better to use a list of
+   abstract distributions and then wrap references.
+   There is no higher abstraction or reduction in code achieved by
+   doing this. Hence, the idea has been dropped.
+   DROP THIS SUGGESTION.
+
+5. Check the structure of a static / shared library to see if
+   it actually includes the header files.
+   It is indirectly included. A static library exports a list of
+   symbols included from header files. Hence, a path to header file
+   is not really required when including a static / shared library.
+   DROP THIS SUGGESTION.
+
+-----------------------------------------

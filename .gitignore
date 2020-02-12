@@ -29,7 +29,7 @@
 
 # Executables
 *.exe
-*.out
+a.out
 *.app
 *.tar.bz2
 .waf*

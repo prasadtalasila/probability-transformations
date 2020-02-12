@@ -9,6 +9,7 @@ namespace pt {
       class distribution {
       public:
         virtual ~distribution() {}
+        virtual void reset() = 0;
         virtual unsigned int operator()() = 0;
         virtual unsigned int operator()(unsigned int steps) = 0;
       };
@@ -18,7 +19,7 @@ namespace pt {
         //seed for MT64 generator and min,max are the range of numbers for binomial distribution
         binomial_dist(unsigned int seed, unsigned int N, float prob);
         virtual ~binomial_dist();
-        void reset();
+        virtual void reset() override;
         bool operator==(pt::generators::std::binomial_dist &other);
         virtual unsigned int operator()() override;
         virtual unsigned int operator()(unsigned int steps) override;
@@ -34,7 +35,7 @@ namespace pt {
       public:
         const_dist(unsigned int seed);
         virtual ~const_dist();
-        void reset();
+        virtual void reset() override;
         bool operator==(pt::generators::std::const_dist &other);
         virtual unsigned int operator()() override;
         virtual unsigned int operator()(unsigned int steps) override;
@@ -47,7 +48,7 @@ namespace pt {
         //seed for MT64 generator and prob is the probability for geometric distribution
         geometric_dist(unsigned int seed, float prob);
         virtual ~geometric_dist();
-        void reset();
+        virtual void reset() override;
         bool operator==(pt::generators::std::geometric_dist &other);
         virtual unsigned int operator()() override;
         virtual unsigned int operator()(unsigned int steps) override;
@@ -62,7 +63,7 @@ namespace pt {
       public:
         increment_dist(unsigned int seed, unsigned int increment = 1);
         virtual ~increment_dist();
-        void reset();
+        virtual void reset() override;
         bool operator==(pt::generators::std::increment_dist &other);
         virtual unsigned int operator()() override;
         virtual unsigned int operator()(unsigned int steps) override;
@@ -76,7 +77,7 @@ namespace pt {
       public:
         log_dist(unsigned int base);
         virtual ~log_dist();
-        void reset();
+        virtual void reset() override;
         bool operator==(pt::generators::std::log_dist &other);
         virtual unsigned int operator()() override;
         virtual unsigned int operator()(unsigned int steps) override;
@@ -91,7 +92,7 @@ namespace pt {
         //seed for MT64 generator and prob is the probability for poisson distribution
         poisson_dist(unsigned int seed, unsigned int lambda);
         virtual ~poisson_dist();
-        void reset();
+        virtual void reset() override;
         bool operator==(pt::generators::std::poisson_dist &other);
         virtual unsigned int operator()() override;
         virtual unsigned int operator()(unsigned int steps) override;
@@ -107,7 +108,7 @@ namespace pt {
         //seed for MT64 generator and min,max are the range of numbers for uniform distribution
         uniform_dist(unsigned int seed, unsigned int min, unsigned int max);
         virtual ~uniform_dist();
-        void reset();
+        virtual void reset() override;
         bool operator==(pt::generators::std::uniform_dist &other);
         virtual unsigned int operator()() override;
         unsigned int operator()(unsigned int steps) override;

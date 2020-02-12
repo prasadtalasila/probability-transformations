@@ -9,6 +9,7 @@ namespace paper_results {
   public:
     gr_wrapper(pt::generators::std::distribution& distribution,
       pt::transforms::std::golomb_rice gr);
+    virtual void reset() override;
     virtual unsigned int operator()() override;
     virtual unsigned int operator()(unsigned int steps) override;
 

@@ -1,0 +1,10 @@
+execution_mode,distribution,N,p,generation_size
+concurrent,binomial,1,0.1,250
+concurrent,binomial,1,0.2,250
+concurrent,binomial,1,0.3,250
+concurrent,binomial,1,0.4,250
+concurrent,binomial,1,0.5,250
+concurrent,binomial,1,0.6,250
+concurrent,binomial,1,0.7,250
+concurrent,binomial,1,0.8,250
+concurrent,binomial,1,0.9,250

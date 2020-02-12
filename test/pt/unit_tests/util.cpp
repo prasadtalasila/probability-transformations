@@ -27,7 +27,7 @@ TEST(util, truncate) {
 
 TEST(util, stringify) {
   std::ostringstream oss;
-  oss << "0.1,0.2" << std::endl;
+  oss << "0.1,0.2";
   std::vector<float> v;
   v.insert(v.end(), 0.1);
   v.insert(v.end(), 0.2);

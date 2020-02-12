@@ -82,8 +82,9 @@ def build(bld):
         lib=['gmp'],
         libpath=['lib'],
         linkflags=['-pthread'],
-        use = ['pt_stlib', 'pr_stlib', 'gtest', 'gtest_main', 'TEST',
-               'pt_test_includes']
+        cflags=['-z muldefs'],
+        use = ['pt_test_includes', 'pt_stlib', 'pr_stlib',
+               'gtest', 'gtest_main', 'TEST']
     )
 
 def test(ctx):

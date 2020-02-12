@@ -9,7 +9,7 @@ namespace paper_results {
   class logger {
   public:
       logger(std::string file_name, std::string header);
-      void data(std::string str);
+      //void data(std::string str);
       void operator()(std::string string);
 
   private:

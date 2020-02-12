@@ -54,26 +54,26 @@ void paper_results::dedup::deduplication::log_to_files(
   //dummy seed created for backward compatibility with log file format
   unsigned int seed = 0;
 
-  auto pdf_vector = merged_table.originalPdf();
+  auto Sdt = merged_table.entries();
+  auto CGd = compression_gain(Nblocks, Sdt);
+  auto prefix_string = std::to_string(seed) + "," + params_string + ","
+    + std::to_string(Nblocks);
+  auto gain_string = prefix_string +  "," + std::to_string(Sdt)
+    +  "," + std::to_string(CGd);
+  (*gain_logger)(gain_string);
+
+  auto pdf_vector = merged_table.pdf();
+  if (pdf_vector.size() > paper_results::max_pdf_entries)
+    pdf_vector.resize(paper_results::max_pdf_entries);
+
+  auto pdf_string = prefix_string + "," + pt::stringify_vector(pdf_vector);
+  (*pdf_logger)(pdf_string);
+
+  pdf_vector = merged_table.originalPdf();
   //truncate the pdf to few top elements
   if (pdf_vector.size() > paper_results::max_pdf_entries)
     pdf_vector.resize(paper_results::max_pdf_entries);
 
-  auto prefix_string = std::to_string(seed) + "," + params_string + ","
-    + std::to_string(Nblocks);
-  auto pdf_string = prefix_string + "," + pt::stringify_vector(pdf_vector);
-  (*native_pdf_logger)(pdf_string);
-
-  pdf_vector = merged_table.pdf();
-  if (pdf_vector.size() > paper_results::max_pdf_entries)
-    pdf_vector.resize(paper_results::max_pdf_entries);
-
   pdf_string = prefix_string + "," + pt::stringify_vector(pdf_vector);
-  (*pdf_logger)(pdf_string);
-
-  auto Sdt = merged_table.entries();
-  auto CGd = compression_gain(Nblocks, Sdt);
-  auto gain_string = prefix_string +  "," + std::to_string(Sdt)
-    +  "," + std::to_string(CGd);
-  (*gain_logger)(gain_string);
+  (*native_pdf_logger)(pdf_string);
 }

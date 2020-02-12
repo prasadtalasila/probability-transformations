@@ -1,0 +1,7 @@
+def build(bld):
+    bld.recurse('classic')
+    #bld.recurse('gr')
+
+def test(ctx):
+    ctx.recurse('classic')
+    #ctx.recurse('gr')

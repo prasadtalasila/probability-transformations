@@ -40,7 +40,6 @@ std::string pt::stringify_vector(std::vector<float> v) {
     std::copy(v.begin(), v.end()-1, std::ostream_iterator<float>(oss, ","));
     oss << v.back();
   }
-  oss << std::endl;
 
   return oss.str();
 }

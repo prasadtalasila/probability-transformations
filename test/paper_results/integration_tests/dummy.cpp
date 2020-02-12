@@ -12,8 +12,6 @@
 #include "deduplication/gr/poisson.cpp"
 #include "deduplication/gr/uniform.cpp"
 
-#include "gen_size/classic/gs_classic.hpp"
-#include "logger.cpp"
 #include "parameters.cpp"
 
 TEST(dummy, to_produce_test_coverage_report) {
