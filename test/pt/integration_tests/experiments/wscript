@@ -21,7 +21,6 @@ def build(bld):
     bld.recurse('calculators')
 
 def test(ctx):
-    print(os.getcwd())
     utils.exec_with_prof(ctx,
       './build/test/pt/integration_tests/experiments/single_experiment')
     utils.exec_with_prof(ctx,

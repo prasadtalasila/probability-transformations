@@ -10,7 +10,7 @@ namespace pt {
     table();
     unsigned int entries() const;
     std::vector<float> pdf();
-    std::vector<float> originalPdf();
+    std::vector<float> original_pdf();
     std::vector<unsigned int> frequencies();
     bool insert(unsigned int block);
     bool insert(unsigned int block, unsigned int frequency);
@@ -19,7 +19,7 @@ namespace pt {
     std::map<unsigned int, unsigned int>::const_iterator end() const;
     void merge(pt::table otable);
     bool demerge(pt::table otable);
-    bool operator==(table other);
+    bool operator==(pt::table other);
 
   private:
     std::map<unsigned int, unsigned int> deduptable;

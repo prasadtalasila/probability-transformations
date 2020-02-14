@@ -33,7 +33,7 @@ class table {
   {method} + table()
   {method} + entries()
   {method} + pdf()
-  {method} + originalPdf()
+  {method} + original_pdf()
   {method} + frequencies()
   {method} + insert(block)
   {method} + insert(block, frequency)

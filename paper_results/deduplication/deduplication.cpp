@@ -69,7 +69,7 @@ void paper_results::dedup::deduplication::log_to_files(
   auto pdf_string = prefix_string + "," + pt::stringify_vector(pdf_vector);
   (*pdf_logger)(pdf_string);
 
-  pdf_vector = merged_table.originalPdf();
+  pdf_vector = merged_table.original_pdf();
   //truncate the pdf to few top elements
   if (pdf_vector.size() > paper_results::max_pdf_entries)
     pdf_vector.resize(paper_results::max_pdf_entries);

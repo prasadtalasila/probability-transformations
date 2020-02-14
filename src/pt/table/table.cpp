@@ -26,7 +26,7 @@ std::vector<float> pt::table::pdf() {
   return pdf_vector;
 }
 
-std::vector<float> pt::table::originalPdf() {
+std::vector<float> pt::table::original_pdf() {
   std::map<unsigned int, unsigned int> newtable(deduptable);
   int frequency = 0;
   unsigned int total_blocks = 0;
@@ -143,7 +143,7 @@ unsigned int pt::table::hash(unsigned int block) {
 }
 
 //Ref: https://stackoverflow.com/questions/8473009/how-to-efficiently-compare-two-maps-of-strings-in-c-only-for-a-subset-of-the-k
-bool pt::table::operator==(table const other) {
+bool pt::table::operator==(pt::table const other) {
   // No predicate needed because there is operator== for pairs already.
   return entries() == other.entries()
       && std::equal(begin(), end(),

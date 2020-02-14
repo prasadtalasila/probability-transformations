@@ -20,7 +20,6 @@ def build(bld):
         )
 
 def test(ctx):
-    print(os.getcwd())
     utils.exec_with_prof(ctx,
       './build/test/pt/integration_tests/experiments/calculators/calculator_cd')
     utils.exec_with_prof(ctx,

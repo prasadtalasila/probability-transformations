@@ -63,7 +63,7 @@ loop trials
       deactivate tables
 
       binomial -> binomial : log_to_files
-      binomial -> merged_table : originalPdf
+      binomial -> merged_table : original_pdf
       activate native_pdf_logger
       binomial -> native_pdf_logger : log
 

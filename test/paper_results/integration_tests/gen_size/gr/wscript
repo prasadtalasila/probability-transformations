@@ -12,6 +12,5 @@ def build(bld):
         )
 
 def test(ctx):
-    print(os.getcwd())
     utils.exec_with_prof(ctx,
       './build/test/paper_results/integration_tests/gen_size/gr/all_dist')

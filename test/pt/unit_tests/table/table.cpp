@@ -104,7 +104,7 @@ TEST(table, uniform_pdf) {
   ASSERT_FLOAT_EQ(pdf_vector.back(),0.5);
 }
 
-TEST(table, non_niform_pdf) {
+TEST(table, non_uniform_pdf) {
   pt::table dedupTable;
   for (auto i = 0; i < 40; i++)
     dedupTable.insert(10);
@@ -117,9 +117,9 @@ TEST(table, non_niform_pdf) {
   ASSERT_FLOAT_EQ(pdf_vector.back(),(float) 0.4);
 }
 
-TEST(table, empty_able_original_pdf) {
+TEST(table, empty_table_original_pdf) {
   pt::table dedupTable;
-  auto pdf_vector = dedupTable.originalPdf();
+  auto pdf_vector = dedupTable.original_pdf();
   ASSERT_TRUE(pdf_vector.size() == 0);
 }
 
@@ -130,7 +130,7 @@ TEST(table, non_uniform_original_pdf) {
   for (auto i = 0; i < 60; i++)
     dedupTable.insert(5);
 
-  auto pdf_vector = dedupTable.originalPdf();
+  auto pdf_vector = dedupTable.original_pdf();
   ASSERT_TRUE(pdf_vector.size() == 5);
   ASSERT_FLOAT_EQ(pdf_vector.front(),(float) 0.4);
   ASSERT_FLOAT_EQ(pdf_vector.back(),(float) 0.6);

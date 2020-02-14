@@ -23,7 +23,6 @@ def build(bld):
     bld.recurse('test_doubles')
 
 def test(ctx):
-    print(os.getcwd())
     utils.exec_with_prof(ctx,
       './build/test/paper_results/integration_tests/dummy')
     utils.exec_with_prof(ctx,

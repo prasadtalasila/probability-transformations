@@ -5,5 +5,4 @@ def build(bld):
     bld.recurse('calculators')
 
 def test(ctx):
-    print(os.getcwd())
     ctx.recurse('calculators')
