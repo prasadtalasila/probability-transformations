@@ -19,9 +19,8 @@ std::vector<std::string> paper_results::gen_size::classic::
       std::stringstream out;
       //run in concurrent mode
       {
-        unsigned int threads = paper_results::threads;
         std::list<pt::generators::std::binomial_dist> dist_list;
-        for (unsigned int i = 1; i <= threads; i++) {
+        for (unsigned int i = 1; i <= paper_results::threads; i++) {
           dist_list.push_back(pt::generators::std::binomial_dist
             {i, bp_itr.first, bp_itr.second});
         }

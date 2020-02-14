@@ -21,9 +21,8 @@ generation_size");
       std::stringstream out;
       //run in concurrent mode
       {
-        unsigned int threads = paper_results::threads;
         std::list<pt::generators::std::poisson_dist> dist_list;
-        for (unsigned int i = 1; i <= threads; i++) {
+        for (unsigned int i = 1; i <= paper_results::threads; i++) {
           dist_list.push_back(pt::generators::std::poisson_dist {i, *pv_itr});
         }
 

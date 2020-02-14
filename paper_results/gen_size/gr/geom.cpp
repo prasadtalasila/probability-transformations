@@ -23,7 +23,7 @@ std::vector<std::string> paper_results::gen_size::gr::
     //run in sequential mode
     {
       pt::generators::std::geometric_dist geom {0, *pv_itr};
-      pt::transforms::std::golomb_rice gr {1};
+      pt::transforms::std::golomb_rice gr {gr_k};
       paper_results::gr_wrapper gr_wrapper {geom, gr};
       std::vector<std::reference_wrapper<pt::generators::std::distribution>>
           gen;

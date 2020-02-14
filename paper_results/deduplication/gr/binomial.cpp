@@ -32,7 +32,7 @@ void paper_results::dedup::gd::binomial_dedup::run_once() {
     for (unsigned int i = 1; i <= paper_results::threads; i++) {
       pt::generators::std::binomial_dist binomial
         {0, bp_itr.first, bp_itr.second};
-      pt::transforms::std::golomb_rice gr {1};
+      pt::transforms::std::golomb_rice gr {gr_k};
       paper_results::gr_wrapper gr_wrapper {binomial, gr};
       dist_list.push_back(gr_wrapper);
     }

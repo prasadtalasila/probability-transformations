@@ -22,7 +22,7 @@ std::vector<std::string> paper_results::gen_size::gr::
     {
       pt::generators::std::binomial_dist binomial
         {0, bp_itr.first, bp_itr.second};
-      pt::transforms::std::golomb_rice gr {1};
+      pt::transforms::std::golomb_rice gr {gr_k};
       paper_results::gr_wrapper gr_wrapper {binomial, gr};
       std::vector<std::reference_wrapper<pt::generators::std::distribution>>
           gen;

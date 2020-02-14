@@ -24,7 +24,7 @@ void paper_results::dedup::deduplication::run_for_all_blocks(
       std::max<unsigned long long int>(1, Nblocks_diff/10));
 
     //run in sequential mode for small Nblocks
-    if (Nblocks_diff <= 1000) {
+    if (Nblocks_diff <= paper_results::Nincrement_seq_limit) {
       req_threads = 1;
     } else {
       req_threads = paper_results::threads;

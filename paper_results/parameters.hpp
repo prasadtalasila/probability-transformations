@@ -19,10 +19,27 @@ namespace paper_results {
   std::vector<unsigned int> uniform_parameters();
   std::vector<unsigned long long int> Nblocks_vector();
 
+  //directory to store the log files
+  const std::string dir_path = "./paper_results/logs/";
+
   const unsigned int trials = 5;
-  // next two parameters must be powers of 10
+  /*
+  Nblocks_limit = maximum number of Nblocks to run the
+    experiments
+  max_Nincrement = maximum limit on Nincrement for incremental
+    experiments; the Nincrement helps set the synchronization
+    point for concurrent experiments. This value acts as
+    a trade off between synchronization cost vs
+    memory consumption by common elements in deduplication tables
+    of concurrent experiments.
+  Nincrement_seq_limit = maximum Nincrement below which only
+    one thread is run (i.e, no concurrency).
+
+  These three parameters must be powers of 10
+  */
   const unsigned long long int Nblocks_limit = std::pow(10,2);
   const unsigned long long int max_Nincrement = std::pow(10,4);
+  const unsigned long long int Nincrement_seq_limit = std::pow(10,3);
 
   // increase to a larger number only on servers with
   //more than twenty virtual processors
@@ -61,6 +78,12 @@ namespace paper_results {
   const int Spi = 2;
   const int Sp = 1022;
   const int Sd = 1;
+
+  /*
+  gr_k = number of bytes to be used for k of golomb rice.
+    1 <= k << m where m is the block size.
+  */
+  const unsigned int gr_k = 1;
 }
 
 #endif
