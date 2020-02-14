@@ -11,8 +11,8 @@ def build(bld):
         use = ['gtest', 'gtest_main', 'pt_stlib', 'pr_stlib', 'TEST']
         )
     bld(features='cxx cxxprogram',
-        source='gr_wrapper_test.cpp',
-        target='gr_wrapper_test',
+        source='gr_wrapper.cpp',
+        target='gr_wrapper',
         includes=['include/'],
         libpath=['lib'],
         linkflags=['-pthread'],
@@ -27,6 +27,6 @@ def test(ctx):
     utils.exec_with_prof(ctx,
       './build/test/paper_results/integration_tests/dummy')
     utils.exec_with_prof(ctx,
-      './build/test/paper_results/integration_tests/gr_wrapper_test')
+      './build/test/paper_results/integration_tests/gr_wrapper')
     ctx.recurse('deduplication')
     ctx.recurse('gen_size')
