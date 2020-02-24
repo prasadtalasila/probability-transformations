@@ -37,6 +37,7 @@ a.out
 
 #python executables
 __init__.py
+__pycache__
 
 # Compilation databases
 *.o.json

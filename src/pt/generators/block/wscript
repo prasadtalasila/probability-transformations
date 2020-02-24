@@ -1,6 +1,0 @@
-def build(bld):
-    bld.objects(source='prbg.cpp',
-                target='prbg',
-                lib=['gmp'],
-                use=['pt_includes']
-    )

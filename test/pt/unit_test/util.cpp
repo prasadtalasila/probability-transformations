@@ -1,8 +1,6 @@
-#include <gtest/gtest.h>
-
-#include <sstream>
-
 #include "pt/util.hpp"
+
+#include <gtest/gtest.h>
 
 TEST(util, digits) {
   ASSERT_EQ(pt::digits(5), 1);

@@ -1,10 +1,9 @@
-#include <fstream>
+#include "pt/util.hpp"
 
 #include <gtest/gtest.h>
 
+#include <fstream>
 #include <sstream>
-
-#include "pt/util.hpp"
 
 TEST(util, read_non_existing_file) {
   ASSERT_DEATH(pt::read_from_file("nofile.txt"), "file does not exist");

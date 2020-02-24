@@ -1,5 +1,0 @@
-def build(bld):
-    bld.objects(source='table.cpp',
-                target='table',
-                use=['pt_includes']
-    )

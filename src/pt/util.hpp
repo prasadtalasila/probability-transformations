@@ -1,15 +1,16 @@
-#ifndef PT_UTIL
- #define PT_UTIL
+#ifndef PT_UTIL_H
+ #define PT_UTIL_H
 
 #include <string>
 #include <vector>
 
 namespace pt {
   int digits(unsigned int number);
-  double truncate_n_digits(float x, int digits);
-  std::string stringify_vector(std::vector<float> v);
-  std::vector<std::string> read_from_file(std::string filename);
-  void write_to_file(std::vector<std::string> str_vec, std::string filename);
+  double truncate_n_digits(const float x, const int digits);
+  std::string stringify_vector(const std::vector<float> v);
+  std::vector<std::string> read_from_file(const std::string filename);
+  void write_to_file(const std::vector<std::string> str_vec, 
+    const std::string filename);
 
   //This function removes the header line.
   std::vector<std::pair<std::string, unsigned int>> split_string_vector(

@@ -1,11 +1,11 @@
+#include "util.hpp"
+
 #include <cassert>
 #include <cmath>
 #include <fstream>
 #include <iterator>
 #include <sstream>
 #include <tuple>
-
-#include "util.hpp"
 
 int pt::digits(unsigned int number) {
   int digits = 0;
@@ -68,20 +68,4 @@ void pt::write_to_file(std::vector<std::string> str_vec,
     out << str << std::endl;
   }
   out.close();
-}
-
-std::vector<std::pair<std::string, unsigned int>> pt::split_string_vector(
-  std::vector<std::string> strv) {
-  std::vector<std::pair<std::string, unsigned int>> vec;
-  auto strv_itr = strv.begin();
-  strv_itr++;
-  while (strv_itr != strv.end()) {
-    auto str = *strv_itr;
-    auto prefix = str.substr(0, str.rfind(","));
-    int gs = (unsigned int) std::stoi(
-      str.substr(str.rfind(",")+1, str.size()));
-    vec.push_back(std::make_pair(prefix, gs));
-    strv_itr++;
-  }
-  return vec;
 }

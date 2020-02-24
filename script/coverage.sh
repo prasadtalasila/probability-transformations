@@ -14,10 +14,6 @@ echo -e "Core source code coverage (src):\n"
 llvm-cov report build/all_tests \
   --instr-profile=coverage/all_tests.profdata src
 echo -e "\n\n\n"
-
-echo -e "All source code coverage (src + paper_results):\n"
-llvm-cov report build/all_tests \
-  --instr-profile=coverage/all_tests.profdata src paper_result
 } > coverage/coverage.txt
 cat coverage/coverage.txt
 

@@ -1,5 +1,0 @@
-def build(bld):
-    bld.objects(source='golomb_rice.cpp',
-                target='golomb_rice',
-                use=['pt_includes']
-    )

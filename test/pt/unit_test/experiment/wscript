@@ -1,7 +1,0 @@
-from script.waf import util
-
-def build(bld):
-    bld.recurse('calculator')
-
-def test(ctx):
-    ctx.recurse('calculator')
