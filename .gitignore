@@ -35,6 +35,9 @@ a.out
 .waf*
 .lock-waf*
 
+#python executables
+__init__.py
+
 # Compilation databases
 *.o.json
 compile_commands.json
@@ -44,7 +47,7 @@ resolve_symlinks/
 resolved_dependencies/
 
 # Logs from fresh experiments
-paper_results/logs/**
+paper_result/log/**
 
 # Waf build directory
 build/
@@ -59,7 +62,10 @@ work.txt
 docs/refactor
 
 #plantuml executables and images
-docs/plantuml.jar
-docs/**/*.png
-docs/**/*.pdf
-docs/**/*.svg
+doc/plantuml.jar
+doc/**/*.png
+doc/**/*.pdf
+doc/**/*.svg
+
+#refactor suggestions
+doc/refactor

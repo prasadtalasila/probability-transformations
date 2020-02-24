@@ -1,14 +1,11 @@
 def build(bld):
     bld.objects(source='single_experiment.cpp',
                 target='single_experiment',
-                lib=['gmp'],
-                includes=['include/'],
                 use=['pt_includes']
     )
     bld.objects(source='range_experiment.cpp',
                 target='range_experiment',
-                lib=['gmp'],
-                includes=['include/'],
+                linkflags=['-pthread'],
                 use=['pt_includes']
     )
     bld.recurse('calculators')

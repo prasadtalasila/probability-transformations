@@ -2,7 +2,7 @@
 Script for waf build system.
 """
 
-from scripts.waf import utils
+from script.waf import util
 from waflib.Tools.compiler_cxx import cxx_compiler
 
 APPNAME = 'probability-transformations'
@@ -37,13 +37,9 @@ def build(bld):
     Compiles dependencies and builds executables of the project.
     """
 
-    #TODO: make waf compile files with .hpp extension
-    #bld.program(features="cxx cxxprogram",
-    #             source='code/S3API.hpp', target='S3API',
-    #            name='S3API', export_includes='../../')
-    bld(name = 'paper_results_includes',
-        includes = './paper_results',
-        export_includes = './paper_results'
+    bld(name = 'pr_includes',
+        includes = './paper_result',
+        export_includes = './paper_result'
     )
     bld(name = 'pt_includes',
         includes = './src',
@@ -54,8 +50,8 @@ def build(bld):
         export_includes = './test'
     )
 
-    bld.recurse('benchmarks')
-    bld.recurse('paper_results')
+    bld.recurse('benchmark')
+    bld.recurse('paper_result')
     bld.recurse('src')
     bld.recurse('test')
 
@@ -70,20 +66,19 @@ def build(bld):
     bld.stlib(name = 'pr_stlib',
         features = 'cxx cxxstlib',
         target='pr_stlib',
-        includes='../paper_results',
-        source=bld.path.ant_glob(['paper_results/**/*.cpp'],
-        excl=['paper_results/**/*driver*.cpp']),
-        use=['pt_stlib', 'paper_results_includes', 'aloha_includes']
+        includes='../paper_result',
+        source=bld.path.ant_glob(['paper_result/**/*.cpp'],
+        excl=['paper_result/**/*driver*.cpp']),
+        use=['pt_includes', 'pr_includes', 'aloha_includes', 'pt_stlib']
     )
     bld(features='cxx cxxprogram',
         source=bld.path.ant_glob(['test/**/*.cpp']),
         target='all_tests',
-        includes=['include/'],
         lib=['gmp'],
-        libpath=['lib'],
         linkflags=['-pthread'],
         cflags=['-z muldefs'],
-        use = ['pt_test_includes', 'pt_stlib', 'pr_stlib',
+        use = ['pt_includes', 'pr_includes', 'pt_test_includes', 
+                'pt_stlib', 'pr_stlib',
                'gtest', 'gtest_main', 'TEST']
     )
 
@@ -93,38 +88,38 @@ def test(ctx):
     """
 
     ctx.recurse('test')
-    utils.exec_command(ctx, './scripts/coverage.sh')
+    util.exec_command(ctx, './script/coverage.sh')
 
 def paper_results(ctx):
     """
     Runs all the experiments.
     """
 
-    ctx.recurse('paper_results')
+    ctx.recurse('paper_result')
 
 def dist(ctx):
     """
     Creates a compressed archive for distribution.
     """
 
-    ctx.excl = ' **/scripts/* **/*~ **/*.gch **/.* **/*.swp'
-    ctx.files = ctx.path.ant_glob('src/* tests/* scripts/* wscript waf')
+    ctx.excl = ' **/script/* **/*~ **/*.gch **/.* **/*.swp'
+    ctx.files = ctx.path.ant_glob('src/* test/* script/* wscript waf')
 
 def docs(ctx):
     """
     Produces documentation using Doxygen.
     """
 
-    utils.exec_command(ctx, 'doxygen Doxyfile')
+    util.exec_command(ctx, 'doxygen Doxyfile')
 
 def distclean(ctx):
     """
     Cleans build files.
     """
 
-    utils.delete(ctx, 'build')
-    utils.delete(ctx, 'build_current')
-    utils.delete(ctx, 'coverage')
-    utils.delete(ctx, 'resolve_symlinks')
-    utils.delete(ctx, 'resolved_dependencies')
-    utils.delete(ctx, 'probability-transformations-0.2.tar.bz2')
+    util.delete(ctx, 'build')
+    util.delete(ctx, 'build_current')
+    util.delete(ctx, 'coverage')
+    util.delete(ctx, 'resolve_symlinks')
+    util.delete(ctx, 'resolved_dependencies')
+    util.delete(ctx, 'probability-transformations-0.2.tar.bz2')

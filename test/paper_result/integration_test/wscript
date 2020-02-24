@@ -1,0 +1,18 @@
+from script.waf import util
+
+def build(bld):
+    bld(features='cxx cxxprogram',
+        source='gr_wrapper.cpp',
+        target='gr_wrapper',
+        linkflags=['-pthread'],
+        use = ['gtest', 'gtest_main', 'pt_stlib', 'pr_stlib', 'TEST']
+        )
+    bld.recurse('deduplication')
+    bld.recurse('gen_size')
+    bld.recurse('test_double')
+
+def test(ctx):
+    util.exec_with_prof(ctx,
+      './build/test/paper_result/integration_test/gr_wrapper')
+    ctx.recurse('deduplication')
+    ctx.recurse('gen_size')

@@ -1,0 +1,14 @@
+from script.waf import util
+
+def build(bld):
+    bld(features='cxx cxxprogram',
+        source='prbg.cpp',
+        target='prbg',
+        lib=['gmp'],
+        linkflags=['-pthread'],
+        use = ['pt_includes', 'pt_stlib', 'gtest', 'gtest_main', 'TEST']
+        )
+
+def test(ctx):
+    util.exec_with_prof(ctx,
+    './build/test/pt/unit_test/generator/block/prbg')

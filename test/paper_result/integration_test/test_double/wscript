@@ -1,0 +1,9 @@
+def build(bld):
+    bld.objects(source='fake_logger.cpp',
+                target='fake_logger',
+                use=['collector', 'pr_includes', 'aloha_includes']
+    )
+    bld.objects(source='collector.cpp',
+                target='collector',
+                use=['pr_includes']
+    )

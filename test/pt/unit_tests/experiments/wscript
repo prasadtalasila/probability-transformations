@@ -1,8 +1,0 @@
-import os
-from scripts.waf import utils
-
-def build(bld):
-    bld.recurse('calculators')
-
-def test(ctx):
-    ctx.recurse('calculators')

@@ -1,0 +1,15 @@
+from script.waf import util
+
+def build(bld):
+    bld(features='cxx cxxprogram',
+        source='all_dist.cpp',
+        target='all_dist',
+        linkflags=['-pthread'],
+        use = ['pt_test_includes', 'pt_includes', 'pr_includes', 
+        'pt_stlib', 'pr_stlib', 
+        'gtest', 'gtest_main', 'TEST']
+        )
+
+def test(ctx):
+    util.exec_with_prof(ctx,
+      './build/test/paper_result/integration_test/gen_size/classic/all_dist')

@@ -1,9 +1,10 @@
 #ifndef BLOCK_DISTRIBUTION
  #define BLOCK_DISTRIBUTION
 
+#include <gmp.h>
+
 #include <string>
 #include <vector>
-#include "gmp.h"
 
 namespace pt {
   namespace generators {

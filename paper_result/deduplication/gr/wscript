@@ -1,0 +1,33 @@
+from script.waf import util
+
+def build(bld):
+    bld.objects(source='binomial.cpp',
+      target='binomial',
+      linkflags=['-pthread'],
+      use = ['pt_includes', 'pr_includes', 'pt_stlib', 'pr_stlib']
+    )
+    bld.objects(source='gd_deduplication.cpp',
+      target='gd_deduplication',
+      linkflags=['-pthread'],
+      use = ['pt_includes', 'pr_includes', 'pt_stlib', 'pr_stlib']
+    )
+    bld.objects(source='geom.cpp',
+      target='geom',
+      linkflags=['-pthread'],
+      use = ['pt_includes', 'pr_includes', 'pt_stlib', 'pr_stlib']
+    )
+    bld.objects(source='poisson.cpp',
+      target='poisson',
+      linkflags=['-pthread'],
+      use = ['pt_includes', 'pr_includes', 'pt_stlib', 'pr_stlib']
+    )
+    bld(features='cxx cxxprogram',
+        source='gr_driver.cpp',
+        target='gr_driver',
+        includes=['include/', '../'],
+      linkflags=['-pthread'],
+      use = ['pt_includes', 'pr_includes', 'pt_stlib', 'pr_stlib']
+        )
+
+def paper_results(ctx):
+    util.exec_command(ctx, './build/paper_result/deduplication/gr/gr_driver')

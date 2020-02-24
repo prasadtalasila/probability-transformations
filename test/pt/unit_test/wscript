@@ -1,0 +1,23 @@
+from script.waf import util
+
+def build(bld):
+    bld(features='cxx cxxprogram',
+        source='util.cpp',
+        target='util',
+        linkflags=['-pthread'],
+        use = ['pt_includes', 'pt_stlib', 'gtest', 'gtest_main', 'TEST']
+    )
+    bld.recurse('table')
+    bld.recurse('experiment')
+    bld.recurse('generator/block')
+    bld.recurse('generator/std')
+    bld.recurse('transform/std')
+
+def test(ctx):
+    util.exec_with_prof(ctx,
+      './build/test/pt/unit_test/util')
+    ctx.recurse('table')
+    ctx.recurse('experiment')
+    ctx.recurse('generator/block')
+    ctx.recurse('generator/std')
+    ctx.recurse('transform/std')
