@@ -3,3 +3,4 @@ def build(bld):
                 target='util',
                 use=['pt_includes']
     )
+    bld.recurse('storage')

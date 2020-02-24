@@ -59,7 +59,7 @@ def build(bld):
         use=['pt_includes']
     )
     bld(features='cxx cxxprogram',
-        source=bld.path.ant_glob(['test/**/*.cpp']),
+        source=bld.path.ant_glob(['test/pt/**/*.cpp']),
         target='all_tests',
         lib=['gmp'],
         linkflags=['-pthread'],
@@ -75,6 +75,13 @@ def test(ctx):
 
     ctx.recurse('test')
     util.exec_command(ctx, './script/coverage.sh')
+
+def lib_test(ctx):
+    """
+    Runs tests on included libraries.
+    """
+    ctx.recurse('test/include')
+
 
 def dist(ctx):
     """

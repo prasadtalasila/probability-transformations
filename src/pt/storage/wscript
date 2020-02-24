@@ -1,0 +1,9 @@
+def build(bld):
+    bld.objects(source='hash.cpp',
+                target='hash',
+                use=['pt_includes']
+    )
+    bld.objects(source='ram_storage.cpp',
+                target='ram_storage',
+                use=['pt_includes']
+    )
