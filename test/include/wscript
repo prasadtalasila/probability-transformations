@@ -2,10 +2,16 @@ from script.waf import util
 
 def build(bld):
     bld(features='cxx cxxprogram',
+        source='json.cpp',
+        target='json',
+        use = ['pt_includes', 'gtest', 'gtest_main', 'TEST']
+        )
+    bld(features='cxx cxxprogram',
         source='xxhash.cpp',
         target='xxhash',
         use = ['pt_includes', 'gtest', 'gtest_main', 'TEST']
         )
 
 def lib_test(ctx):
+    util.exec_with_prof(ctx, './build/test/include/json')
     util.exec_with_prof(ctx, './build/test/include/xxhash')
