@@ -10,6 +10,10 @@ namespace pt {
   //a dictionary compatible interface
   //depending on the performance requirements, this interface
   //can either be implemented as map or unordered_map.
+  //
+  //this interface has the requirement of thread-safety.
+  //all the classes that implement this interface must ensure
+  //thread-safety on all the methods given here.
   class storage_if {
     public:
       //get an frequency of an element from the storage.

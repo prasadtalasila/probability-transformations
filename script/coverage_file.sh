@@ -7,8 +7,6 @@
 # with zero test coverage is given, llvm-cov shows
 # the coverage results of all the files.
 
-export PATH="$PATH:/usr/lib/llvm-6.0/bin/"
-
 if [ "$#" -ne 1 ]
 then
   echo "usage: coverage_file.sh <file_name>"

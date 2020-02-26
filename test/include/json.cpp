@@ -4,9 +4,6 @@
 #include <gtest/gtest.h>
 
 #include <fstream>
-#include <iostream>
-#include <map>
-#include <tuple>
 
 TEST(nlohmann_json, create) {
   nlohmann::json json;

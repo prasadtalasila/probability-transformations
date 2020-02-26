@@ -2,17 +2,15 @@
 #collect the profile data of all the tests and merge them
 #to produce a single coverage report
 
-export PATH="$PATH:/usr/lib/llvm-6.0/bin/"
-
 rm -rf coverage
 find build/test -name '*.profraw' | cpio -pdm coverage
 find coverage/build/test -name \*.profraw | \
   xargs llvm-profdata merge -sparse -o coverage/all_tests.profdata
 
 {
-echo -e "Core source code coverage (src):\n"
+echo -e "Core source code coverage (src/pt):\n"
 llvm-cov report build/all_tests \
-  --instr-profile=coverage/all_tests.profdata src
+  --instr-profile=coverage/all_tests.profdata src/pt
 echo -e "\n\n\n"
 } > coverage/coverage.txt
 cat coverage/coverage.txt
