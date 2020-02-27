@@ -9,16 +9,10 @@
 
 namespace pt {
 
-  //ref: https://github.com/AgileCloudLab/harpocrates/blob/master/src/harpocrates/hashing.hpp#L11
-  enum hash_type { xxhash64, sha1 };
+//ref: https://github.com/AgileCloudLab/harpocrates/blob/master/src/harpocrates/hashing.hpp#L11
+enum hash_type { xxhash64, sha1 };
 
-static std::map<std::string, pt::hash_type> string_to_hash_type_map = 
-  {
-    {"xxhash64", pt::hash_type::xxhash64},
-    {"sha1", pt::hash_type::sha1}
-  };
-
-  std::string hash(std::vector<uint8_t>& uint8_data, pt::hash_type hash_type);
+std::string hash(std::vector<uint8_t>& uint8_data, pt::hash_type hash_type);
 
   template<typename T>
   std::string hex_string(std::vector<T>& vector) {
@@ -37,6 +31,9 @@ static std::map<std::string, pt::hash_type> string_to_hash_type_map =
     ss << std::setw(2*sizeof(T)) << element;
     return ss.str();
   }
+
+pt::hash_type string_to_hash(std::string hash_type_str);
+
 }
 
 #endif

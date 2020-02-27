@@ -1,14 +1,27 @@
-#include "hash.hpp"
 #include "ram_storage.hpp"
 
 #include <cassert>
 #include <functional>
-#include <iostream>
+#include <string>
 #include <tuple>
 
 namespace pt {
-ram_storage::ram_storage(pt::hash_type hash_type, bool store_chunks) :
-  m_hash_type(hash_type), m_store_chunks(store_chunks) { }
+
+ram_storage::ram_storage(pt::config config_arg) {
+  auto hash_config = config_arg.get<std::string>("hash_type");
+  if (hash_config.first) {
+    m_hash_type = string_to_hash(hash_config.second);
+  } else {
+    throw "invalid config provided to constructor ram_storage class.";
+  }
+
+  auto store_config = config_arg.get<bool>("store_data");
+  if (store_config.first) {
+    m_store_data = store_config.second;
+  } else {
+    throw "invalid config provided to constructor ram_storage class.";
+  }
+}
 
 bool ram_storage::get(std::string hash_string, double& frequency) {
   bool status = false;
@@ -23,25 +36,25 @@ bool ram_storage::get(std::string hash_string, double& frequency) {
 }
 
 bool ram_storage::get(std::string hash_string, 
-  std::vector<uint8_t>& chunk) {
+  std::vector<uint8_t>& data) {
   bool status = false;
 
-  auto search = m_chunk_map.find(hash_string);
-  if (m_store_chunks && search != m_chunk_map.end()) {
-    chunk = search->second;
+  auto search = m_data_map.find(hash_string);
+  if (m_store_data && search != m_data_map.end()) {
+    data = search->second;
     status = true;
   }
 
   return status;
 }
 
-bool ram_storage::put(std::vector<uint8_t>& chunk) {
+bool ram_storage::put(std::vector<uint8_t>& data) {
   bool status;
 
-  if (chunk.size() == 0) {
+  if (data.size() == 0) {
     status = false;
   } else {
-    status = m_store_in_maps(chunk);
+    status = m_store_in_maps(data);
   }
 
   return status;
@@ -55,20 +68,20 @@ double ram_storage::size() {
   return m_hstring_map.size();
 }
 
-bool ram_storage::m_store_in_maps(std::vector<uint8_t>& chunk) {
-  bool str_status, chunk_status;
+bool ram_storage::m_store_in_maps(std::vector<uint8_t>& data) {
+  bool str_status, data_status;
 
   unsigned int frequency = 1;
-  auto hstring = pt::hash(chunk, m_hash_type);
+  auto hstring = pt::hash(data, m_hash_type);
   auto search = m_hstring_map.find(hstring);
   if (search == m_hstring_map.end()) {
     std::tie(std::ignore, str_status) =
       m_hstring_map.insert({hstring, frequency});
 
-    if (m_store_chunks) {
-      std::tie(std::ignore, chunk_status) =
-        m_chunk_map.insert({hstring, chunk});
-      assert(chunk_status == str_status &&
+    if (m_store_data) {
+      std::tie(std::ignore, data_status) =
+        m_data_map.insert({hstring, data});
+      assert(data_status == str_status &&
         "unrecoverable error in pt::ram_storage.put() method");
     }
   } else {

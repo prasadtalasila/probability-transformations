@@ -1,4 +1,4 @@
-#include "pt/storage/hash.hpp"
+#
 #include "pt/storage/ram_storage.hpp"
 
 #include <gtest/gtest.h>
@@ -6,7 +6,7 @@
 #include <cmath>
 #include <iostream>
 
-std::vector<uint8_t> create_chunk(const size_t chunk_size);
+std::vector<uint8_t> create_data(const size_t data_size);
 
 TEST(ram_storage, create_with_default_arguments) {
   pt::ram_storage ram_storage {};
@@ -15,12 +15,30 @@ TEST(ram_storage, create_with_default_arguments) {
 }
 
 TEST(ram_storage, create) {
-  pt::hash_type hash_type = pt::hash_type::xxhash64;
-  bool store_chunks = false;
+  pt::config config {"config/default/test.json"};
 
-  pt::ram_storage ram_storage {hash_type, store_chunks};
+  pt::ram_storage ram_storage {config};
 
   ASSERT_NE(&ram_storage, nullptr);
+}
+
+TEST(ram_storage, create_with_invalid_hash_in_config) {
+  pt::config config {"config/default/test.json"};
+  nlohmann::json json {};
+  json["hash_type"] = "sha5";
+  json["store_data"] = true;
+  config.load(json);
+
+  ASSERT_ANY_THROW(pt::ram_storage ram_storage {config});
+}
+
+TEST(ram_storage, create_with_no_store_data_in_config) {
+  pt::config config {"config/default/test.json"};
+  nlohmann::json json {};
+  json["hash_type"] = "xxhash64";
+  config.load(json);
+
+  ASSERT_ANY_THROW(pt::ram_storage ram_storage {config});
 }
 
 TEST(ram_storage, empty_size) {
@@ -29,72 +47,72 @@ TEST(ram_storage, empty_size) {
   ASSERT_TRUE(ram_storage.size() == 0);
 }
 
-TEST(ram_storage, put_empty_chunk) {
+TEST(ram_storage, put_empty_data) {
   pt::ram_storage ram_storage {};
-  std::vector<uint8_t> chunk;
+  std::vector<uint8_t> data;
 
-  ASSERT_FALSE(ram_storage.put(chunk));
+  ASSERT_FALSE(ram_storage.put(data));
   ASSERT_TRUE(ram_storage.size() == 0);
 }
 
-TEST(ram_storage, put_one_byte_chunk_check_size) {
+TEST(ram_storage, put_one_byte_data_check_size) {
   pt::ram_storage ram_storage {};
-  std::vector<uint8_t> chunk;
-  chunk.push_back(1);
+  std::vector<uint8_t> data;
+  data.push_back(1);
 
-  ASSERT_TRUE(ram_storage.put(chunk));
+  ASSERT_TRUE(ram_storage.put(data));
   ASSERT_EQ(ram_storage.size(), 1);
 }
 
-TEST(ram_storage, put_same_one_byte_chunk_twice_and_check_size) {
+TEST(ram_storage, put_same_one_byte_data_twice_and_check_size) {
   pt::ram_storage ram_storage {};
-  std::vector<uint8_t> chunk;
-  chunk.push_back(1);
+  std::vector<uint8_t> data;
+  data.push_back(1);
 
-  ASSERT_TRUE(ram_storage.put(chunk));
-  ASSERT_FALSE(ram_storage.put(chunk));
+  ASSERT_TRUE(ram_storage.put(data));
+  ASSERT_FALSE(ram_storage.put(data));
   ASSERT_EQ(ram_storage.size(), 1);
 }
 
-TEST(ram_storage, put_1MB_chunk_twice_and_check_size) {
+TEST(ram_storage, put_1MB_chunk_twice_and_data_size) {
   pt::ram_storage ram_storage {};
 
-  size_t chunk_size = std::pow(2,24);
-  auto chunk = create_chunk(chunk_size);
+  size_t data_size = std::pow(2,24);
+  auto data = create_data(data_size);
 
-  ASSERT_TRUE(ram_storage.put(chunk));
-  ASSERT_FALSE(ram_storage.put(chunk));
+  ASSERT_TRUE(ram_storage.put(data));
+  ASSERT_FALSE(ram_storage.put(data));
   ASSERT_EQ(ram_storage.size(), 1);
 }
 
-TEST(ram_storage, put_1KB_chunk_1KB_times_and_check_size) {
+TEST(ram_storage, put_1KB_chunk_1KB_times_and_data_size) {
   pt::ram_storage ram_storage {};
 
-  size_t chunk_size = 1024;
-  auto chunk = create_chunk(chunk_size);
+  size_t data_size = 1024;
+  auto data = create_data(data_size);
 
-  ASSERT_TRUE(ram_storage.put(chunk));
-  for (size_t i = 1; i < chunk_size; i++) {
-    ASSERT_FALSE(ram_storage.put(chunk));
+  ASSERT_TRUE(ram_storage.put(data));
+  for (size_t i = 1; i < data_size; i++) {
+    ASSERT_FALSE(ram_storage.put(data));
   }
   ASSERT_EQ(ram_storage.size(), 1);
 }
 
-TEST(ram_storage, store_1KB_chunk) {
+TEST(ram_storage, store_1KB_data) {
   pt::ram_storage ram_storage {};
 
-  size_t chunk_size = 1024;
-  auto chunk = create_chunk(chunk_size);
+  size_t data_size = 1024;
+  auto data = create_data(data_size);
 
-  ASSERT_TRUE(ram_storage.put(chunk));
+  ASSERT_TRUE(ram_storage.put(data));
   ASSERT_EQ(ram_storage.size(), 1);
 }
 
 TEST(ram_storage, get_frequency_non_existing_element) {
   pt::hash_type htype = pt::hash_type::xxhash64;
-  size_t chunk_size = 1024;
-  auto chunk = create_chunk(chunk_size);
-  auto hash_str = pt::hash(chunk, htype);
+  size_t data_size = 1024;
+  auto data = create_data(data_size);
+  auto hash_str = pt::hash(data, htype);
 
   pt::ram_storage ram_storage {};
   double frequency_exp = 0;
@@ -105,84 +123,93 @@ TEST(ram_storage, get_frequency_non_existing_element) {
 }
 
 TEST(ram_storage, get_frequency_existing_element) {
-  pt::hash_type htype = pt::hash_type::xxhash64;
-  size_t chunk_size = 1024;
-  auto chunk = create_chunk(chunk_size);
-  auto hash_str = pt::hash(chunk, htype);
+  pt::config config {"config/default/test.json"};
+  nlohmann::json json {};
+  json["hash_type"] = "xxhash64";
+  json["store_data"] = true;
+  config.load(json);
 
-  bool store_chunks = true;
-  pt::ram_storage ram_storage {htype, store_chunks};
+  pt::ram_storage ram_storage {config};
+ 
   double frequency_exp = 10;
   double frequency = 0;
- 
+
+  size_t data_size = 1024;
+  auto data = create_data(data_size);
+  auto hash_str = pt::hash(data, pt::hash_type::xxhash64);
   for (unsigned int i = 0; i < frequency_exp; i++) {
-    ram_storage.put(chunk);
-    ram_storage.get(hash_str, frequency);
+    ram_storage.put(data);
   }
+
   auto status = ram_storage.get(hash_str, frequency);
+
   ASSERT_TRUE(status);
   ASSERT_EQ(frequency, frequency_exp);
 }
 
-TEST(ram_storage, get_non_existing_chunk_send_empty_arg) {
+TEST(ram_storage, get_non_existing_data_send_empty_arg) {
   pt::hash_type htype = pt::hash_type::xxhash64;
-  size_t chunk_size = 1024;
-  std::vector<uint8_t> chunk, chunk_exp;
+  size_t data_size = 1024;
+  std::vector<uint8_t> data, data_exp;
 
-  auto chunk_temp = create_chunk(chunk_size);
-  auto hash_str = pt::hash(chunk_temp, htype);
+  auto data_temp = create_data(data_size);
+  auto hash_str = pt::hash(data_temp, htype);
 
   pt::ram_storage ram_storage {};
   
-  ASSERT_FALSE(ram_storage.get(hash_str, chunk));
-  ASSERT_EQ(chunk, chunk_exp);
+  ASSERT_FALSE(ram_storage.get(hash_str, data));
+  ASSERT_EQ(data, data_exp);
 }
 
-TEST(ram_storage, get_non_existing_chunk_send_non_empty_arg) {
+TEST(ram_storage, get_non_existing_data_send_non_empty_arg) {
   pt::hash_type htype = pt::hash_type::xxhash64;
-  size_t chunk_size = 1024;
-  std::vector<uint8_t> chunk_exp;
+  size_t data_size = 1024;
+  std::vector<uint8_t> data_exp;
 
-  auto chunk = create_chunk(chunk_size);
-  auto hash_str = pt::hash(chunk, htype);
+  auto data = create_data(data_size);
+  auto hash_str = pt::hash(data, htype);
 
   pt::ram_storage ram_storage {};
   
-  ASSERT_FALSE(ram_storage.get(hash_str, chunk));
+  ASSERT_FALSE(ram_storage.get(hash_str, data));
 }
 
-TEST(ram_storage, get_existing_chunk_with_chunk_store_disabled) {
+TEST(ram_storage, get_existing_data_with_chunk_store_disabled) {
   pt::hash_type htype = pt::hash_type::xxhash64;
-  size_t chunk_size = 1024;
+  size_t data_size = 1024;
   double frequency = 10;
-  std::vector<uint8_t> chunk, chunk_exp;
+  std::vector<uint8_t> data, data_exp;
   pt::ram_storage ram_storage {};
 
-  chunk_exp = create_chunk(chunk_size);
-  auto hash_str = pt::hash(chunk_exp, htype);
+  data_exp = create_data(data_size);
+  auto hash_str = pt::hash(data_exp, htype);
 
   for (unsigned int i = 0; i < frequency; i++) {
-    ram_storage.put(chunk_exp);
+    ram_storage.put(data_exp);
   }
   
-  ram_storage.get(hash_str, chunk);
-  ASSERT_FALSE(ram_storage.get(hash_str, chunk));
+  ram_storage.get(hash_str, data);
+  ASSERT_FALSE(ram_storage.get(hash_str, data));
 }
 
-TEST(ram_storage, get_existing_chunk_with_chunk_store_enabled) {
-  pt::hash_type htype = pt::hash_type::xxhash64;
-  bool store_chunks = true;
-  pt::ram_storage ram_storage {pt::hash_type::xxhash64, store_chunks};
-  std::vector<uint8_t> chunk;
+TEST(ram_storage, get_existing_data_with_data_store_enabled) {
+  pt::config config {"config/default/test.json"};
+  nlohmann::json json {};
+  json["hash_type"] = "xxhash64";
+  json["store_data"] = true;
+  config.load(json);
 
-  size_t chunk_size = 1024;
-  auto chunk_exp = create_chunk(chunk_size);
-  auto hash_str = pt::hash(chunk_exp, htype);
+  pt::ram_storage ram_storage {config};
+ 
+  std::vector<uint8_t> data;
+  size_t data_size = 1024;
+  auto data_exp = create_data(data_size);
+  auto hash_str = pt::hash(data_exp, pt::hash_type::xxhash64);
 
-  ram_storage.put(chunk_exp);
+  ram_storage.put(data_exp);
 
-  ASSERT_TRUE(ram_storage.get(hash_str, chunk));
-  ASSERT_EQ(chunk, chunk_exp);
+  ASSERT_TRUE(ram_storage.get(hash_str, data));
+  ASSERT_EQ(data, data_exp);
 }
 
 TEST(ram_storage, remove_exception) {
@@ -191,11 +218,11 @@ TEST(ram_storage, remove_exception) {
   ASSERT_ANY_THROW(ram_storage.remove(std::string {}));
 }
 
-std::vector<uint8_t> create_chunk(const size_t chunk_size) {
-  std::vector<uint8_t> chunk;
+std::vector<uint8_t> create_data(const size_t data_size) {
+  std::vector<uint8_t> data;
   uint8_t element = 0;
-  for (size_t i = 0; i < chunk_size; i++) {
-    chunk.push_back(element++);
+  for (size_t i = 0; i < data_size; i++) {
+    data.push_back(element++);
   }
-  return chunk;
+  return data;
 }

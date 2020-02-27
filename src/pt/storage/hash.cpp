@@ -2,7 +2,16 @@
 
 #include <include/xxhash.hpp>
 
-std::string pt::hash(std::vector<uint8_t>& uint8_data, pt::hash_type htype) {
+namespace {
+  std::map<std::string, pt::hash_type> string_to_hash_type_map = 
+  {
+    {"xxhash64", pt::hash_type::xxhash64},
+    {"sha1", pt::hash_type::sha1}
+  };
+}
+namespace pt {
+
+std::string hash(std::vector<uint8_t>& uint8_data, pt::hash_type htype) {
   std::string hash_str;
 
   switch (htype) {
@@ -23,4 +32,17 @@ std::string pt::hash(std::vector<uint8_t>& uint8_data, pt::hash_type htype) {
       break;
   }
   return hash_str;
+}
+
+pt::hash_type string_to_hash(std::string hash_type_str) {
+  pt::hash_type m_hash_type;
+  auto htype_itr = string_to_hash_type_map.find(hash_type_str);
+  if (htype_itr != string_to_hash_type_map.end()) {
+    m_hash_type = htype_itr->second;
+  } else {
+    throw "invalid config provided to constructor ram_storage class.";
+  }
+
+  return m_hash_type;
+}
 }

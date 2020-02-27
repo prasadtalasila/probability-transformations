@@ -1,3 +1,4 @@
 {
-  "hash_type": "xxhash64"
+  "hash_type": "xxhash64",
+  "store_data": false
 }

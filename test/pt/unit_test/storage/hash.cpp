@@ -76,3 +76,18 @@ TEST(hash, unimplemented_hash) {
 
   ASSERT_TRUE(hash_str == "");
 }
+
+TEST(string_to_hash, valid_hash_string) {
+  std::string hash_type_str = "sha1";
+  pt::hash_type hash_type_exp = pt::hash_type::sha1;
+
+  auto hash_type = pt::string_to_hash(hash_type_str);
+
+  ASSERT_EQ(hash_type, hash_type_exp);
+}
+
+TEST(string_to_hash, invalid_hash_string) {
+  std::string hash_type_str = "sha5";
+
+  ASSERT_ANY_THROW(pt::string_to_hash(hash_type_str));
+}

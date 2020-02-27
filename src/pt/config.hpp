@@ -1,8 +1,10 @@
+#ifndef PT_CONFIG_H
+#define PT_CONFIG_H
+
 #include "include/json.hpp"
 
 # include <fstream>
 #include <string>
-#include <iostream>
 
 namespace pt {
 
@@ -11,16 +13,11 @@ class config {
     config(std::string filename = "config/default/config.json");
   template<typename T>
     std::pair<bool, T> get(std::string param_name);
+    void load(nlohmann::json new_json_config);
 
   private:
     nlohmann::json json;
 };
-
-config::config(std::string filename) {
-  std::ifstream infile(filename);
-  infile >> json;
-  infile.close();
-}
 
 template<typename T>
   std::pair<bool, T> config::get(std::string param_name) {
@@ -33,8 +30,10 @@ template<typename T>
     //do nothing
     //let the validity be false
   }
-  
+
   return std::pair<bool, T> {validity, t};
 }
 
 }
+
+#endif

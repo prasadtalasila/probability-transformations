@@ -18,8 +18,7 @@ TEST(nlohmann_json, read_config) {
   pt::hash_type htype_exp = pt::hash_type::xxhash64;
 
   auto htype_str = json["hash_type"].get<std::string>();
-  auto element = pt::string_to_hash_type_map.find(htype_str);
-  pt::hash_type htype = element->second;
+  auto htype = pt::string_to_hash(htype_str);
 
   ASSERT_TRUE(htype == htype_exp);
 }
