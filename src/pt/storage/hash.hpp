@@ -1,5 +1,5 @@
-#ifndef PT_HASH_H
-#define PT_HASH_H
+#ifndef PT_HASH_H_
+#define PT_HASH_H_
 
 #include <iomanip>
 #include <map>

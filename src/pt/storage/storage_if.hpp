@@ -1,5 +1,5 @@
-#ifndef PT_STORAGE_IF_H
-#define PT_STORAGE_IF_H
+#ifndef PT_STORAGE_IF_H_
+#define PT_STORAGE_IF_H_
 
 #include <cstdint>
 #include <string>
@@ -33,13 +33,25 @@ namespace pt {
       virtual bool get(std::string hash_string, 
         std::vector<uint8_t>& chunk) = 0;
 
+      //get all the keys as a vector. We can use the vector
+      //to iterate over the storage elements.
+      virtual std::vector<std::string> keys() = 0;
+
       //store an element
       //if an element already exists, it's frequency (count) is incremented.
-      //the return status is:
-      //true - when a new element is inserted
+      //the return value is a pair of <status, hash_string>
+      //status is:
+      //true - when the insertion of element is successful. This success can 
+      //  come in two ways. One is the successful insertion of a new element.
+      //  other is the successful increment of the frequency of an existing 
+      //  element.
       //false - otherwise, this is true even for the case when the frequency
       //  is incremented
-      virtual bool put(std::vector<uint8_t>& chunk) = 0;
+      //hash_string is:
+      // is the hash_string of the block put into the storage now.
+      //hash_string is only valid if the status is true.
+      virtual std::pair<bool, std::string> 
+        put(std::vector<uint8_t>& chunk) = 0;
 
       //remove a chunk from the storage. The method returns true
       //if the element exists in the storage. Otherwise, it returns

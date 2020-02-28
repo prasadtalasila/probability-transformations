@@ -48,16 +48,25 @@ bool ram_storage::get(std::string hash_string,
   return status;
 }
 
-bool ram_storage::put(std::vector<uint8_t>& data) {
-  bool status;
+std::vector<std::string> ram_storage::keys() {
+  std::vector<std::string> keys;
+  for(auto itr = m_hstring_map.begin(); itr != m_hstring_map.end(); itr++) {
+    keys.push_back(itr->first);
+  }
+  return keys;
+}
+
+
+std::pair<bool, std::string> ram_storage::put(std::vector<uint8_t>& data) {
+  std::pair<bool, std::string> result;
 
   if (data.size() == 0) {
-    status = false;
+    result.first = false;
   } else {
-    status = m_store_in_maps(data);
+    result = m_store_in_maps(data);
   }
-
-  return status;
+  
+  return result;
 }
 
 bool ram_storage::remove([[maybe_unused]] std::string hash_string) {
@@ -68,7 +77,8 @@ double ram_storage::size() {
   return m_hstring_map.size();
 }
 
-bool ram_storage::m_store_in_maps(std::vector<uint8_t>& data) {
+std::pair<bool, std::string> 
+  ram_storage::m_store_in_maps(std::vector<uint8_t>& data) {
   bool str_status, data_status;
 
   unsigned int frequency = 1;
@@ -87,9 +97,10 @@ bool ram_storage::m_store_in_maps(std::vector<uint8_t>& data) {
   } else {
     frequency = search -> second;
     search -> second = ++frequency;
-    str_status = false;
+    str_status = true;
   }
+  std::pair<bool, std::string> result {str_status, hstring};
 
-  return str_status;
+  return result;
 }
 }

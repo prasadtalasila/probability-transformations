@@ -61,11 +61,10 @@ def build(bld):
     bld(features='cxx cxxprogram',
         source=bld.path.ant_glob(['test/pt/**/*.cpp']),
         target='all_tests',
-        lib=['gmp'],
         linkflags=['-pthread'],
         cflags=['-z muldefs'],
-        use = ['pt_includes', 'pt_test_includes', 'pt_stlib', 
-               'gtest', 'gtest_main', 'TEST']
+        lib=['gmp', 'gtest', 'gtest_main', 'gmock'],
+        use = ['pt_includes', 'pt_test_includes', 'pt_stlib', 'TEST']
     )
 
 def test(ctx):

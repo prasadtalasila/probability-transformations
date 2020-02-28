@@ -1,5 +1,5 @@
-#ifndef PT_CONFIG_H
-#define PT_CONFIG_H
+#ifndef PT_CONFIG_H_
+#define PT_CONFIG_H_
 
 #include "include/json.hpp"
 
@@ -16,7 +16,7 @@ class config {
     void load(nlohmann::json new_json_config);
 
   private:
-    nlohmann::json json;
+    nlohmann::json m_json;
 };
 
 template<typename T>
@@ -24,7 +24,7 @@ template<typename T>
   T t;
   bool validity = false;
   try {
-    t = json[param_name].get<T>();
+    t = m_json[param_name].get<T>();
     validity = true;
   } catch(std::exception& e) {
     //do nothing

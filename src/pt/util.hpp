@@ -1,5 +1,5 @@
-#ifndef PT_UTIL_H
- #define PT_UTIL_H
+#ifndef PT_UTIL_H_
+ #define PT_UTIL_H_
 
 #include <string>
 #include <vector>
