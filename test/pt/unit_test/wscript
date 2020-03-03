@@ -16,6 +16,7 @@ def build(bld):
                'pt_stlib', 'TEST']
     )
     bld.recurse('storage')
+    bld.recurse('table')
 
 def test(ctx):
     util.exec_with_prof(ctx,
@@ -23,3 +24,4 @@ def test(ctx):
     util.exec_with_prof(ctx,
       './build/test/pt/unit_test/util')
     ctx.recurse('storage')
+    ctx.recurse('table')

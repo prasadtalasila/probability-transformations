@@ -1,4 +1,4 @@
-#include "pt/unit_test/test_doubles/mock_iterator.hpp"
+#include "pt/unit_test/test_double/mock_iterator.hpp"
 
 #include <gtest/gtest.h>
 
@@ -6,6 +6,14 @@
 
 using ::testing::AtLeast;
 using ::testing::Return;
+
+TEST(iterator_if, begin_method) {
+  test::mock_iterator<double> double_iterator {};
+
+  EXPECT_CALL(double_iterator, begin());
+
+  double_iterator.begin();
+}
 
 TEST(iterator_if, has_next_method) {
   test::mock_iterator<int> int_iterator {};

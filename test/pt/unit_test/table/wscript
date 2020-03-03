@@ -1,0 +1,14 @@
+from script.waf import util
+
+def build(bld):
+    bld(features='cxx cxxprogram',
+        source='table.cpp',
+        target='table',
+        lib=['pthread', 'gtest', 'gtest_main', 'gmock'],
+        use = ['pt_includes', 'pt_test_includes', 
+               'pt_stlib', 'TEST']
+    )
+
+def test(ctx):
+    util.exec_with_prof(ctx,
+      './build/test/pt/unit_test/table/table')
