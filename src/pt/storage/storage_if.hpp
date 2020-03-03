@@ -1,6 +1,8 @@
 #ifndef PT_STORAGE_IF_H_
 #define PT_STORAGE_IF_H_
 
+#include "pt/iterator_if.hpp"
+
 #include <cstdint>
 #include <string>
 #include <tuple>
@@ -14,7 +16,7 @@ namespace pt {
   //this interface has the requirement of thread-safety.
   //all the classes that implement this interface must ensure
   //thread-safety on all the methods given here.
-  class storage_if {
+  class storage_if : pt::iterator_if<std::string> {
     public:
       //get an frequency of an element from the storage.
       //the frequency is stored in the second parameter of the method.

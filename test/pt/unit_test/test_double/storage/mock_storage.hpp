@@ -16,6 +16,10 @@ namespace test {
       MOCK_METHOD((std::pair<bool, std::string>), put, (std::vector<uint8_t>& chunk), (override));
       MOCK_METHOD(bool, remove, (std::string hash_string), (override));
       MOCK_METHOD(double, size, (), (override));
+
+      MOCK_METHOD(void, begin, (), (override));
+      MOCK_METHOD(bool, has_next, (), (override));
+      MOCK_METHOD(std::string, next, (), (override));
   };
 }
 

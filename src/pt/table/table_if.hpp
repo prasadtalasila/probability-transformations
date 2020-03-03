@@ -11,7 +11,7 @@ namespace pt {
   //this class provides interface for table
   //table uses storage_if and derived classes to wrap
   //the storage operations
-  class table_if : public iterator_if<std::string>, public pdf_if, public storage_if {
+  class table_if : public pdf_if, public storage_if {
 
   };
 }

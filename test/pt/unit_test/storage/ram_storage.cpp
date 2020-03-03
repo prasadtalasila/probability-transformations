@@ -7,6 +7,8 @@
 #include <iostream>
 
 std::vector<uint8_t> create_data(const size_t data_size);
+pt::config create_config(std::string hash_type);
+pt::ram_storage create_ram_storage(std::string hash_type);
 
 TEST(ram_storage, create_with_default_arguments) {
   pt::ram_storage ram_storage {};
@@ -23,11 +25,7 @@ TEST(ram_storage, create) {
 }
 
 TEST(ram_storage, create_with_invalid_hash_in_config) {
-  pt::config config {"config/default/test.json"};
-  nlohmann::json json {};
-  json["hash_type"] = "sha5";
-  json["store_data"] = true;
-  config.load(json);
+  auto config = create_config("sha5");
 
   ASSERT_ANY_THROW(pt::ram_storage ram_storage {config});
 }
@@ -60,10 +58,7 @@ TEST(ram_storage, put_one_byte_data_check_size) {
   std::vector<uint8_t> data;
   data.push_back(1);
   auto hash_str_exp = pt::hash(data, pt::hash_type::xxhash64);
-
-  std::string config_file = "config/default/test.json";
-  pt::config config {config_file};
-  pt::ram_storage ram_storage {config};
+  auto ram_storage = create_ram_storage("xxhash64");
 
   auto result = ram_storage.put(data);
 
@@ -76,10 +71,7 @@ TEST(ram_storage, put_same_one_byte_data_twice_and_check_size) {
   std::vector<uint8_t> data;
   data.push_back(1);
   auto hash_str_exp = pt::hash(data, pt::hash_type::xxhash64);
-
-  std::string config_file = "config/default/test.json";
-  pt::config config {config_file};
-  pt::ram_storage ram_storage {config};
+  auto ram_storage = create_ram_storage("xxhash64");
 
   auto result = ram_storage.put(data);
   auto size = ram_storage.size();
@@ -163,13 +155,7 @@ TEST(ram_storage, get_frequency_non_existing_element) {
 }
 
 TEST(ram_storage, get_frequency_existing_element) {
-  pt::config config {"config/default/test.json"};
-  nlohmann::json json {};
-  json["hash_type"] = "xxhash64";
-  json["store_data"] = true;
-  config.load(json);
-
-  pt::ram_storage ram_storage {config};
+  auto ram_storage = create_ram_storage("xxhash64");
  
   double frequency_exp = 10;
   double frequency = 0;
@@ -233,13 +219,7 @@ TEST(ram_storage, get_existing_data_with_chunk_store_disabled) {
 }
 
 TEST(ram_storage, get_existing_data_with_data_store_enabled) {
-  pt::config config {"config/default/test.json"};
-  nlohmann::json json {};
-  json["hash_type"] = "xxhash64";
-  json["store_data"] = true;
-  config.load(json);
-
-  pt::ram_storage ram_storage {config};
+  auto ram_storage = create_ram_storage("xxhash64");
  
   std::vector<uint8_t> data;
   size_t data_size = 1024;
@@ -258,6 +238,30 @@ TEST(ram_storage, remove_exception) {
   ASSERT_ANY_THROW(ram_storage.remove(std::string {}));
 }
 
+TEST(ram_storage, iterator_of_empty_storage) {
+  auto ram_storage = create_ram_storage("xxhash64");
+ 
+  ASSERT_NO_THROW(ram_storage.begin());
+  ASSERT_FALSE(ram_storage.has_next());
+}
+
+TEST(ram_storage, iterator_of_non_empty_storage) {
+  auto ram_storage = create_ram_storage("xxhash64");
+ 
+  std::vector<uint8_t> data;
+  size_t data_size = 1024;
+  auto data_exp = create_data(data_size);
+  auto hstring_exp = pt::hash(data_exp, pt::hash_type::xxhash64);
+
+  ram_storage.put(data_exp);
+  ram_storage.begin();
+  auto has_next_status = ram_storage.has_next();
+  auto hstring = ram_storage.next();
+
+  ASSERT_TRUE(has_next_status);
+  ASSERT_EQ(hstring, hstring_exp);
+}
+
 std::vector<uint8_t> create_data(const size_t data_size) {
   std::vector<uint8_t> data;
   uint8_t element = 0;
@@ -265,4 +269,20 @@ std::vector<uint8_t> create_data(const size_t data_size) {
     data.push_back(element++);
   }
   return data;
+}
+pt::config create_config(std::string hash_type) {
+  pt::config config {"config/default/test.json"};
+  nlohmann::json json {};
+  json["hash_type"] = hash_type;
+  json["store_data"] = true;
+  config.load(json);
+
+  return config;
+}
+
+pt::ram_storage create_ram_storage(std::string hash_type) {
+  pt::config config = create_config(hash_type);
+  pt::ram_storage ram_storage {config};
+
+  return ram_storage;
 }

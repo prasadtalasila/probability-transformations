@@ -1,3 +1,4 @@
+#include "pt/iterator_if.hpp"
 #include "ram_storage.hpp"
 
 #include <cassert>
@@ -103,4 +104,19 @@ std::pair<bool, std::string>
 
   return result;
 }
+
+void ram_storage::begin() {
+  m_itr = m_hstring_map.begin();
+}
+
+bool ram_storage::has_next() {
+  return m_itr != m_hstring_map.end();
+}
+
+std::string ram_storage::next() {
+  auto key = m_itr->first;
+  m_itr++;
+  return key;
+}
+
 }
