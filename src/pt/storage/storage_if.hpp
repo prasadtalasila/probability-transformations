@@ -16,7 +16,7 @@ namespace pt {
   //this interface has the requirement of thread-safety.
   //all the classes that implement this interface must ensure
   //thread-safety on all the methods given here.
-  class storage_if : pt::iterator_if<std::string> {
+  class storage_if : public pt::iterator_if<std::string> {
     public:
       //get an frequency of an element from the storage.
       //the frequency is stored in the second parameter of the method.
@@ -26,14 +26,14 @@ namespace pt {
       //this method expects hash_string as input parameter.
       virtual bool get(std::string hash_string, double& frequency) = 0;
 
-      //get the chunk corresponding to an element from the storage.
-      //the chunk is stored in the second parameter of the method.
+      //get the data corresponding to an element from the storage.
+      //the data is stored in the second parameter of the method.
       //false will be returned for a non-existing element
-      //the contents of chunk are undefined 
+      //the contents of data are undefined 
       //when the return status is false.
       //this method expects hash_string as input parameter.
       virtual bool get(std::string hash_string, 
-        std::vector<uint8_t>& chunk) = 0;
+        std::vector<uint8_t>& data) = 0;
 
       //get all the keys as a vector. We can use the vector
       //to iterate over the storage elements.
@@ -53,14 +53,14 @@ namespace pt {
       // is the hash_string of the block put into the storage now.
       //hash_string is only valid if the status is true.
       virtual std::pair<bool, std::string> 
-        put(std::vector<uint8_t>& chunk) = 0;
+        put(std::vector<uint8_t>& data) = 0;
 
-      //remove a chunk from the storage. The method returns true
+      //remove a data block from the storage. The method returns true
       //if the element exists in the storage. Otherwise, it returns
       //false.
-      //If the chunk referenced by the string exists in memory, it's
+      //If the data referenced by the string exists in memory, it's
       //reference count is decremented by one. When the reference
-      //count reaches zero, the chunk is removed from the storage.
+      //count reaches zero, the data block is removed from the storage.
       virtual bool remove(std::string hash_string) = 0;
 
       //returns the number of elements in the storage container

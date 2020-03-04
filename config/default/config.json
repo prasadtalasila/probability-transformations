@@ -1,4 +1,5 @@
 {
   "hash_type": "xxhash64",
-  "store_data": false
+  "store_data": false,
+  "max_pdf_entries": 500
 }

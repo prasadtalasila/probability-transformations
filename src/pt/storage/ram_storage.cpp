@@ -13,14 +13,14 @@ ram_storage::ram_storage(pt::config config_arg) {
   if (hash_config.first) {
     m_hash_type = string_to_hash(hash_config.second);
   } else {
-    throw "invalid config provided to constructor ram_storage class.";
+    throw "invalid config provided to constructor of ram_storage class.";
   }
 
   auto store_config = config_arg.get<bool>("store_data");
   if (store_config.first) {
     m_store_data = store_config.second;
   } else {
-    throw "invalid config provided to constructor ram_storage class.";
+    throw "invalid config provided to constructor of ram_storage class.";
   }
 }
 

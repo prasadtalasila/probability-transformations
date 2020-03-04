@@ -5,8 +5,6 @@
 
 #include <gmock/gmock.h>
 
-#include<iostream>
-
 namespace test {
 
 template<typename T>

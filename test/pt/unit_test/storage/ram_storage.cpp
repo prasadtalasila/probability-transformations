@@ -4,7 +4,6 @@
 #include <gtest/gtest.h>
 
 #include <cmath>
-#include <iostream>
 
 TEST(ram_storage, create_with_default_arguments) {
   pt::ram_storage ram_storage {};
@@ -83,7 +82,7 @@ TEST(ram_storage, put_same_one_byte_data_twice_and_check_size) {
   ASSERT_EQ(size2, 1);
 }
 
-TEST(ram_storage, put_1MB_chunk_twice_and_data_size) {
+TEST(ram_storage, put_1MB_data_twice_and_data_size) {
   pt::ram_storage ram_storage {};
 
   size_t data_size = std::pow(2,24);
@@ -97,7 +96,7 @@ TEST(ram_storage, put_1MB_chunk_twice_and_data_size) {
   ASSERT_EQ(ram_storage.size(), 1);
 }
 
-TEST(ram_storage, put_1KB_chunk_1KB_times_and_data_size) {
+TEST(ram_storage, put_1KB_data_1KB_times_and_data_size) {
   pt::ram_storage ram_storage {};
 
   size_t data_size = 1024;
@@ -129,11 +128,13 @@ TEST(ram_storage, keys_of_nonempty_storage) {
 
   size_t data_size = 1024;
   auto data = create_data(data_size);
+  auto hash_str_exp = pt::hash(data, pt::hash_type::xxhash64);
 
   ram_storage.put(data);
 
   auto keys = ram_storage.keys(); 
   ASSERT_TRUE(keys.size() == 1);
+  ASSERT_EQ(keys[0], hash_str_exp);
 }
 
 TEST(ram_storage, get_frequency_non_existing_element) {
@@ -196,7 +197,7 @@ TEST(ram_storage, get_non_existing_data_send_non_empty_arg) {
   ASSERT_FALSE(ram_storage.get(hash_str, data));
 }
 
-TEST(ram_storage, get_existing_data_with_chunk_store_disabled) {
+TEST(ram_storage, get_existing_data_with_data_store_disabled) {
   pt::hash_type htype = pt::hash_type::xxhash64;
   size_t data_size = 1024;
   double frequency = 10;

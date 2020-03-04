@@ -20,7 +20,7 @@ namespace pt {
         std::vector<uint8_t>& data) override;
       virtual std::vector<std::string> keys() override;
       virtual std::pair<bool, std::string> 
-        put(std::vector<uint8_t>& chunk) override;
+        put(std::vector<uint8_t>& data) override;
       virtual bool remove(std::string hash_string) override;
       virtual double size() override;
 
