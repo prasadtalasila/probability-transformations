@@ -1,5 +1,5 @@
-#ifndef PT_TABLE_IF_H
-#define PT_TABLE_IF_H
+#ifndef PT_TABLE_IF_H_
+#define PT_TABLE_IF_H_
 
 #include "pt/iterator_if.hpp"
 #include "pt/table/pdf_if.hpp"

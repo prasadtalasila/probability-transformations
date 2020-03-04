@@ -1,3 +1,6 @@
+#ifndef TEST_PT_MOCK_STORAGE_H_
+#define TEST_PT_MOCK_STORAGE_H_
+
 #include "pt/storage/storage_if.hpp"
 
 #include <gmock/gmock.h>
@@ -23,3 +26,5 @@ namespace test {
   };
 }
 
+
+#endif

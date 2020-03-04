@@ -1,5 +1,5 @@
-#ifndef PT_TABLE_H
-#define PT_TABLE_H
+#ifndef PT_TABLE_H_
+#define PT_TABLE_H_
 
 #include "table_if.hpp"
 
@@ -7,17 +7,11 @@ namespace pt {
   class table : public table_if {
     public:
       table(pt::storage_if& storage);
-      //inherited from iterator_if interface
+
+      //inherited directly from storage_if interface
       virtual void begin() override;
       virtual bool has_next() override;
       virtual std::string next() override;
-
-      //inherited from pdf_if interface
-      std::vector<float> pdf() override;
-      std::vector<float> original_pdf() override;
-      std::vector<double> frequencies() override;
-
-      //inherited from storage_if interface
       virtual bool get(std::string hash_string, double& frequency) override;
       virtual bool get(std::string hash_string, 
         std::vector<uint8_t>& chunk) override;
@@ -26,6 +20,11 @@ namespace pt {
         put(std::vector<uint8_t>& chunk) override;
       virtual bool remove(std::string hash_string) override;
       virtual double size() override;
+
+      //inherited from pdf_if interface
+      std::vector<float> pdf() override;
+      std::vector<float> original_pdf() override;
+      std::vector<double> frequencies() override;
 
     private:
       [[maybe_unused]] pt::storage_if& m_storage;

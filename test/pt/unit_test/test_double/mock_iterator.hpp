@@ -1,3 +1,6 @@
+#ifndef TEST_PT_MOCK_ITERATOR_H_
+#define TEST_PT_MOCK_ITERATOR_H_
+
 #include "pt/iterator_if.hpp"
 
 #include <gmock/gmock.h>
@@ -17,3 +20,4 @@ class mock_iterator : public pt::iterator_if<T> {
 };
 
 }
+#endif

@@ -53,18 +53,22 @@ def build(bld):
     bld.stlib(name = 'pt_stlib',
         features = 'cxx cxxstlib',
         target='pt_stlib',
-        lib=['gmp'],
-        linkflags=['-pthread'],
+        lib=['gmp', 'pthread'],
         source=bld.path.ant_glob('src/**/*.cpp'),
         use=['pt_includes']
     )
+    bld.stlib(name = 'test_helper_stlib',
+        features = 'cxx cxxstlib',
+        target='test_helper_stlib',
+        source=bld.path.ant_glob(['test/pt/helper/**/*.cpp']),
+        lib=['gtest', 'gtest_main'],
+        use = ['pt_includes', 'pt_test_includes', 'pt_stlib']
+    )
     bld(features='cxx cxxprogram',
-        source=bld.path.ant_glob(['test/pt/**/*.cpp']),
+        source=bld.path.ant_glob(['test/pt/**/*.cpp'], excl=['test/pt/helper/**/*']),
         target='all_tests',
-        linkflags=['-pthread'],
-        cflags=['-z muldefs'],
-        lib=['gmp', 'gtest', 'gtest_main', 'gmock'],
-        use = ['pt_includes', 'pt_test_includes', 'pt_stlib', 'TEST']
+        lib=['gmp', 'pthread', 'gtest', 'gtest_main', 'gmock'],
+        use = ['pt_includes', 'pt_test_includes', 'test_helper_stlib', 'pt_stlib', 'TEST']
     )
 
 def test(ctx):

@@ -1,5 +1,5 @@
-#ifndef PT_PDF_IF_H
-#define PT_PDF_IF_H
+#ifndef PT_PDF_IF_H_
+#define PT_PDF_IF_H_
 
 #include <vector>
 
