@@ -64,12 +64,16 @@ std::vector<std::string> table::keys() {
   return m_storage.keys();
 }
 
-std::pair<bool, std::string> table::put(std::vector<uint8_t>& data) {
-  return m_storage.put(data);
+std::pair<bool, std::string> table::put(std::vector<uint8_t>& data, double count) {
+  return m_storage.put(data, count);
 }
 
-bool table::remove(std::string hash_string) {
-  return m_storage.remove(hash_string);
+bool table::put(std::string hash_string, double count) {
+  return m_storage.put(hash_string, count);
+}
+
+bool table::remove(std::string hash_string, double count) {
+  return m_storage.remove(hash_string, count);
 }
 
 double table::size() {

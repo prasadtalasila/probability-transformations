@@ -14,14 +14,14 @@ namespace pt {
       ram_storage(pt::config config_arg = pt::config {});
 
       //methods directly inherited from storage_if interface
-      virtual bool get(std::string hash_string, 
-        double& frequency) override;
+      virtual bool get(std::string hash_string, double& frequency) override;
       virtual bool get(std::string hash_string, 
         std::vector<uint8_t>& data) override;
       virtual std::vector<std::string> keys() override;
       virtual std::pair<bool, std::string> 
-        put(std::vector<uint8_t>& data) override;
-      virtual bool remove(std::string hash_string) override;
+        put(std::vector<uint8_t>& data, double count = 1) override;
+      virtual bool put(std::string hash_string, double count = 1) override;
+      virtual bool remove(std::string hash_string, double count = 1) override;
       virtual double size() override;
 
       //methods indirectly inherited from iterator_if interface
@@ -31,7 +31,8 @@ namespace pt {
 
     private:
       //internal function to store the incoming data
-      std::pair<bool, std::string> m_store_in_maps(std::vector<uint8_t>& data);
+      std::pair<bool, std::string> m_store_in_maps(std::vector<uint8_t>& data, 
+        double count);
 
       //map to store the hash string and the actual data
       //the actual storage is controlled by "m_store_data"

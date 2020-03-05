@@ -36,8 +36,7 @@ bool ram_storage::get(std::string hash_string, double& frequency) {
   return status;
 }
 
-bool ram_storage::get(std::string hash_string, 
-  std::vector<uint8_t>& data) {
+bool ram_storage::get(std::string hash_string, std::vector<uint8_t>& data) {
   bool status = false;
 
   auto search = m_data_map.find(hash_string);
@@ -57,21 +56,57 @@ std::vector<std::string> ram_storage::keys() {
   return keys;
 }
 
-
-std::pair<bool, std::string> ram_storage::put(std::vector<uint8_t>& data) {
+std::pair<bool, std::string> ram_storage::put(std::vector<uint8_t>& data, double count) {
   std::pair<bool, std::string> result;
 
   if (data.size() == 0) {
     result.first = false;
   } else {
-    result = m_store_in_maps(data);
+    result = m_store_in_maps(data, count);
   }
   
   return result;
 }
 
-bool ram_storage::remove([[maybe_unused]] std::string hash_string) {
-  throw "unimplemented pt::ram_storage.remove() method.";
+bool ram_storage::put(std::string hash_string, double count) {
+  bool status = false;
+
+  if (hash_string.size() != 0 && !m_store_data) {
+    auto itr = m_hstring_map.find(hash_string);
+    if (itr != m_hstring_map.end()) {
+      itr->second = itr->second + count;
+      status = true;
+    } else {
+      std::tie(std::ignore, status) =
+        m_hstring_map.insert({hash_string, count});
+    }
+  }
+  
+  return status;
+}
+
+bool ram_storage::remove(std::string hash_string, double count) {
+  bool status = false;
+
+  auto search = m_hstring_map.find(hash_string);
+  if (search != m_hstring_map.end()) {
+    auto diff = search->second - count;
+    if (diff > 0) {
+      search->second = diff;
+      status = true;
+    }
+    if (diff == 0) {
+      auto h_itr = m_hstring_map.find(hash_string);
+      m_hstring_map.erase(h_itr);
+
+      if(m_store_data) {
+        auto d_itr = m_data_map.find(hash_string);
+        m_data_map.erase(d_itr);
+      }
+      status = true;
+    }
+  }
+  return status;
 }
 
 double ram_storage::size() {
@@ -79,15 +114,14 @@ double ram_storage::size() {
 }
 
 std::pair<bool, std::string> 
-  ram_storage::m_store_in_maps(std::vector<uint8_t>& data) {
+  ram_storage::m_store_in_maps(std::vector<uint8_t>& data, double count) {
   bool str_status, data_status;
 
-  unsigned int frequency = 1;
   auto hstring = pt::hash(data, m_hash_type);
   auto search = m_hstring_map.find(hstring);
   if (search == m_hstring_map.end()) {
     std::tie(std::ignore, str_status) =
-      m_hstring_map.insert({hstring, frequency});
+      m_hstring_map.insert({hstring, count});
 
     if (m_store_data) {
       std::tie(std::ignore, data_status) =
@@ -96,8 +130,7 @@ std::pair<bool, std::string>
         "unrecoverable error in pt::ram_storage.put() method");
     }
   } else {
-    frequency = search -> second;
-    search -> second = ++frequency;
+    search -> second = search -> second + count;
     str_status = true;
   }
   std::pair<bool, std::string> result {str_status, hstring};

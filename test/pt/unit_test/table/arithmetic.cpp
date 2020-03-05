@@ -1,6 +1,6 @@
 #include "pt/helper/create.hpp"
 #include "pt/table/arithmetic.hpp"
-#include "pt/unit_test/test_double/table/mock_table.hpp"
+#include "pt/helper/test_double/table/mock_table.hpp"
 
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
@@ -19,7 +19,7 @@ TEST(table_arithmetic, DISABLED_merge_same_table) {
     freq_exp.push_back(2*(itr->second));
   }
 
-  pt::table::arithmetic::merge(mock_table, mock_table);
+  pt::table::merge(mock_table, mock_table);
   auto freq = mock_table.frequencies();
 
   ASSERT_EQ(freq, freq_exp);

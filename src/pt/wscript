@@ -4,3 +4,4 @@ def build(bld):
                 use=['pt_includes']
     )
     bld.recurse('storage')
+    bld.recurse('table')

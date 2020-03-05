@@ -5,15 +5,15 @@ def build(bld):
         source='json.cpp',
         target='json',
         lib=['gtest', 'gtest_main'],
-        libpath=['/usr/lib/x86_64-linux-gnu'],
-        use = ['pt_includes', 'pt_stlib', 'TEST']
+        use = ['pt_includes', 'pt_test_includes', 
+               'pt_stlib', 'TEST']
         )
     bld(features='cxx cxxprogram',
         source='xxhash.cpp',
         target='xxhash',
         lib=['gtest', 'gtest_main'],
-        libpath=['/usr/lib/x86_64-linux-gnu'],
-        use = ['pt_includes', 'pt_stlib', 'TEST']
+        use = ['pt_includes', 'pt_test_includes', 
+               'pt_stlib', 'TEST']
         )
 
 def lib_test(ctx):

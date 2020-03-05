@@ -1,9 +1,14 @@
 #include "pt/helper/create.hpp"
 #include "pt/storage/ram_storage.hpp"
 
+#include<gmock/gmock.h>
 #include <gtest/gtest.h>
 
 #include <cmath>
+
+using ::testing::Eq;
+using ::testing::IsFalse;
+using ::testing::IsTrue;
 
 TEST(ram_storage, create_with_default_arguments) {
   pt::ram_storage ram_storage {};
@@ -82,38 +87,82 @@ TEST(ram_storage, put_same_one_byte_data_twice_and_check_size) {
   ASSERT_EQ(size2, 1);
 }
 
-TEST(ram_storage, put_1MB_data_twice_and_data_size) {
+TEST(ram_storage, put_1MB_data_twice_and_check_size) {
   pt::ram_storage ram_storage {};
 
   size_t data_size = std::pow(2,24);
   auto data = test::create_data(data_size);
   auto hash_str_exp = pt::hash(data, pt::hash_type::xxhash64);
+  double count = 0;
+  double count_exp = 2;
 
-  auto result = ram_storage.put(data);
+  auto put_result = ram_storage.put(data, count_exp);
+  auto get_status = ram_storage.get(hash_str_exp, count);
 
-  ASSERT_TRUE(result.first);
-  ASSERT_EQ(result.second, hash_str_exp);
+  ASSERT_TRUE(put_result.first);
+  ASSERT_EQ(put_result.second, hash_str_exp);
+  ASSERT_EQ(ram_storage.size(), 1);
+  ASSERT_THAT(get_status, IsTrue());
+}
+
+
+TEST(ram_storage, put_fresh_hash_and_check_size) {
+  pt::ram_storage ram_storage {};
+
+  size_t data_size = std::pow(2,24);
+  auto data = test::create_data(data_size);
+  auto hash_str_exp = pt::hash(data, pt::hash_type::xxhash64);
+  double count = 0;
+  double count_exp = 100;
+
+  auto put_status = ram_storage.put(hash_str_exp, count_exp);
+  auto get_status = ram_storage.get(hash_str_exp, count);
+
+  ASSERT_THAT(put_status, IsTrue());
+  ASSERT_THAT(get_status, IsTrue());
+  ASSERT_THAT(count, Eq(count_exp));
   ASSERT_EQ(ram_storage.size(), 1);
 }
 
-TEST(ram_storage, put_1KB_data_1KB_times_and_data_size) {
+TEST(ram_storage, put_known_hash_and_check_size) {
+  pt::ram_storage ram_storage {};
+
+  size_t data_size = std::pow(2,24);
+  auto data = test::create_data(data_size);
+  auto hash_str_exp = pt::hash(data, pt::hash_type::xxhash64);
+  double count = 0;
+  double count_exp = 100;
+
+  ram_storage.put(hash_str_exp, count_exp);
+  auto put_status = ram_storage.put(hash_str_exp, count_exp);
+  auto get_status = ram_storage.get(hash_str_exp, count);
+
+  ASSERT_THAT(put_status, IsTrue());
+  ASSERT_THAT(get_status, IsTrue());
+  ASSERT_THAT(count, Eq(2*count_exp));
+}
+
+TEST(ram_storage, get_multiple_count_for_one_block) {
   pt::ram_storage ram_storage {};
 
   size_t data_size = 1024;
   auto data = test::create_data(data_size);
   auto hash_str_exp = pt::hash(data, pt::hash_type::xxhash64);
   std::pair<bool, std::string> result;
+    double count = 0;
+    double count_exp = 1024;
 
-  result = ram_storage.put(data);
-  ASSERT_TRUE(result.first);
-  ASSERT_EQ(result.second, hash_str_exp);
-
-  for (size_t i = 1; i < data_size; i++) {
+  for (size_t i = 0; i < data_size; i++) {
     result = ram_storage.put(data);
     ASSERT_TRUE(result.first);
     ASSERT_EQ(result.second, hash_str_exp);
   }
+
+  auto get_status = ram_storage.get(hash_str_exp, count);
+
   ASSERT_EQ(ram_storage.size(), 1);
+  ASSERT_THAT(get_status, IsTrue());
+  ASSERT_THAT(count, Eq(count_exp));
 }
 
 TEST(ram_storage, keys_of_empty_storage) {
@@ -229,12 +278,6 @@ TEST(ram_storage, get_existing_data_with_data_store_enabled) {
   ASSERT_EQ(data, data_exp);
 }
 
-TEST(ram_storage, remove_exception) {
-  pt::ram_storage ram_storage {};
-
-  ASSERT_ANY_THROW(ram_storage.remove(std::string {}));
-}
-
 TEST(ram_storage, iterator_of_empty_storage) {
   auto ram_storage = test::create_ram_storage("xxhash64");
  
@@ -257,4 +300,107 @@ TEST(ram_storage, iterator_of_non_empty_storage) {
 
   ASSERT_TRUE(has_next_status);
   ASSERT_EQ(hstring, hstring_exp);
+}
+/*
+TEST(ram_storage, increment_frequency_existing_element) {
+  auto ram_storage = test::create_ram_storage("xxhash64");
+ 
+  std::vector<uint8_t> data;
+  size_t data_size = 1024;
+  auto data_exp = test::create_data(data_size);
+  auto hstring = pt::hash(data_exp, pt::hash_type::xxhash64);
+  ram_storage.put(data_exp);
+
+  double frequency_exp = 10;
+  double frequency = 9;
+  auto inc_status = ram_storage.increment_frequency(hstring, frequency);
+  frequency = 0;
+  auto get_status = ram_storage.get(hstring, frequency);
+
+  ASSERT_THAT(inc_status, IsTrue());
+  ASSERT_THAT(get_status, IsTrue());
+  ASSERT_THAT(frequency, Eq(frequency_exp));
+}
+
+TEST(ram_storage, increment_frequency_non_existing_element) {
+  auto ram_storage = test::create_ram_storage("xxhash64");
+   auto hstring = "dummy_hash_string";
+
+  double frequency = 9;
+  auto inc_status = ram_storage.increment_frequency(hstring, frequency);
+  auto get_status = ram_storage.get(hstring, frequency);
+
+  ASSERT_THAT(inc_status, IsFalse());
+  ASSERT_THAT(get_status, IsFalse());
+}
+
+TEST(ram_storage, decrement_frequency_existing_element) {
+  auto ram_storage = test::create_ram_storage("xxhash64");
+ 
+  std::vector<uint8_t> data;
+  size_t data_size = 1024;
+  auto data_exp = test::create_data(data_size);
+  auto hstring = pt::hash(data_exp, pt::hash_type::xxhash64);
+  ram_storage.put(data_exp);
+
+  double frequency_exp = 10;
+  double inc_frequency = 19;
+  double dec_frequency = 10;
+  ram_storage.increment_frequency(hstring, inc_frequency);
+  auto dec_status = ram_storage.decrement_frequency(hstring, dec_frequency);
+  double frequency = 0;
+  ram_storage.get(hstring, frequency);
+
+  ASSERT_THAT(dec_status, IsTrue());
+  ASSERT_THAT(frequency, Eq(frequency_exp));
+}
+
+TEST(ram_storage, decrement_frequency_invalid_operation) {
+  auto ram_storage = test::create_ram_storage("xxhash64");
+ 
+  std::vector<uint8_t> data;
+  size_t data_size = 1024;
+  auto data_exp = test::create_data(data_size);
+  auto hstring = pt::hash(data_exp, pt::hash_type::xxhash64);
+  ram_storage.put(data_exp);
+
+  double dec_frequency = 10;
+  auto negative_status = ram_storage.decrement_frequency(hstring, dec_frequency);
+
+  auto dummy_hstring = "dummy_hash_string";
+  auto unknown_status = ram_storage.decrement_frequency(dummy_hstring, dec_frequency);
+
+  ASSERT_THAT(negative_status, IsFalse());
+  ASSERT_THAT(unknown_status, IsFalse());
+}
+*/
+TEST(ram_storage, remove_single) {
+  auto ram_storage = test::create_ram_storage("xxhash64");
+ 
+  std::vector<uint8_t> data;
+  size_t data_size = 1024;
+  auto data_exp = test::create_data(data_size);
+  auto hstring = pt::hash(data_exp, pt::hash_type::xxhash64);
+  ram_storage.put(data_exp);
+  double frequency = 0;
+
+  ASSERT_THAT(ram_storage.remove(hstring), IsTrue());
+  ASSERT_THAT(ram_storage.get(hstring, frequency), IsFalse());
+}
+
+TEST(ram_storage, remove_multiple) {
+  pt::ram_storage ram_storage {};
+
+  size_t data_size = std::pow(2,24);
+  auto data = test::create_data(data_size);
+  auto hash_str_exp = pt::hash(data, pt::hash_type::xxhash64);
+  double count = 0;
+  double count_exp = 1024;
+  ram_storage.put(data, 2*count_exp);
+
+  auto remove_status = ram_storage.remove(hash_str_exp, count_exp);
+  ram_storage.get(hash_str_exp, count);
+
+  ASSERT_THAT(remove_status, IsTrue());
+  ASSERT_THAT(count, Eq(count_exp));
 }

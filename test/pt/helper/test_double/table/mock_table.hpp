@@ -15,11 +15,12 @@ namespace test {
       MOCK_METHOD(bool, get, (std::string hash_string, 
         std::vector<uint8_t>& data), (override));
       MOCK_METHOD((std::pair<bool, std::string>), put, 
-        (std::vector<uint8_t>& data), (override));
-      MOCK_METHOD(bool, remove, (std::string hash_string), (override));
+        (std::vector<uint8_t>& data, double count), (override));
+      MOCK_METHOD(bool, remove, (std::string hash_string, double count), (override));
       MOCK_METHOD(double, size, (), (override));
       MOCK_METHOD(std::vector<float>, pdf, (), (override));
       MOCK_METHOD(std::vector<float>, original_pdf, (), (override));
+      bool put(std::string hash_string, double count) override;
       std::vector<double> frequencies() override;
       std::vector<std::string> keys() override;
       bool get(std::string hash_string, double& frequency) override;
@@ -27,35 +28,6 @@ namespace test {
     private:
       std::map<std::string, double> m_freq_map;
   };
-
-mock_table::mock_table(std::map<std::string, double> freq_map) : 
-m_freq_map(freq_map) { };
-
-std::vector<double> mock_table::frequencies() {
-  std::vector<double> freq_vec;
-  for (auto itr = m_freq_map.begin(); itr != m_freq_map.end(); itr++) {
-    freq_vec.push_back(itr->second);
-  }
-  return freq_vec;
-}
-
-std::vector<std::string> mock_table::keys() {
-  std::vector<std::string> keys;
-  for (auto itr = m_freq_map.begin(); itr != m_freq_map.end(); itr++) {
-    keys.push_back(itr->first);
-  }
-  return keys;
-}
-
-bool mock_table::get(std::string hash_string, double& frequency) {
-  bool status = false;
-  auto itr = m_freq_map.find(hash_string);
-  if (itr != m_freq_map.end()) {
-    status = true;
-    frequency = itr->second;
-  }
-  return status;
-}
 
 }
 

@@ -1,4 +1,8 @@
 def build(bld):
+    bld.objects(source='arithmetic.cpp',
+                target='arithmetic',
+                use=['pt_includes']
+    )
     bld.objects(source='table.cpp',
                 target='table',
                 use=['pt_includes']
