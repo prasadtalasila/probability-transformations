@@ -1,0 +1,26 @@
+#ifndef PT_TABLE_ARITHMETIC_H_
+#define PT_TABLE_ARITHMETIC_H_
+
+#include "pt/table/table_if.hpp"
+
+namespace pt {
+namespace table {
+class arithmetic {
+  public:
+    //merge the entries of two tables into the base table.
+    static void merge(pt::table_if& base_table, pt::table_if& merge_table);
+
+    //demerge the entries of demerge_table from base_table. and store the
+    //result in base_table. An exception is thrown when the frequency of an 
+    //  hash_string in demerge_table is greater than that of the base_table.
+    static void demerge(pt::table_if& base_table, pt::table_if& demerge_table);
+
+    //Returns: true when the hash_string and frequency of all the elements
+    // is equal in both the tables.
+    // otherwise, returns false.
+    static bool equal(pt::table_if& ref_table, pt::table_if& verify_table);
+};
+}
+}
+
+#endif

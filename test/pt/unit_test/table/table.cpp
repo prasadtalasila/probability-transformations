@@ -8,8 +8,6 @@
 
 #include <tuple>
 
-std::map<std::string, double> create_freq_map();
-
 using ::testing::AtLeast;
 using ::testing::Eq;
 using ::testing::FloatNear;
@@ -82,7 +80,7 @@ TEST(table, put_1KB_data_1KB_times_and_data_size) {
   test::mock_storage mock_storage {};
   pt::table table {mock_storage};
   size_t data_size = 1024;
-  auto data = create_data(data_size);
+  auto data = test::create_data(data_size);
   auto hash_str_exp = pt::hash(data, pt::hash_type::xxhash64);
   auto result_exp = std::pair {true, hash_str_exp};
 
@@ -99,7 +97,7 @@ TEST(table, put_1KB_data_1KB_times_and_data_size) {
 }
 
 TEST(table, keys_of_nonempty_storage) {
-  auto freq_map = create_freq_map();
+  auto freq_map = test::create_freq_map();
   test::mock_storage mock_storage {freq_map};
   pt::table table {mock_storage};
 
@@ -114,7 +112,7 @@ TEST(table, keys_of_nonempty_storage) {
 }
 
 TEST(table, get_frequency_existing_element) {
-  auto freq_map = create_freq_map();
+  auto freq_map = test::create_freq_map();
   test::mock_storage mock_storage {freq_map};
   pt::table table {mock_storage};
   double frequency5 = 0;
@@ -186,7 +184,7 @@ TEST(table, empty_frequencies) {
 }
 
 TEST(table, non_empty_frequencies) {
-  auto freq_map = create_freq_map();
+  auto freq_map = test::create_freq_map();
   test::mock_storage mock_storage {freq_map};
   pt::table table {mock_storage};
   std::vector<double> freq_exp;
@@ -200,7 +198,7 @@ TEST(table, non_empty_frequencies) {
 }
 
 TEST(table, non_empty_original_pdf) {
-  auto freq_map = create_freq_map();
+  auto freq_map = test::create_freq_map();
   test::mock_storage mock_storage {freq_map};
   pt::table table {mock_storage};
 
@@ -222,7 +220,7 @@ TEST(table, empty_pdf) {
 }
 
 TEST(table, non_empty_pdf) {
-  auto freq_map = create_freq_map();
+  auto freq_map = test::create_freq_map();
   test::mock_storage mock_storage {freq_map};
   pt::table table {mock_storage};
 
@@ -232,12 +230,4 @@ TEST(table, non_empty_pdf) {
   ASSERT_THAT(pdf[0], FloatNear(0.375, 0.05));
   ASSERT_THAT(pdf[1], FloatNear(0.3333, 0.05));
   ASSERT_THAT(pdf[2], FloatNear(0.2917, 0.05));
-}
-
-std::map<std::string, double> create_freq_map() {
-  std::map<std::string, double> freq_map;
-  freq_map.insert({"ef46db3751d8e997", 7});
-  freq_map.insert({"ef46db3751d8e998", 8});
-  freq_map.insert({"ef46db3751d8e999", 9});
-  return freq_map;
 }

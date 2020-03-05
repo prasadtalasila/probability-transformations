@@ -20,7 +20,7 @@ TEST(ram_storage, create) {
 }
 
 TEST(ram_storage, create_with_invalid_hash_in_config) {
-  auto config = create_config("sha5");
+  auto config = test::create_config("sha5");
 
   ASSERT_ANY_THROW(pt::ram_storage ram_storage {config});
 }
@@ -53,7 +53,7 @@ TEST(ram_storage, put_one_byte_data_check_size) {
   std::vector<uint8_t> data;
   data.push_back(1);
   auto hash_str_exp = pt::hash(data, pt::hash_type::xxhash64);
-  auto ram_storage = create_ram_storage("xxhash64");
+  auto ram_storage = test::create_ram_storage("xxhash64");
 
   auto result = ram_storage.put(data);
 
@@ -66,7 +66,7 @@ TEST(ram_storage, put_same_one_byte_data_twice_and_check_size) {
   std::vector<uint8_t> data;
   data.push_back(1);
   auto hash_str_exp = pt::hash(data, pt::hash_type::xxhash64);
-  auto ram_storage = create_ram_storage("xxhash64");
+  auto ram_storage = test::create_ram_storage("xxhash64");
 
   auto result = ram_storage.put(data);
   auto size = ram_storage.size();
@@ -86,7 +86,7 @@ TEST(ram_storage, put_1MB_data_twice_and_data_size) {
   pt::ram_storage ram_storage {};
 
   size_t data_size = std::pow(2,24);
-  auto data = create_data(data_size);
+  auto data = test::create_data(data_size);
   auto hash_str_exp = pt::hash(data, pt::hash_type::xxhash64);
 
   auto result = ram_storage.put(data);
@@ -100,7 +100,7 @@ TEST(ram_storage, put_1KB_data_1KB_times_and_data_size) {
   pt::ram_storage ram_storage {};
 
   size_t data_size = 1024;
-  auto data = create_data(data_size);
+  auto data = test::create_data(data_size);
   auto hash_str_exp = pt::hash(data, pt::hash_type::xxhash64);
   std::pair<bool, std::string> result;
 
@@ -127,7 +127,7 @@ TEST(ram_storage, keys_of_nonempty_storage) {
   pt::ram_storage ram_storage {};
 
   size_t data_size = 1024;
-  auto data = create_data(data_size);
+  auto data = test::create_data(data_size);
   auto hash_str_exp = pt::hash(data, pt::hash_type::xxhash64);
 
   ram_storage.put(data);
@@ -140,7 +140,7 @@ TEST(ram_storage, keys_of_nonempty_storage) {
 TEST(ram_storage, get_frequency_non_existing_element) {
   pt::hash_type htype = pt::hash_type::xxhash64;
   size_t data_size = 1024;
-  auto data = create_data(data_size);
+  auto data = test::create_data(data_size);
   auto hash_str = pt::hash(data, htype);
 
   pt::ram_storage ram_storage {};
@@ -152,13 +152,13 @@ TEST(ram_storage, get_frequency_non_existing_element) {
 }
 
 TEST(ram_storage, get_frequency_existing_element) {
-  auto ram_storage = create_ram_storage("xxhash64");
+  auto ram_storage = test::create_ram_storage("xxhash64");
  
   double frequency_exp = 10;
   double frequency = 0;
 
   size_t data_size = 1024;
-  auto data = create_data(data_size);
+  auto data = test::create_data(data_size);
   auto hash_str = pt::hash(data, pt::hash_type::xxhash64);
   for (unsigned int i = 0; i < frequency_exp; i++) {
     ram_storage.put(data);
@@ -175,7 +175,7 @@ TEST(ram_storage, get_non_existing_data_send_empty_arg) {
   size_t data_size = 1024;
   std::vector<uint8_t> data, data_exp;
 
-  auto data_temp = create_data(data_size);
+  auto data_temp = test::create_data(data_size);
   auto hash_str = pt::hash(data_temp, htype);
 
   pt::ram_storage ram_storage {};
@@ -189,7 +189,7 @@ TEST(ram_storage, get_non_existing_data_send_non_empty_arg) {
   size_t data_size = 1024;
   std::vector<uint8_t> data_exp;
 
-  auto data = create_data(data_size);
+  auto data = test::create_data(data_size);
   auto hash_str = pt::hash(data, htype);
 
   pt::ram_storage ram_storage {};
@@ -204,7 +204,7 @@ TEST(ram_storage, get_existing_data_with_data_store_disabled) {
   std::vector<uint8_t> data, data_exp;
   pt::ram_storage ram_storage {};
 
-  data_exp = create_data(data_size);
+  data_exp = test::create_data(data_size);
   auto hash_str = pt::hash(data_exp, htype);
 
   for (unsigned int i = 0; i < frequency; i++) {
@@ -216,11 +216,11 @@ TEST(ram_storage, get_existing_data_with_data_store_disabled) {
 }
 
 TEST(ram_storage, get_existing_data_with_data_store_enabled) {
-  auto ram_storage = create_ram_storage("xxhash64");
+  auto ram_storage = test::create_ram_storage("xxhash64");
  
   std::vector<uint8_t> data;
   size_t data_size = 1024;
-  auto data_exp = create_data(data_size);
+  auto data_exp = test::create_data(data_size);
   auto hash_str = pt::hash(data_exp, pt::hash_type::xxhash64);
 
   ram_storage.put(data_exp);
@@ -236,18 +236,18 @@ TEST(ram_storage, remove_exception) {
 }
 
 TEST(ram_storage, iterator_of_empty_storage) {
-  auto ram_storage = create_ram_storage("xxhash64");
+  auto ram_storage = test::create_ram_storage("xxhash64");
  
   ASSERT_NO_THROW(ram_storage.begin());
   ASSERT_FALSE(ram_storage.has_next());
 }
 
 TEST(ram_storage, iterator_of_non_empty_storage) {
-  auto ram_storage = create_ram_storage("xxhash64");
+  auto ram_storage = test::create_ram_storage("xxhash64");
  
   std::vector<uint8_t> data;
   size_t data_size = 1024;
-  auto data_exp = create_data(data_size);
+  auto data_exp = test::create_data(data_size);
   auto hstring_exp = pt::hash(data_exp, pt::hash_type::xxhash64);
 
   ram_storage.put(data_exp);

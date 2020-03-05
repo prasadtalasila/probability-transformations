@@ -8,8 +8,11 @@
 #include <string>
 #include <vector>
 
-std::vector<uint8_t> create_data(const size_t data_size);
+namespace test {
 pt::config create_config(std::string hash_type);
+std::vector<uint8_t> create_data(const size_t data_size);
+std::map<std::string, double> create_freq_map();
 pt::ram_storage create_ram_storage(std::string hash_type);
+}
 
 #endif

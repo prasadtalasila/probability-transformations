@@ -33,7 +33,8 @@ std::vector<float> create_pdf(pt::storage_if& storage, bool sort) {
 
   std::vector<float> pdf_vec;
   for (auto freq : freq_vec) {
-  auto pdf_i = pt::truncate_n_digits(static_cast<float>(freq)/static_cast<float>(total_blocks), 3);
+  auto pdf_i = pt::truncate_n_digits(
+    static_cast<float>(freq)/static_cast<float>(total_blocks), 3);
   pdf_vec.push_back(pdf_i);
   }
   return pdf_vec;
