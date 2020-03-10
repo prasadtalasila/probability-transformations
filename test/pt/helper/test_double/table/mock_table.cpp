@@ -32,13 +32,15 @@ bool mock_table::get(std::string hash_string, double& frequency) {
 }
 
 bool mock_table::put(std::string hash_string, double count) {
+  auto status = false;
   auto itr = m_freq_map.find(hash_string);
   if (itr != m_freq_map.end()) {
     itr->second = itr->second + count;
+    status = true;
   } else {
-    m_freq_map.insert({hash_string, count});
+    std::tie(std::ignore, status) = m_freq_map.insert({hash_string, count});
   }
-  return true;
+  return status;
 }
 
 

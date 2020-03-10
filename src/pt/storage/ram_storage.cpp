@@ -113,6 +113,10 @@ double ram_storage::size() {
   return m_hstring_map.size();
 }
 
+bool ram_storage::blocks_stored() {
+  return m_store_data;
+}
+
 std::pair<bool, std::string> 
   ram_storage::m_store_in_maps(std::vector<uint8_t>& data, double count) {
   bool str_status, data_status;

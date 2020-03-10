@@ -80,6 +80,10 @@ double table::size() {
   return m_storage.size();
 }
 
+bool table::blocks_stored() {
+  return m_storage.blocks_stored();
+}
+
 void table::begin() { 
   m_storage.begin();
  }

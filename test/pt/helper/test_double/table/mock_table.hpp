@@ -18,6 +18,7 @@ namespace test {
         (std::vector<uint8_t>& data, double count), (override));
       MOCK_METHOD(bool, remove, (std::string hash_string, double count), (override));
       MOCK_METHOD(double, size, (), (override));
+      MOCK_METHOD(bool, blocks_stored, (), (override));
       MOCK_METHOD(std::vector<float>, pdf, (), (override));
       MOCK_METHOD(std::vector<float>, original_pdf, (), (override));
       bool put(std::string hash_string, double count) override;

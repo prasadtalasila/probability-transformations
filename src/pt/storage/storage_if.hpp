@@ -73,6 +73,11 @@ namespace pt {
 
       //returns the number of elements in the storage container
       virtual double size() = 0;
+
+      //Tells the option for storage of data blocks
+      //Returns: true if the blocks are being stored
+      //    false otherwise
+      virtual bool blocks_stored() = 0;
   };
 }
 

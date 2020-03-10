@@ -23,6 +23,7 @@ namespace pt {
       virtual bool put(std::string hash_string, double count = 1) override;
       virtual bool remove(std::string hash_string, double count = 1) override;
       virtual double size() override;
+      virtual bool blocks_stored() override;
 
       //methods indirectly inherited from iterator_if interface
       virtual void begin() override;
