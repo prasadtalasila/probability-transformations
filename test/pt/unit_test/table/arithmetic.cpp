@@ -2,7 +2,7 @@
 #include "pt/table/arithmetic.hpp"
 #include "pt/helper/test_double/table/mock_table.hpp"
 
-#include "gtest/gtest.h"
+#include <gtest/gtest.h>
 
 #include <cstddef>
 
@@ -13,7 +13,7 @@ using ::testing::IsTrue;
 using ::testing::Return;
 
 namespace test {
-TEST(table_arithmetic, merge_same_table) {
+TEST(table_arithmetic_unit, merge_same_table) {
   auto freq_map = test::create_freq_map();
   test::mock_table mock_table {freq_map};
   std::vector<double> freq_exp;
@@ -38,14 +38,14 @@ TEST(table_arithmetic, merge_same_table) {
     .Times(3)
     .WillRepeatedly(Return(false));
 
-  auto status = pt::table::merge(mock_table, mock_table);
+  auto status = pt::table_merge(mock_table, mock_table);
   auto freq = mock_table.frequencies();
 
   ASSERT_THAT(freq, Eq(freq_exp));
   ASSERT_THAT(status, IsTrue());
 }
 
-TEST(table_arithmetic, merge_different_tables) {
+TEST(table_arithmetic_unit, merge_different_tables) {
   auto base_freq_map = test::create_freq_map();
   test::mock_table base_table {base_freq_map};
 
@@ -79,7 +79,7 @@ TEST(table_arithmetic, merge_different_tables) {
     .Times(2)
     .WillRepeatedly(Return(false));
 
-  auto status = pt::table::merge(base_table, merge_table);
+  auto status = pt::table_merge(base_table, merge_table);
   auto freq = base_table.frequencies();
 
   ASSERT_THAT(freq, Eq(freq_exp));
@@ -87,7 +87,7 @@ TEST(table_arithmetic, merge_different_tables) {
 }
 
 
-TEST(table_arithmetic, merge_different_tables_with_blocks_stored) {
+TEST(table_arithmetic_unit, merge_different_tables_with_blocks_stored) {
   std::map<std::string, double> base_map, merge_map;
   base_map.insert({"ef46db3751d8e994", 1});
   merge_map.insert({"ef46db3751d8e995", 2});
@@ -126,10 +126,10 @@ TEST(table_arithmetic, merge_different_tables_with_blocks_stored) {
   EXPECT_CALL(base_table, put(empty_data, 2))
     .WillOnce(Return(put_return));
 
-  pt::table::merge(base_table, merge_table);
+  pt::table_merge(base_table, merge_table);
 }
 
-TEST(table_arithmetic, merge_incompatible_tables) {
+TEST(table_arithmetic_unit, merge_incompatible_tables) {
   auto base_freq_map = test::create_freq_map();
   test::mock_table base_table {base_freq_map};
   test::mock_table merge_table {base_freq_map};
@@ -140,21 +140,21 @@ TEST(table_arithmetic, merge_incompatible_tables) {
     .Times(2)
     .WillRepeatedly(Return(false));
 
-  auto status = pt::table::merge(base_table, merge_table);
+  auto status = pt::table_merge(base_table, merge_table);
 
   ASSERT_THAT(status, IsFalse());
 }
 
-TEST(table_arithmetic, equal_tables) {
+TEST(table_arithmetic_unit, equal_tables) {
   auto freq_map = test::create_freq_map();
   test::mock_table mock_table {freq_map};
 
-  auto equality = pt::table::equal(mock_table, mock_table);
+  auto equality = pt::table_equality(mock_table, mock_table);
 
   ASSERT_THAT(equality, IsTrue());
 }
 
-TEST(table_arithmetic, unequal_tables_with_different_sizes) {
+TEST(table_arithmetic_unit, unequal_tables_with_different_sizes) {
   auto freq_map = test::create_freq_map();
   test::mock_table mock_table1 {freq_map};
 
@@ -162,12 +162,12 @@ TEST(table_arithmetic, unequal_tables_with_different_sizes) {
   freq_map.insert({"ef46db3751d8e995", 2});
   test::mock_table mock_table2 {freq_map};
   
-  auto equality = pt::table::equal(mock_table1, mock_table2);
+  auto equality = pt::table_equality(mock_table1, mock_table2);
 
   ASSERT_THAT(equality, IsFalse());
 }
 
-TEST(table_arithmetic, unequal_tables_with_different_frequencies) {
+TEST(table_arithmetic_unit, unequal_tables_with_different_frequencies) {
   std::map<std::string, double> ref_map;
   std::map<std::string, double> verify_map;
   ref_map.insert({"ef46db3751d8e994", 1});
@@ -183,12 +183,12 @@ TEST(table_arithmetic, unequal_tables_with_different_frequencies) {
   EXPECT_CALL(ref_table,next())
     .WillOnce(Return("ef46db3751d8e994"));
 
-  auto equality = pt::table::equal(ref_table, verify_table);
+  auto equality = pt::table_equality(ref_table, verify_table);
 
   ASSERT_THAT(equality, IsFalse());
 }
 
-TEST(table_arithmetic, invalid_demerge) {
+TEST(table_arithmetic_unit, invalid_demerge) {
   std::map<std::string, double> base_map;
   std::map<std::string, double> demerge_map;
   base_map.insert({"ef46db3751d8e994", 1});
@@ -204,12 +204,12 @@ TEST(table_arithmetic, invalid_demerge) {
   EXPECT_CALL(demerge_table,next())
     .WillOnce(Return("ef46db3751d8e994"));
 
-  auto status = pt::table::demerge(base_table, demerge_table);
+  auto status = pt::table_demerge(base_table, demerge_table);
 
   ASSERT_THAT(status, IsFalse());
 }
 
-TEST(table_arithmetic, valid_demerge) {
+TEST(table_arithmetic_unit, valid_demerge) {
   std::map<std::string, double> base_map;
   std::map<std::string, double> demerge_map;
   base_map.insert({"ef46db3751d8e994", 2});
@@ -229,7 +229,7 @@ TEST(table_arithmetic, valid_demerge) {
   EXPECT_CALL(demerge_table,next())
     .WillRepeatedly(Return("ef46db3751d8e994"));
 
-  auto status = pt::table::demerge(base_table, demerge_table);
+  auto status = pt::table_demerge(base_table, demerge_table);
 
   ASSERT_THAT(status, IsTrue());
 }

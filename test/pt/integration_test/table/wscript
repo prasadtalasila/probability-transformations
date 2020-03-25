@@ -1,0 +1,14 @@
+from script.waf import util
+
+def build(bld):
+    bld(features='cxx cxxprogram',
+        source='arithmetic.cpp',
+        target='arithmetic',
+        lib=['gtest', 'gtest_main', 'gmock'],
+        use = ['pt_includes', 'pt_test_includes', 
+               'pt_stlib', 'test_helper_stlib', 'TEST']
+        )
+
+def test(ctx):
+    util.exec_with_prof(ctx,
+      './build/test/pt/integration_test/table/arithmetic')

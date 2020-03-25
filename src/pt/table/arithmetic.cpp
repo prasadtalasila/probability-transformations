@@ -1,7 +1,6 @@
 #include "arithmetic.hpp"
 
 namespace pt {
-namespace table {
 namespace {
 //check whether the demerge is even possible
 bool demerge_validity(pt::table_if& base_table, pt::table_if& demerge_table) {
@@ -22,7 +21,7 @@ bool demerge_validity(pt::table_if& base_table, pt::table_if& demerge_table) {
 }
 }
 
-bool merge(pt::table_if& base_table, pt::table_if& merge_table) {
+bool table_merge(pt::table_if& base_table, pt::table_if& merge_table) {
   bool status = false;
   bool blocks_stored = merge_table.blocks_stored();
   if (base_table.blocks_stored() == merge_table.blocks_stored()) {
@@ -43,7 +42,7 @@ bool merge(pt::table_if& base_table, pt::table_if& merge_table) {
   return status;
 }
 
-bool demerge(pt::table_if& base_table, pt::table_if& demerge_table) {
+bool table_demerge(pt::table_if& base_table, pt::table_if& demerge_table) {
   bool status = demerge_validity(base_table, demerge_table);
 
   //proceed with the demerge
@@ -58,7 +57,7 @@ bool demerge(pt::table_if& base_table, pt::table_if& demerge_table) {
   return status;
 }
 
-bool equal(pt::table_if& ref_table, pt::table_if& verify_table) {
+bool table_equality(pt::table_if& ref_table, pt::table_if& verify_table) {
   bool status = false;
 
   if (ref_table.blocks_stored() == verify_table.blocks_stored()) {
@@ -82,5 +81,4 @@ bool equal(pt::table_if& ref_table, pt::table_if& verify_table) {
   return status;
 }
 
-}
 }

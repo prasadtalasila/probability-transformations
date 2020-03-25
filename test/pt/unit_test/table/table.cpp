@@ -3,8 +3,8 @@
 #include "pt/table/table.hpp"
 #include "pt/helper/test_double/storage/mock_storage.hpp"
 
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
+#include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
 #include <tuple>
 

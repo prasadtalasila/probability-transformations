@@ -15,9 +15,13 @@ def build(bld):
         use = ['pt_includes', 'pt_test_includes', 
                'pt_stlib', 'TEST']
     )
+    bld.recurse('dp')
+    bld.recurse('table')
 
 def test(ctx):
     util.exec_with_prof(ctx,
       './build/test/pt/integration_test/config')
     util.exec_with_prof(ctx,
       './build/test/pt/integration_test/util')
+    ctx.recurse('dp')
+    ctx.recurse('table')
