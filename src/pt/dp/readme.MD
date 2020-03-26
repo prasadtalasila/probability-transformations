@@ -16,3 +16,5 @@ The sinks take away data from the deduplication pipeline to next module which is
 - files 
 - network services
 
+#### mappers
+Based on the application, we will need to sub-select the regions of a data chunk for deduplication. We use mapper classes to provide the sub-selection functionality. The mapper classes can also shuffle the bytes of a data chunk. Such a shuffling is useful for sensitivity analysis of the codes of generalized deduplication.

@@ -15,6 +15,7 @@ def build(bld):
         use = ['pt_includes', 'pt_test_includes', 
                'pt_stlib', 'TEST']
     )
+    bld.recurse('dp')
     bld.recurse('storage')
     bld.recurse('table')
 
@@ -23,5 +24,6 @@ def test(ctx):
       './build/test/pt/unit_test/iterator')
     util.exec_with_prof(ctx,
       './build/test/pt/unit_test/util')
+    ctx.recurse('dp')
     ctx.recurse('storage')
     ctx.recurse('table')

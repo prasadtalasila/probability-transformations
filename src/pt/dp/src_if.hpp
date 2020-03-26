@@ -16,9 +16,9 @@ namespace dp {
       virtual bool end() = 0;
 
       //Returns the next chunk from a data source. The validity of a data chunk
-      //is indicated by the boolean flag. The data chunk is only valid if 
+      //is indicated by the boolean return flag. The data chunk is only valid if 
       //the flag is true. Otherwise, the data chunk is undefined.
-      virtual std::pair<bool, std::vector<uint8_t>> get() = 0;
+      virtual bool get(std::vector<uint8_t>& data) = 0;
   };
 }
 }
