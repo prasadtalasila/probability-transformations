@@ -1,5 +1,6 @@
 #include "file.hpp"
 
+#include <algorithm>
 #include <fstream>
 #include <fcntl.h>    /* open() */
 #include <unistd.h>    /* read() */
@@ -15,6 +16,7 @@ file::file(pt::dp::mapper_if& mapper, std::string filename, size_t chunk_size) :
 }
 
 file::~file() {
+  m_infile->close();
   delete m_infile;
 }
 
@@ -23,7 +25,20 @@ bool file::end() {
 }
 
 bool file::get([[maybe_unused]] std::vector<uint8_t>& data) {
-  return true;
+  bool status = false;
+
+  data.resize(m_chunk_size);
+  std::fill(data.begin(), data.end(), 0);
+  
+  m_infile->read((char *)&data[0], sizeof(uint8_t)*m_chunk_size);
+  if(m_infile->eof()) {
+    m_end = true;
+  }
+  if(m_infile->gcount() > 0) {
+    status = true;
+  }
+
+  return status;
 }
 
 }
